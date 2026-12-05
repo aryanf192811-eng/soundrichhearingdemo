@@ -6,6 +6,34 @@ const lastOpened = (page) => page.evaluate(() => window.__opened[window.__opened
 const dataLayer = (page) => page.evaluate(() => JSON.stringify(window.dataLayer || []));
 
 test.describe('booking form', () => {
+  test('with a lead sheet configured, the lead is saved there with click IDs and a Lead ID', async ({ page }) => {
+    const HOOK = 'https://script.google.com/macros/s/TEST123/exec';
+    await prepare(page);
+    // simulate site.json leadWebhook: add the attribute and allow the endpoint, as the build would
+    await page.route('http://localhost:8080/book-appointment/**', async (route) => {
+      const res = await route.fetch();
+      const html = (await res.text()).replace('<body data-wa=', `<body data-lead="${HOOK}" data-wa=`);
+      const csp = res.headers()['content-security-policy'] || '';
+      await route.fulfill({ response: res, body: html, headers: { ...res.headers(), 'content-security-policy': csp.replace("connect-src 'self'", "connect-src 'self' https://script.google.com") } });
+    });
+    let sent = null;
+    await page.route(HOOK, (route) => { sent = route.request().postData(); route.fulfill({ status: 200, body: 'ok' }); });
+    await page.goto('/book-appointment/?gclid=TESTCLICK123&utm_source=google');
+    const form = page.locator('[data-book-form]').first();
+    await form.locator('input[name="name"]').fill('Ravi Kumar');
+    await form.locator('input[name="phone"]').fill('9876543210');
+    await form.locator('input[name="area"]').fill('Model Town');
+    await form.locator('select[name="budget"]').selectOption('mid');
+    await form.locator('button[type="submit"]').click();
+    await expect.poll(() => sent, { timeout: 5000 }).not.toBeNull();
+    const lead = JSON.parse(sent);
+    expect(lead).toMatchObject({ name: 'Ravi Kumar', phone: '9876543210', area: 'Model Town', budget: 'mid', gclid: 'TESTCLICK123', utm_source: 'google' });
+    expect(lead.id).toMatch(/^SR-[A-Z0-9]{7}$/);
+    const text = new URL(await lastOpened(page)).searchParams.get('text');
+    expect(text).toContain('[Lead ID: ' + lead.id + ']');
+    expect(text).not.toContain('TESTCLICK123'); // click IDs never go into WhatsApp
+  });
+
   test('rejects empty, bad names and bad numbers', async ({ page }) => {
     await prepare(page);
     await page.goto('/book-appointment/');
@@ -31,6 +59,8 @@ test.describe('booking form', () => {
     await form.locator('input[name="name"]').fill('  Asha   Verma ');
     await form.locator('input[name="phone"]').fill('+91 98765-43210');
     await form.locator('select[name="when"]').selectOption({ index: 3 });
+    await form.locator('input[name="area"]').fill(' Model   Town ');
+    await form.locator('select[name="budget"]').selectOption('premium');
     await form.locator('textarea').fill('Saturday morning\u0007 please');
     await form.locator('button[type="submit"]').click();
 
@@ -42,6 +72,9 @@ test.describe('booking form', () => {
     expect(text).toContain('Mobile: 98765 43210');
     expect(text).toContain('Best time to call: Evening (4 PM to 6 PM)');
     expect(text).toContain('Note: Saturday morning please');
+    expect(text).toContain('Area: Model Town');
+    expect(text).toContain('Budget: Premium');
+    expect(text).not.toContain('Lead ID'); // no lead sheet configured on this build
     expect(text).toContain('[Ref: google/cpc/testb]');
     expect(text).not.toMatch(/[<>\u0007]/);
     await expect(form.locator('.form-status')).toContainText('WhatsApp is opening');
@@ -49,7 +82,8 @@ test.describe('booking form', () => {
     const dl = await dataLayer(page);
     expect(dl).toContain('generate_lead');
     expect(dl).toContain('"centre":"dwarka_centre"');
-    expect(dl).not.toMatch(/Asha|98765|hearing test|Free hearing/i);
+    expect(dl).toContain('"lead_tier":"premium"');
+    expect(dl).not.toMatch(/Asha|98765|hearing test|Free hearing|Model Town/i);
     expect(errors).toEqual([]);
   });
 });

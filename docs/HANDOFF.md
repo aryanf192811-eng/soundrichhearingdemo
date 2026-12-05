@@ -117,6 +117,7 @@
 - **Google Business Profiles:** Dwarka (4.9★, 184 reviews) and Uttam Nagar (4.9★, 45) exist, managed by another account (so…@gmail.com). The owner adds us as Manager. Site links them via `gbpUrl` (maps cid).
 
 - **Google Ads plan and policy rules:** see `docs/GOOGLE-ADS-PLAYBOOK.md` (health-policy limits, safe keywords and copy, campaign structure, day-1 checklist).
+- **Lead strategy (hear.com, local areas, outstation, premium):** `docs/LEAD-STRATEGY.md`. Booking form now asks area/pincode and budget band; `generate_lead` carries `lead_tier` (re-import `tools/gtm-container.json` into GTM, Merge). Optional lead sheet: set `leadWebhook` in site.json after deploying `tools/lead-sheet.gs` (privacy text switches automatically).
 
 ## Still open (ask the owner)
 - Google Ads budget and billing; optionally the Meta Pixel ID.

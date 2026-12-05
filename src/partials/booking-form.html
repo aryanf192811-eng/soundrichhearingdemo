@@ -33,6 +33,21 @@
       </select>
     </div>
   </div>
+  <div class="cf-row">
+    <div class="cf-field">
+      <label for="bf-area-{{formId}}">Your Area or Pincode <span class="cf-opt">(optional)</span></label>
+      <input type="text" id="bf-area-{{formId}}" name="area" placeholder="e.g. Model Town or 110009" maxlength="60" autocomplete="off">
+    </div>
+    <div class="cf-field">
+      <label for="bf-budget-{{formId}}">Hearing Aid Budget <span class="cf-opt">(optional)</span></label>
+      <select id="bf-budget-{{formId}}" name="budget">
+        <option value="unsure">Not sure yet, please advise</option>
+        <option value="basic">Basic: ₹20,990 – ₹60,000 a pair</option>
+        <option value="mid">Mid-range: ₹65,000 – ₹2,00,000 a pair</option>
+        <option value="premium">Premium: ₹3,00,000 and above a pair</option>
+      </select>
+    </div>
+  </div>
   <div class="cf-field">
     <label for="bf-when-{{formId}}">Best Time to Call You</label>
     <select id="bf-when-{{formId}}" name="when">

@@ -18,6 +18,7 @@ const MANIFEST = join(OUT, 'tools/generated-files.json');
 // Top-level names pages may never use (they hold sources, tooling or assets)
 const RESERVED = new Set(['src', 'tools', 'docs', 'research', 'design-system', 'assets', 'node_modules', 'reports', 'lp-src']);
 const site = JSON.parse(readFileSync(join(SRC, 'data/site.json'), 'utf8'));
+if (site.leadWebhook && !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(site.leadWebhook)) throw new Error("site.json leadWebhook must be a Google Apps Script web app URL: https://script.google.com/macros/s/<id>/exec");
 // Local testing only: SR_GTM_ID=GTM-TEST npm run build renders the consent banner without editing site.json
 if (process.env.SR_GTM_ID) site.gtmId = process.env.SR_GTM_ID;
 // the only inline script on the site; its hash is allowed in the Content-Security-Policy
@@ -188,6 +189,8 @@ function expand(html, page) {
     });
   } while (html !== prev);
   return html
+    // {{if-leads}}…{{else}}…{{/if-leads}}: wording that depends on whether form leads are saved to the clinic's sheet
+    .replace(/\{\{if-leads\}\}([\s\S]*?)\{\{else\}\}([\s\S]*?)\{\{\/if-leads\}\}/g, (_, on, off) => (site.leadWebhook ? on : off))
     .replace(/\{\{img\s+([\w-]+)\|([^|}]*)(?:\|([^}]*))?\}\}/g, (_, k, alt, o) => picture(k, alt, o || ''))
     .replace(/\{\{icon\s+([\w-]+)(?:\s+([\w-]+))?\}\}/g, (_, n, c) => icon(n, c || 'i'))
     .replace(/\{\{wa(?::([^}]+))?\}\}/g, (_, t) => esc(waLink(t || `Hello Soundrich Hearing, I'd like to book a free hearing test. (Page: ${page.title})`)))
@@ -477,7 +480,7 @@ ${/<h1[^>]*>(?:(?!<\/h1>)[\s\S])*<em>/.test(body) ? '<link rel="preload" href="/
 <script type="application/ld+json">${schemaFor(page)}</script>
 <script src="/assets/js/main.js" defer></script>
 </head>
-<body data-wa="${site.whatsapp}"${page.bodyClass ? ` class="${page.bodyClass}"` : ''}${site.gtmId ? ` data-gtm="${site.gtmId}"` : ''}>
+<body data-wa="${site.whatsapp}"${page.bodyClass ? ` class="${page.bodyClass}"` : ''}${site.gtmId ? ` data-gtm="${site.gtmId}"` : ''}${site.leadWebhook ? ` data-lead="${site.leadWebhook}"` : ''}>
 <a class="skip-link" href="#main">Skip to main content</a>
 ${header(page)}
 <main id="main" tabindex="-1">
@@ -689,7 +692,9 @@ function csp() {
     img: ' https:',
     frame: " frame-src https://www.googletagmanager.com https://td.doubleclick.net https://www.facebook.com;",
   } : { script: '', connect: '', img: '', frame: " frame-src 'none';" };
-  return `default-src 'self'; script-src 'self' ${inline}${g.script}; style-src 'self' 'unsafe-inline'; img-src 'self' data:${g.img}; font-src 'self'; connect-src 'self'${g.connect};${g.frame} object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests`;
+  // the clinic's lead sheet (Google Apps Script web app) is allowed only when site.leadWebhook is set
+  const lead = site.leadWebhook ? ' https://script.google.com https://script.googleusercontent.com' : '';
+  return `default-src 'self'; script-src 'self' ${inline}${g.script}; style-src 'self' 'unsafe-inline'; img-src 'self' data:${g.img}; font-src 'self'; connect-src 'self'${g.connect}${lead};${g.frame} object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests`;
 }
 emit('vercel.json', JSON.stringify({
   $schema: 'https://openapi.vercel.sh/vercel.json',

@@ -1,6 +1,6 @@
 {
   "exportFormatVersion": 2,
-  "exportTime": "2026-12-05 12:22:55",
+  "exportTime": "2026-12-05 17:27:06",
   "containerVersion": {
     "container": {
       "name": "soundrichhearing.com",
@@ -219,6 +219,21 @@
                     "type": "TEMPLATE",
                     "key": "parameterValue",
                     "value": "{{DLV - centre}}"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "lead_tier"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{DLV - lead_tier}}"
                   }
                 ]
               }
@@ -519,6 +534,28 @@
             "type": "TEMPLATE",
             "key": "name",
             "value": "centre"
+          }
+        ]
+      },
+      {
+        "variableId": "14",
+        "name": "DLV - lead_tier",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "lead_tier"
           }
         ]
       }

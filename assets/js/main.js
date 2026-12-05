@@ -3,6 +3,7 @@
   'use strict';
   var d = document, w = window, html = d.documentElement, body = d.body;
   var WA = body.getAttribute('data-wa');
+  var LEAD_HOOK = body.getAttribute('data-lead') || ''; // clinic's lead sheet endpoint (site.json leadWebhook); empty = off
   w.dataLayer = w.dataLayer || [];
   function track(event, extra) {
     var data = { event: event, page_path: location.pathname };
@@ -147,18 +148,37 @@
       if (!ok) { first.focus(); return; }
       var f = form.elements;
       var note = tidy(f.message.value, 300);
+      var area = f.area ? tidy(f.area.value, 60) : '';
+      var tier = f.budget ? f.budget.value : 'unsure';
+      var budgetLabel = f.budget && tier !== 'unsure' ? f.budget.options[f.budget.selectedIndex].text : '';
+      // Lead ID: lets the clinic match this WhatsApp chat to the row in its lead sheet (and a later sale to the ad click)
+      var leadId = LEAD_HOOK ? 'SR-' + Date.now().toString(36).toUpperCase().slice(-5) + Math.random().toString(36).slice(2, 4).toUpperCase() : '';
       var msg = 'Hello Soundrich Hearing, I would like to book an appointment.\n' +
         'Name: ' + tidy(f.name.value, 60) + '\n' +
         'Mobile: ' + mobile(f.phone.value).replace(/(\d{5})(\d{5})/, '$1 $2') + '\n' +
+        (area ? 'Area: ' + area + '\n' : '') +
         'Visit: ' + f.where.value + '\n' +
         (f.when ? 'Best time to call: ' + f.when.value + '\n' : '') +
         'Need: ' + f.need.value +
+        (budgetLabel ? '\nBudget: ' + budgetLabel : '') +
         (note ? '\nNote: ' + note : '') +
-        '\n(Page: ' + d.title + ')' + refTag();
+        '\n(Page: ' + d.title + ')' + refTag() + (leadId ? ' [Lead ID: ' + leadId + ']' : '');
       var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
-      // privacy: never send the name, number or the stated health need to analytics
-      // the chosen centre is not health data and helps compare Dwarka, Uttam Nagar and home-visit demand
-      track('generate_lead', { lead_type: 'booking_form', centre: String(f.where.value || '').toLowerCase().replace(/[^a-z ]/g, '').trim().replace(/ +/g, '_') });
+      // The lead is saved to the clinic's own sheet first, so it is never lost if WhatsApp is not sent.
+      // This goes only to the clinic's endpoint (never to analytics); click IDs let a sale be credited to the ad.
+      if (LEAD_HOOK) {
+        var lead = { id: leadId, ts: new Date().toISOString(), name: tidy(f.name.value, 60), phone: mobile(f.phone.value), area: area,
+          visit: f.where.value, when: f.when ? f.when.value : '', need: f.need.value, budget: tier, note: note, page: location.pathname };
+        ATTR_KEYS.forEach(function (k) { if (attr[k]) lead[k] = attr[k]; });
+        try {
+          var payload = JSON.stringify(lead);
+          if (!(navigator.sendBeacon && navigator.sendBeacon(LEAD_HOOK, new Blob([payload], { type: 'text/plain' }))))
+            fetch(LEAD_HOOK, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: payload });
+        } catch (err) { /* the WhatsApp message still carries every detail */ }
+      }
+      // privacy: never send the name, number, area or the stated health need to analytics.
+      // The chosen centre and the budget band are not health data: they show where demand is and which leads are premium.
+      track('generate_lead', { lead_type: 'booking_form', centre: String(f.where.value || '').toLowerCase().replace(/[^a-z ]/g, '').trim().replace(/ +/g, '_'), lead_tier: tier });
       // open without the 'noopener' feature (it makes open() return null), then cut the opener link
       var win = w.open(url, '_blank');
       if (win) win.opener = null; else location.href = url;
