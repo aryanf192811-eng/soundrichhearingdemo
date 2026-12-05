@@ -210,7 +210,8 @@
       var first = box.querySelector('button'); if (first) first.focus();
     });
 
-    /* GTM itself loads on the first interaction, or after the page has been idle for a while */
+    /* GTM itself loads on the first interaction only (tap, key, scroll), so it never competes with page load.
+       Visitors who never interact are not measured; they cannot become a call or WhatsApp lead either. */
     var loaded = false;
     var load = function () {
       if (loaded) return; loaded = true;
@@ -221,6 +222,5 @@
       d.head.appendChild(s);
     };
     ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) { w.addEventListener(ev, load, { passive: true, once: true }); });
-    w.addEventListener('load', function () { w.setTimeout(function () { (w.requestIdleCallback || w.setTimeout)(load); }, 8000); });
   }
 })();
