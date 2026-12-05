@@ -1,81 +1,77 @@
-# Handoff: session of 2026-12-05
+# Handoff (updated 2026-12-05)
 
-## Done
-1. **Tooling installed:**
-   - Node 26.14 / npm 11, Git 2.56 and Python 3.13 (all via winget)
-   - `npm install`: Playwright, @axe-core/playwright, Lighthouse, html-validate, http-server, linkinator, sharp-cli
-   - Playwright Chromium
-   - `git init`; nothing is committed yet
-2. **MCP servers:** `.mcp.json` with **context7** and **playwright**. Both are **verified working** (2026-12-05).
-   - **PATH fix:** the `env.PATH` entry in `.mcp.json` is there because the VS Code session predates the Node install.
-   - **Playwright needs `--isolated`:** the default persistent Chrome profile crashed with exit code 9. Screenshots and snapshots go to `reports/playwright`.
-3. **ui-ux-pro-max skill** installed at `.claude/skills/ui-ux-pro-max` (source: github.com/nextlevelbuilder/ui-ux-pro-max-skill, MIT licence; scripts reviewed: no network calls). Its generic design-system suggestion was **rejected** in favour of our own brand. Use it for `--domain ux` rule lookups.
-4. **Design system:** `design-system/soundrich-hearing/MASTER.md`, built from the demo with AA contrast fixes.
-5. **Research:**
-   - `research/demo-audit.md`: full audit of the demo. Top issues:
-     - The form sends nothing.
-     - Facts disagree across the page.
-     - Contrast failures.
-     - Clickable divs.
-     - 13.6 MB of PNGs.
-     - Images hotlinked from WordPress.
-     - `--font-display` is undefined.
-   - `research/competitor-seo-analysis.md`: competitors (Ear Solutions, HearCure, Amplifon, hear.com/in, Hearing Hope, HearZap, HearingSol), keyword map, **recommended page list (~95–110 URLs)**, schema per page type, 301 redirect plan, Google Business Profile, review and medical-credibility (E-E-A-T) checklist. Note: Google India rankings could not be verified (the search tool uses a US index).
-   - `research/content/` + `research/assets/`: **scrape COMPLETE.** 531 URLs: 37 pages, 274 posts, 22 categories, 196 tags. Also `_inventory.md`, `_business-facts.json` (with a `conflicts` section) and 582 images (93 MB, some paths longer than 260 characters).
-     - No audiologist names or credentials exist anywhere on the live site; we need them from the user for E-E-A-T.
-     - 492 URLs carry the same wrong BlogPosting schema, and 164 pages have no meta description.
-     - The six `/hearing-aid-centre-*` pages are thin template copies.
+## Where things are
+- **GitHub:** https://github.com/aryanf192811-eng/soundrichhearingdemo, branch `main`. The new site is committed on top of the demo's history, and the approved demo is tagged `demo-approved` (commit 17ba79d).
+- **Live preview:** https://soundrichhearingdemo.vercel.app. Vercel redeploys automatically on every push to `main`. `.vercelignore` keeps `src/`, `tools/`, `docs/` and `research/` out of the deployment.
+- **Local:** `npm run build`, then `npm run serve`, then open http://localhost:8080. Open pages through the server: links use root paths, so opening the HTML files directly breaks them.
+- **The repo root is the website.** The generated pages sit at the root, sources are in `src/`, and the full layout is in `CLAUDE.md`. Production config for Apache/LiteSpeed (the current WordPress host) is in `.htaccess`.
 
-## User decisions
-- Plain HTML/CSS/JS, multi-page, focused on Call + WhatsApp leads.
-- **Keep reviews/testimonials as they are for now.**
-- **The user will replace photos manually later.**
-- Content comes from the live site.
+## Built
+- **20 pages:**
+  - home
+  - hearing aids: the types page, the brands hub and Signia, Phonak, Oticon, ReSound and Widex
+  - hearing-aid price
+  - services: the hub, hearing test, trial, fitting and home visit
+  - about, contact, book appointment, privacy and terms
+  - 404
+- **Design:** the demo CSS is used verbatim (`src/styles/01-demo.css`), with fixes and new components layered on top. Home-page sections match the demo's markup.
+- **SEO and AEO:**
+  - JSON-LD: MedicalOrganization, a MedicalClinic for each main centre, WebSite, WebPage, BreadcrumbList, and FAQPage only where the FAQ is visible. Price and brand pages add Product/Offer schema; service pages add Service schema.
+  - Question H2s with 40–60-word answers, and fact tables.
+  - `sitemap.xml` with lastmod, a `robots.txt` that welcomes the AI crawlers, and `llms.txt`.
+- **Leads:**
+  - Call and WhatsApp in the header, hero, CTA band and mobile action bar.
+  - The booking form opens WhatsApp with the details prefilled.
+  - `dataLayer` events: `call_click`, `whatsapp_click`, `generate_lead` and `booking_open`.
+  - UTM/gclid values are kept in WhatsApp messages.
+  - GTM loads only after the first interaction (`gtmId` is empty until we have one).
+- **Performance:**
+  - Each page inlines only the CSS it uses.
+  - Fonts are subset with `tools/subset-fonts.mjs` (47 KB), use `font-display: optional` and are preloaded.
+  - Images are AVIF/WebP with `srcset` and explicit dimensions.
+  - Below-the-fold sections use `content-visibility`.
+- **Checks:**
+  - `npm run validate:html` is clean.
+  - The build warns about long titles and descriptions, the h1 count, missing pages or assets, and unknown tokens.
 
-## Open questions for the user (ask FIRST after the restart; the live site contradicts itself, see `_business-facts.json` → conflicts)
-- **Clinics that really exist, with full addresses.** Candidates:
-  - Dwarka Sec-11 (main)
-  - Uttam Nagar
-  - Janakpuri C4E
-  - Derawal Nagar
-  - Noida Parsvnath Plaza
-  - Varanasi
-  - Meerut
-  - Agra
-  - Chandigarh
-  - Ahmedabad
-  - Patna
-  - Model Town, Indirapuram, Mumbai, South Ex: mentioned but no address
-- Phones: 98112 24051 (main + WhatsApp) and 98112 24059. Is 9810816996 (in the demo) valid?
-- Hours: Mon–Sat 10:00–19:30 (header) vs Mon–Sun 10:00–18:00 (schema). Do they differ per clinic?
-- Claims to standardise:
-  - 10,000+ clients?
-  - Since 2005?
-  - 99.9% satisfaction?
-  - Brands carried (5 core + Starkey?)
-  - Warranty terms
-  - Trial terms
-  - Price per ear vs per pair
-- Audiologists' names, qualifications and RCI registration numbers (for "Reviewed by" and E-E-A-T).
-- Legal entity name for the footer and privacy policy: "Soundrich Hearing Pvt. Ltd."?
-- Where should form leads go (WhatsApp only, email, or a form service such as Formspree or Web3Forms)?
-- Production domain and hosting (affects canonicals, sitemap and the 301 redirects from old WordPress URLs).
+## Scores (Lighthouse mobile, local)
+This laptop's CPU benchmark is about 700, and OneDrive syncing adds noise. Local runs therefore use `--throttling.cpuSlowdownMultiplier=2`, which approximates Lighthouse's reference phone.
+- Home: 100 / 100 / 100 / 100.
+- Hearing test: 99 / 100 / 100 / 100.
+- Price: 93 / 96 / 100 / 100.
+  - The remaining accessibility flag is axe testing an eyebrow heading while the fixed mobile action bar covers it.
+  - The price page's blocking time still needs work.
+- **To verify:** run PageSpeed Insights on https://soundrichhearingdemo.vercel.app (the keyless API quota ran out on 2026-12-05).
+
+## Confirmed by the owner (2026-12-05)
+- Dwarka and Uttam Nagar are the **main centres**. Noida, Varanasi, Ahmedabad and Patna are **tie-up centres**.
+- Hours are **Mon–Sat 10:00–18:00, closed Sunday**, the same at every centre.
+- **+91 98112 24051** is the one number for both calls and WhatsApp.
+- A hearing test takes **20–30 minutes**.
+- Earlier decisions: plain HTML/CSS/JS; keep the reviews; the owner replaces photos later.
+
+## Still open (ask the owner)
+- **Free scope:** are BERA and ASSR free like the basic test? Is a home visit charged?
+- **Starkey:** do we sell it? It appears on the live site's latest-models page but is left out for now.
+- **Claims:** confirm 10,000+ clients, 99.9% satisfaction and 10+ locations (taken from the live site).
+- **Audiologist credentials:** names, qualifications and RCI numbers, for the "Reviewed by" line and E-E-A-T.
+- **Tympanogram table:** an audiologist should review it. It's on the hearing-test page, and its source lists a non-standard "Cs" type.
+- **Tie-up centres:** do they have their own phone numbers, or do bookings go through the main number?
+- **Lead destination** beyond WhatsApp (email or a form service?), and the GTM / Google Ads IDs.
+- **Deployment target** for soundrichhearing.com: keep the current host with `.htaccess`, or use Vercel?
 
 ## Next steps
-1. Confirm the scrape is complete. Reconcile `_business-facts.json` conflicts with the user.
-2. Build the shared foundation in `site/`:
-   - `css/main.css`, built from the demo CSS with tokens consolidated, inline styles removed, no card blur, and AA fixes
-   - `js/main.js`: mobile menu, `<dialog>` booking form → WhatsApp, reveal with reduced-motion support
-   - self-hosted fonts in `fonts/`
-   - optimised images in `img/` (AVIF/WebP via sharp-cli)
-   - header/footer partials kept identical across pages; a small Node script may be used to stamp partials, while output stays plain HTML
-3. Pages, phase 1:
-   - home
-   - /hearing-aids/ (+ types, brands)
-   - /hearing-aid-price/
-   - /services/* (hearing test, PTA, BERA, OAE, tympanometry, trial, home visit, tinnitus, speech therapy, cochlear implants)
-   - /clinics/* (one page per location with MedicalClinic schema)
-   - /about/, /contact/, /book-appointment/, /faq/, /blog/ (migrated posts, consolidated, not duplicated)
-   - /privacy-policy/, /terms/
-   - 404, sitemap.xml, robots.txt
-4. QA loop with the Playwright MCP and `npm test`, Lighthouse mobile and desktop, then fix until every category scores 100.
+1. Bring every page to Performance 100 with the calibrated runs. Start with the price page; check every page type.
+2. **Clinic pages:** `/clinics/dwarka/` and `/clinics/uttam-nagar/` with full MedicalClinic schema, plus a centres hub that lists the tie-up centres.
+3. Pages from the competitor plan (`research/competitor-seo-analysis.md` §3):
+   - hearing loss and tinnitus hubs
+   - service pages: PTA, BERA, OAE, tympanometry, speech therapy and cochlear implants
+   - the FAQ page
+   - blog migration: consolidate the 274 scraped posts and don't duplicate them
+4. 301 redirects from the old WordPress URLs, in `.htaccess` (the map is in the competitor analysis).
+5. **Ads:**
+   - `/lp/` landing pages
+   - a consent banner and Consent Mode v2 before `gtmId` is set
+   - IndexNow key, and Search Console and Bing verification
+6. A Playwright and axe test suite (`npm test` currently has no tests).
+7. An off-site checklist for the owner: a Google Business Profile for each main centre, Bing Places, Apple Business Connect, and a review-request flow.

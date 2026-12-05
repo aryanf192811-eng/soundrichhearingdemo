@@ -238,3 +238,7 @@ details.faq-item[open] .faq-chev { background: var(--teal-text); fill: #fff; tra
 @media (max-width: 560px) { .cf-row { grid-template-columns: 1fr; gap: 0; margin-bottom: 0; } .consult-form { padding: 24px 20px 28px; } .consult-header { padding: 28px 20px 20px; } }
 
 @media print { .site-header, .topbar, .navbar, .action-bar, .wa-float, .cta-band, .consult-dialog, footer { display: none !important; } }
+
+/* The demo's `.card p { color: #666 }` outranks single-class rules: restate colours on card text that sits on coloured badges */
+.card .price-flag, .card .price-tier { color: #fff; font-size: .68rem; margin-top: 0; }
+.note { color: var(--slate); }
