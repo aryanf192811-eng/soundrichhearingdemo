@@ -59,15 +59,22 @@ const RULES = [
   [w('emi', 'instal', 'finance', 'loan'), ['/hearing-aid-price/emi/', '/hearing-aid-price/']],
   [w('adip', 'cghs', 'echs', 'scheme', 'insurance', 'gst', 'subsid', 'government'), ['/hearing-aid-price/schemes-insurance/', '/hearing-aid-price/']],
   [w('price', 'cost', 'cheap', 'afford', 'budget', 'lakh', 'offer', 'discount', 'dhamaka', 'deal'), ['/hearing-aid-price/']],
+  // areas served from a nearby centre (/areas/)
+  [w('greater-noida'), ['/areas/greater-noida/', '/areas/']],
+  [w('gurugram', 'gurgaon'), ['/areas/gurugram/', '/areas/']],
+  [w('faridabad'), ['/areas/faridabad/', '/areas/']],
+  [w('ghaziabad'), ['/areas/ghaziabad/', '/areas/']],
+  [w('janakpuri'), ['/areas/janakpuri/', '/areas/']],
+  [w('najafgarh'), ['/areas/najafgarh/', '/areas/']],
   // places with a real centre
   [w('dwarka', 'palam'), ['/clinics/dwarka/', '/clinics/', '/contact/']],
-  [w('uttam-nagar', 'janakpuri', 'vikaspuri', 'om-vihar'), ['/clinics/uttam-nagar/', '/clinics/', '/contact/']],
+  [w('uttam-nagar', 'vikaspuri', 'om-vihar'), ['/clinics/uttam-nagar/', '/clinics/', '/contact/']],
   [w('noida'), ['/clinics/noida/', '/clinics/', '/contact/']],
   [w('varanasi', 'banaras', 'benaras'), ['/clinics/varanasi/', '/clinics/', '/contact/']],
   [w('patna', 'bihar'), ['/clinics/patna/', '/clinics/', '/contact/']],
   [w('ahmedabad', 'gujarat'), ['/clinics/ahmedabad/', '/clinics/', '/contact/']],
   // places without a centre, and generic "near me / centre / clinic" pages
-  [w('delhi', 'gurugram', 'gurgaon', 'faridabad', 'ghaziabad', 'rohini', 'model-town', 'connaught', 'south-ex', 'chandigrah', 'chandigarh', 'meerut', 'mumbai', 'near-me', 'centre', 'center', 'clinic', 'dealer', 'audiologist'), ['/clinics/', '/contact/']],
+  [w('delhi', 'rohini', 'model-town', 'connaught', 'south-ex', 'chandigrah', 'chandigarh', 'meerut', 'mumbai', 'near-me', 'centre', 'center', 'clinic', 'dealer', 'audiologist'), ['/clinics/', '/contact/']],
   // hearing aid types and features
   [w('invisible', 'cic', 'iic', 'smallest', 'discreet'), ['/hearing-aids/invisible/', '/hearing-aids/']],
   [w('rechargeable', 'battery', 'batteries'), ['/hearing-aids/rechargeable-bluetooth/', '/hearing-aids/']],

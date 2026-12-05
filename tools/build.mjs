@@ -87,6 +87,7 @@ const NAV = [
     ['Varanasi', '/clinics/varanasi/'],
     ['Ahmedabad', '/clinics/ahmedabad/'],
     ['Patna', '/clinics/patna/'],
+    ['Areas we serve', '/areas/'],
   ] },
   { label: 'About', href: '/about/', children: [
     ['About us', '/about/'],
@@ -100,7 +101,7 @@ const FOOTER_COLS = [
   ['Hearing Aids', [['Types of hearing aids', '/hearing-aids/'], ['Hearing aid price', '/hearing-aid-price/'], ['Hearing aid brands', '/hearing-aids/brands/'], ['Signia', '/hearing-aids/brands/signia/'], ['Phonak', '/hearing-aids/brands/phonak/'], ['Oticon', '/hearing-aids/brands/oticon/']]],
   ['Services', [['Hearing test', '/services/hearing-test/'], ['Hearing aid trial', '/services/hearing-aid-trial/'], ['Hearing aid fitting', '/services/hearing-aid-fitting/'], ['Home visit', '/services/home-visit/'], ['Hearing aid repair', '/services/hearing-aid-repair/'], ['Second opinion', '/services/hearing-aid-second-opinion/'], ['BERA test', '/services/bera-test/'], ['OAE newborn screening', '/services/oae-test/'], ['All services', '/services/']]],
   ['Hearing Loss', [['Hearing loss guide', '/hearing-loss/'], ['Symptoms', '/hearing-loss/symptoms/'], ['Sudden hearing loss', '/hearing-loss/sudden-hearing-loss/'], ['Children', '/hearing-loss/children/'], ['Tinnitus', '/tinnitus/'], ['Online self-check', '/hearing-test-online/']]],
-  ['Centres', [['All centres', '/clinics/'], ['Dwarka', '/clinics/dwarka/'], ['Uttam Nagar', '/clinics/uttam-nagar/'], ['Noida', '/clinics/noida/'], ['Varanasi', '/clinics/varanasi/'], ['Patna', '/clinics/patna/'], ['Ahmedabad', '/clinics/ahmedabad/']]],
+  ['Centres', [['All centres', '/clinics/'], ['Dwarka', '/clinics/dwarka/'], ['Uttam Nagar', '/clinics/uttam-nagar/'], ['Noida', '/clinics/noida/'], ['Varanasi', '/clinics/varanasi/'], ['Patna', '/clinics/patna/'], ['Ahmedabad', '/clinics/ahmedabad/'], ['Areas we serve', '/areas/']]],
   ['Company', [['About us', '/about/'], ['FAQs', '/faq/'], ['Blog', '/blog/'], ['Contact', '/contact/'], ['Book appointment', '/book-appointment/'], ['Privacy policy', '/privacy-policy/'], ['Terms of use', '/terms/']]],
 ];
 
@@ -158,9 +159,12 @@ function picture(key, alt, opts = '') {
 
 // Clinic cards (demo .clinic-card design), generated from site.json so addresses never drift.
 // Photos are decorative placeholders (alt="") until the owner supplies real centre photos.
-function clinicCards() {
+function clinicCards(ids) {
+  const want = ids ? ids.split(',').map((x) => x.trim()) : null;
   const card = (c, i, main) => `<li class="clinic-card reveal${i % 3 ? ' reveal-d' + (i % 3) : ''}"><div class="cc-img-wrap">${picture(c.image, '', 'sizes=(min-width: 992px) 360px, 92vw')}<div class="cc-badge${main ? '' : ' cc-badge--tieup'}">${main ? 'Main Centre' : 'Tie-up Centre'}</div></div><div class="cc-body"><h3 class="cc-title">${c.name}</h3><p class="cc-region">${main ? 'Delhi NCR' : c.region}</p><p class="cc-addr">${c.address}</p><a class="cc-cta" href="${c.mapsUrl}" target="_blank" rel="noopener">Get Directions<span class="sr-only"> to ${c.name} (opens Google Maps)</span> →</a></div></li>`;
-  return `<ul class="locations-grid">${site.contactClinics.map((c, i) => card(c, i, true)).join('')}${site.tieUpCentres.map((c, i) => card(c, i + site.contactClinics.length, false)).join('')}</ul>`;
+  if (want) for (const id of want) if (![...site.contactClinics, ...site.tieUpCentres].some((c) => c.id === id)) warnings.push(`unknown centre id "${id}"`);
+  if (want) { const all = [...site.contactClinics.map((c) => [c, true]), ...site.tieUpCentres.map((c) => [c, false])]; return `<ul class="locations-grid">${want.map((id) => all.find(([c]) => c.id === id)).filter(Boolean).map(([c, main], i) => card(c, i, main)).join('')}</ul>`; }
+  return `<ul class="locations-grid">${site.contactClinics.map((c, i) => card(c, i, true)).join('')}${site.tieUpCentres.map((c, i) => card(c, i + 2, false)).join('')}</ul>`;
 }
 
 function renderFaq(faq) {
@@ -191,7 +195,7 @@ function expand(html, page) {
     .replace(/\{\{email\}\}/g, site.email)
     .replace(/\{\{hours\}\}/g, site.hours.display)
     .replace(/\{\{test-duration\}\}/g, site.testDuration)
-    .replace(/\{\{clinic-cards\}\}/g, () => clinicCards())
+    .replace(/\{\{clinic-cards(?:\s+([\w,-]+))?\}\}/g, (_, ids) => clinicCards(ids))
     .replace(/\{\{blog-cards(?:\s+(\d+))?\}\}/g, (_, n) => blogCards(n ? +n : Infinity))
     .replace(/\{\{year\}\}/g, String(new Date().getFullYear()))
     // {{faq}} renders every question; {{faq 0-5}} renders a slice, for pages that group questions under several headings

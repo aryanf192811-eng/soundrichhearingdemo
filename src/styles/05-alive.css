@@ -72,7 +72,7 @@ a, button, summary { -webkit-tap-highlight-color: rgba(14, 140, 153, 0.12); }
      on a 360px phone that left 124px-wide cards. One gutter instead. */
   .section-inner { padding-left: 0 !important; padding-right: 0 !important; }
   .container { padding-left: var(--gutter); padding-right: var(--gutter); }
-  .home-paths, .home-steps, .home-guides, .pain-points, .why-us, .services, .pricing, .testimonials, .brands, .locations, .faq, .cta-band {
+  .home-paths, .home-steps, .home-guides, .pain-points, .why-us, .services, .pricing, .products, .testimonials, .brands, .locations, .faq, .cta-band {
     padding-left: var(--gutter) !important; padding-right: var(--gutter) !important;
   }
   :root { --sec-pad: 52px; }
@@ -98,11 +98,15 @@ a, button, summary { -webkit-tap-highlight-color: rgba(14, 140, 153, 0.12); }
     scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
     margin-inline: calc(var(--gutter) * -1); padding: 6px var(--gutter) 20px;
     scrollbar-width: none;
+    /* the demo sets padding-left: 0 and a fixed width on these grids: override so the first card never touches the screen edge */
+    width: auto !important; max-width: none !important; padding-left: var(--gutter) !important; padding-right: var(--gutter) !important;
   }
   .pricing-grid::-webkit-scrollbar, .test-grid::-webkit-scrollbar, #services .services-grid::-webkit-scrollbar, #locations .locations-grid::-webkit-scrollbar { display: none; }
   .pricing-grid > *, .test-grid > *, #services .services-grid > *, #locations .locations-grid > * { flex: 0 0 84%; scroll-snap-align: start; }
   /* brands: 2×2 tiles instead of six tall cards */
-  .brands-grid { grid-template-columns: 1fr 1fr !important; gap: 12px !important; }
+  .brands-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; }
+  .brands-grid > *, .brands-grid .brand-box { min-width: 0; max-width: 100%; }
+  .brands-grid img { max-width: 100%; height: auto; }
   .brands-grid > * { padding: 14px 12px !important; }
   .brands-grid p { font-size: 0.82rem; line-height: 1.45; }
   .swipe-hint { display: flex; }
@@ -163,3 +167,8 @@ a, button, summary { -webkit-tap-highlight-color: rgba(14, 140, 153, 0.12); }
 
 .swipe-hint { display: none; align-items: center; justify-content: center; gap: 6px; margin-top: 2px; font-size: 0.8rem; font-weight: 600; color: var(--teal-text); }
 .swipe-hint svg { width: 14px; height: 14px; fill: currentColor; }
+
+/* grid children may shrink below their content width, so no hero card or table pushes past the screen edge */
+.page-hero-split > *, .grid-2 > *, .grid-3 > *, .grid-4 > * { min-width: 0; }
+.brand-hero-card, .vs-card { max-width: 100%; }
+@media (max-width: 767px) { .vs-card { padding-left: 18px; padding-right: 18px; } }

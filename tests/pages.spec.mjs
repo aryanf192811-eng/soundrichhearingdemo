@@ -23,6 +23,20 @@ for (const path of sitePaths()) {
     }
 
     expect(await page.locator('a[href^="javascript:"]').count()).toBe(0);
+
+    // layout: no sideways scrolling, and no box touching the screen edge (outside swipe rows)
+    const layout = await page.evaluate(() => {
+      const vw = document.documentElement.clientWidth, out = [];
+      if (document.documentElement.scrollWidth > vw + 1) out.push('page scrolls sideways: ' + document.documentElement.scrollWidth);
+      for (const e of document.querySelectorAll('.card, .answer, .table-wrap, .faq-item, .alert, .inline-cta, .clinic-card, .step, .brand-hero-card, .consult-form')) {
+        const r = e.getBoundingClientRect(); if (!r.width) continue;
+        let q = e.parentElement, scroller = false; while (q) { const o = getComputedStyle(q).overflowX; if ((o === 'auto' || o === 'scroll') && q.scrollWidth > q.clientWidth) { scroller = true; break; } q = q.parentElement; }
+        if (scroller) continue;
+        if (r.left < 8 || r.right > vw - 8) out.push(e.className + ' at ' + Math.round(r.left) + '/' + Math.round(vw - r.right));
+      }
+      return out.slice(0, 5);
+    });
+    expect(layout, 'layout at phone width').toEqual([]);
     expect(errors, 'console, page and CSP errors').toEqual([]);
   });
 }

@@ -1,0 +1,56 @@
+<!--meta
+{
+  "title": "Areas We Serve: Hearing Aids Across Delhi NCR | Soundrich",
+  "description": "Soundrich Hearing serves 10+ locations from 6 centres. Find your nearest centre from Gurugram, Faridabad, Ghaziabad, Greater Noida, Janakpuri or Najafgarh.",
+  "ogTitle": "Areas we serve: hearing aids and hearing tests across Delhi NCR",
+  "crumb": "Areas we serve",
+  "breadcrumb": [["Centres", "/clinics/"]],
+  "type": "CollectionPage",
+  "updated": "2026-12-05",
+  "faq": [
+    { "q": "Which areas does Soundrich Hearing serve?", "a": "Soundrich Hearing serves 10+ locations from 6 centres: main centres in Dwarka and Uttam Nagar, Delhi, and tie-up centres in Noida, Varanasi, Ahmedabad and Patna. Free home visits are available across Delhi NCR, including Gurugram, Faridabad, Ghaziabad and Greater Noida." },
+    { "q": "Is the price the same in every area?", "a": "Yes. Prices are the same everywhere. Digital hearing aids start from ₹20,990 per ear, and EMI from 6 to 24 months is available. The basic hearing test and home visits are free." }
+  ]
+}
+-->
+<section class="page-hero" aria-labelledby="hero-h">
+  <div class="container">
+    <p class="eyebrow">Areas we serve</p>
+    <h1 id="hero-h">Hearing care across <em>Delhi NCR</em> and beyond</h1>
+    <p class="lead">Soundrich Hearing serves {{site.stats.centres}} locations from 6 centres. Pick your area to see your nearest centre, how to get there, and how a free home visit works.</p>
+    {{updated}}
+    <div class="btn-row">
+      <a class="btn btn--gold btn--lg" href="{{tel}}" data-track="call">{{icon phone}} Call {{phone}}</a>
+      <a class="btn btn--wa btn--lg" href="{{wa:Hello Soundrich Hearing, which centre is nearest to me? My area is: }}" data-track="whatsapp" target="_blank" rel="noopener">{{icon whatsapp}} Ask for your nearest centre</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="areas-h">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Choose your area</p>
+      <h2 id="areas-h" class="section-title">Where is my nearest Soundrich centre?</h2>
+      <div class="answer"><p>In West Delhi, our main centres in Dwarka and Uttam Nagar are closest: Janakpuri, Najafgarh and Gurugram patients usually visit one of them. East of the Yamuna, our Noida Sector-27 tie-up centre serves Ghaziabad and Greater Noida. Anywhere in Delhi NCR, including Faridabad, you can book a free home visit instead.</p></div>
+    </div>
+    <ul class="grid-3">
+      <li><a class="card card--hover" href="/areas/janakpuri/"><span class="icon-chip">{{icon pin}}</span><h3>Janakpuri</h3><p>Nearest: Uttam Nagar, a few Blue Line stops away.</p><span class="link-arrow">Janakpuri {{icon arrow}}</span></a></li>
+      <li><a class="card card--hover" href="/areas/najafgarh/"><span class="icon-chip">{{icon pin}}</span><h3>Najafgarh</h3><p>Nearest: Dwarka Sector-11, via the Grey and Blue Lines.</p><span class="link-arrow">Najafgarh {{icon arrow}}</span></a></li>
+      <li><a class="card card--hover" href="/areas/gurugram/"><span class="icon-chip">{{icon pin}}</span><h3>Gurugram</h3><p>Nearest: Dwarka Sector-11, along the Dwarka Expressway.</p><span class="link-arrow">Gurugram {{icon arrow}}</span></a></li>
+      <li><a class="card card--hover" href="/areas/ghaziabad/"><span class="icon-chip">{{icon pin}}</span><h3>Ghaziabad</h3><p>Nearest: our Noida Sector-27 tie-up centre.</p><span class="link-arrow">Ghaziabad {{icon arrow}}</span></a></li>
+      <li><a class="card card--hover" href="/areas/greater-noida/"><span class="icon-chip">{{icon pin}}</span><h3>Greater Noida</h3><p>Nearest: Noida Sector-27, via the Aqua and Blue Lines.</p><span class="link-arrow">Greater Noida {{icon arrow}}</span></a></li>
+      <li><a class="card card--hover" href="/areas/faridabad/"><span class="icon-chip">{{icon pin}}</span><h3>Faridabad</h3><p>Best option: a free home visit, or Noida Sector-27.</p><span class="link-arrow">Faridabad {{icon arrow}}</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--mist" aria-labelledby="centres-h">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Our centres</p>
+      <h2 id="centres-h" class="section-title">Where are the 6 Soundrich centres?</h2>
+      <div class="answer"><p>The two main centres are in Dwarka Sector-11 and Uttam Nagar, Delhi. Tie-up centres in Noida, Varanasi, Ahmedabad and Patna extend our care beyond Delhi. Every centre is open {{hours}}, and all bookings go through {{phone}}, by call or WhatsApp.</p></div>
+    </div>
+    {{clinic-cards}}
+  </div>
+</section>
