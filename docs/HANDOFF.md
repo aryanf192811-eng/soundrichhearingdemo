@@ -116,6 +116,8 @@
 - **Google Ads:** account 577-371-6621 started but the setup wizard stops at campaign + payment; the owner chooses budget and enters billing. Then add Ads conversion tags (AW- ID + labels) to `tools/gtm-container.mjs` and link GA4 ↔ Ads.
 - **Google Business Profiles:** Dwarka (4.9★, 184 reviews) and Uttam Nagar (4.9★, 45) exist, managed by another account (so…@gmail.com). The owner adds us as Manager. Site links them via `gbpUrl` (maps cid).
 
+- **Google Ads plan and policy rules:** see `docs/GOOGLE-ADS-PLAYBOOK.md` (health-policy limits, safe keywords and copy, campaign structure, day-1 checklist).
+
 ## Still open (ask the owner)
 - Google Ads budget and billing; optionally the Meta Pixel ID.
 - Manager access to both Google Business Profiles.
