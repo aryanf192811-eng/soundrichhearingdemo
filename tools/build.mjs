@@ -126,9 +126,10 @@ function picture(key, alt, opts = '') {
   const o = Object.fromEntries(opts.split(/,(?=\s*[a-z]+(?:=|,|$))/).filter(Boolean).map((x) => { const i = x.indexOf('='); return i < 0 ? [x.trim(), true] : [x.slice(0, i).trim(), x.slice(i + 1).trim()]; }));
   const sizes = o.sizes || '(min-width: 1200px) 600px, (min-width: 768px) 50vw, 100vw';
   const srcset = (fmt) => m.widths.map((w) => `/assets/img/${key}-${w}.${fmt} ${w}w`).join(', ');
-  const eager = o.eager === true || o.eager === 'true';
+  // eager: load at normal priority (hero photos on phones sit below the fold); lcp: also fetchpriority=high
+  const eager = o.eager === true || o.eager === 'true' || !!o.lcp;
   const cls = o.class ? ` class="${o.class}"` : '';
-  return `<picture><source type="image/avif" srcset="${srcset('avif')}" sizes="${sizes}"><source type="image/webp" srcset="${srcset('webp')}" sizes="${sizes}"><img src="/assets/img/${key}-${m.widths[m.widths.length - 1]}.webp" alt="${esc(alt)}" width="${m.width}" height="${m.height}"${cls} ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`;
+  return `<picture><source type="image/avif" srcset="${srcset('avif')}" sizes="${sizes}"><source type="image/webp" srcset="${srcset('webp')}" sizes="${sizes}"><img src="/assets/img/${key}-${m.widths[m.widths.length - 1]}.webp" alt="${esc(alt)}" width="${m.width}" height="${m.height}"${cls} ${o.lcp ? 'fetchpriority="high"' : eager ? 'loading="eager"' : 'loading="lazy"'} decoding="async"></picture>`;
 }
 
 // Clinic cards (demo .clinic-card design), generated from site.json so addresses never drift.
@@ -364,11 +365,10 @@ function layout(page, body) {
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/dm-sans-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/dm-serif-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/dm-serif-display-italic.woff2" as="font" type="font/woff2" crossorigin>
-<!--INLINE_CSS-->
+${/<h1[^>]*>(?:(?!<\/h1>)[\s\S])*<em>/.test(body) ? '<link rel="preload" href="/assets/fonts/dm-serif-display-italic.woff2" as="font" type="font/woff2" crossorigin>\n' : ''}<!--INLINE_CSS-->
 <script>document.documentElement.className='js'</script>
 <script type="application/ld+json">${schemaFor(page)}</script>
-<script src="/assets/js/main.js?v=${BUILD_HASH}" defer></script>
+<script src="/assets/js/main.js" defer></script>
 </head>
 <body data-wa="${site.whatsapp}"${page.bodyClass ? ` class="${page.bodyClass}"` : ''}${site.gtmId ? ` data-gtm="${site.gtmId}"` : ''}>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -397,7 +397,6 @@ function preloadTag(key) {
 function walk(dir) {
   return readdirSync(dir).flatMap((f) => { const p = join(dir, f); return statSync(p).isDirectory() ? walk(p) : p.endsWith('.html') ? [p] : []; });
 }
-const BUILD_HASH = Date.now().toString(36);
 
 // Remove only what the previous build generated (pages that were renamed/deleted disappear too)
 const generated = [];
