@@ -70,6 +70,7 @@ const NAV = [
     ['Hearing aid fitting', '/services/hearing-aid-fitting/'],
     ['Home visit', '/services/home-visit/'],
     ['Hearing aid repair', '/services/hearing-aid-repair/'],
+    ['Second opinion', '/services/hearing-aid-second-opinion/'],
     ['BERA test', '/services/bera-test/'],
     ['OAE newborn screening', '/services/oae-test/'],
   ] },
@@ -97,7 +98,7 @@ const NAV = [
 ];
 const FOOTER_COLS = [
   ['Hearing Aids', [['Types of hearing aids', '/hearing-aids/'], ['Hearing aid price', '/hearing-aid-price/'], ['Hearing aid brands', '/hearing-aids/brands/'], ['Signia', '/hearing-aids/brands/signia/'], ['Phonak', '/hearing-aids/brands/phonak/'], ['Oticon', '/hearing-aids/brands/oticon/']]],
-  ['Services', [['Hearing test', '/services/hearing-test/'], ['Hearing aid trial', '/services/hearing-aid-trial/'], ['Hearing aid fitting', '/services/hearing-aid-fitting/'], ['Home visit', '/services/home-visit/'], ['Hearing aid repair', '/services/hearing-aid-repair/'], ['BERA test', '/services/bera-test/'], ['OAE newborn screening', '/services/oae-test/'], ['All services', '/services/']]],
+  ['Services', [['Hearing test', '/services/hearing-test/'], ['Hearing aid trial', '/services/hearing-aid-trial/'], ['Hearing aid fitting', '/services/hearing-aid-fitting/'], ['Home visit', '/services/home-visit/'], ['Hearing aid repair', '/services/hearing-aid-repair/'], ['Second opinion', '/services/hearing-aid-second-opinion/'], ['BERA test', '/services/bera-test/'], ['OAE newborn screening', '/services/oae-test/'], ['All services', '/services/']]],
   ['Hearing Loss', [['Hearing loss guide', '/hearing-loss/'], ['Symptoms', '/hearing-loss/symptoms/'], ['Sudden hearing loss', '/hearing-loss/sudden-hearing-loss/'], ['Children', '/hearing-loss/children/'], ['Tinnitus', '/tinnitus/'], ['Online self-check', '/hearing-test-online/']]],
   ['Centres', [['All centres', '/clinics/'], ['Dwarka', '/clinics/dwarka/'], ['Uttam Nagar', '/clinics/uttam-nagar/'], ['Noida', '/clinics/noida/'], ['Varanasi', '/clinics/varanasi/'], ['Patna', '/clinics/patna/'], ['Ahmedabad', '/clinics/ahmedabad/']]],
   ['Company', [['About us', '/about/'], ['FAQs', '/faq/'], ['Blog', '/blog/'], ['Contact', '/contact/'], ['Book appointment', '/book-appointment/'], ['Privacy policy', '/privacy-policy/'], ['Terms of use', '/terms/']]],

@@ -29,6 +29,7 @@ const RULES = [
   [/how-do-hearing-aids-work|how-hearing-aids-work/, ['/blog/how-hearing-aids-work/', '/hearing-aids/']],
   [/^(?!.*test).*online/, ['/blog/online-vs-clinic-hearing-aids/', '/hearing-aids/']],
   [/mild-hearing-loss|with-a-mild/, ['/blog/mild-hearing-loss-hearing-aids/', '/hearing-loss/']],
+  [w('second-opinion', 'not-happy', 'not-working-hearing-aid'), ['/services/hearing-aid-second-opinion/', '/services/hearing-aid-repair/']],
   [w('bera', 'abr', 'brainstem'), ['/services/bera-test/', '/services/hearing-test/']],
   [w('oae', 'otoacoustic', 'newborn-hearing', 'newborn-screening'), ['/services/oae-test/', '/services/hearing-test/']],
   [/signia.*-vs-.*oticon|oticon.*-vs-.*signia/, ['/hearing-aids/brands/signia-vs-oticon/']],
