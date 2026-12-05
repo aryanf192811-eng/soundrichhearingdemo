@@ -381,3 +381,13 @@ address { font-style: normal; }
 .scale .scale-db { display: block; font-family: var(--f-head); font-size: 1.35rem; color: var(--charcoal); line-height: 1.1; }
 .scale h3 { font-size: 1rem; margin: 6px 0 4px; color: var(--teal-dark); }
 .scale p { font-size: .9rem; color: var(--slate); line-height: 1.5; }
+
+/* Brand page hero: logo card with starting price */
+.brand-hero-card { justify-self: center; width: 100%; max-width: 380px; background: #fff; color: var(--charcoal); border-radius: var(--r-xl); padding: 32px 28px; text-align: center; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .45); border: 1px solid rgba(255, 255, 255, .6); }
+.brand-hero-card picture { display: flex; justify-content: center; }
+.brand-hero-card img { width: auto; max-width: 200px; max-height: 88px; object-fit: contain; }
+.brand-hero-card .bhc-price { font-family: var(--f-head); font-size: 1.9rem; line-height: 1.15; color: var(--teal-dark); margin-top: 18px; }
+.brand-hero-card .bhc-sub { color: var(--slate); font-size: .92rem; margin-top: 4px; }
+.brand-hero-card .bhc-list { list-style: none; display: grid; gap: 10px; text-align: left; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border-soft); }
+.brand-hero-card .bhc-list li { display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: .95rem; }
+.brand-hero-card .bhc-list svg { flex: 0 0 auto; width: 22px; height: 22px; padding: 3px; border-radius: 7px; background: var(--teal-light); fill: var(--teal-dark); }
