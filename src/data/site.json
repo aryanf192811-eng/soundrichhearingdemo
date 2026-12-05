@@ -43,7 +43,8 @@
     "country": "IN",
     "lat": 28.587462775689406,
     "lng": 77.04210707578292,
-    "mapsUrl": "https://maps.google.com/?q=28.587462775689406,77.04210707578292"
+    "mapsUrl": "https://maps.google.com/?cid=17893135222462277218",
+    "gbpUrl": "https://maps.google.com/?cid=17893135222462277218"
   },
   "contactClinics": [
     {
@@ -58,7 +59,8 @@
       "address": "Flat No. 63, Ground Floor, Sunview Apartment, Pocket-4, Sector-11, Dwarka, New Delhi – 110075",
       "lat": 28.587462775689406,
       "lng": 77.04210707578292,
-      "mapsUrl": "https://maps.google.com/?q=28.587462775689406,77.04210707578292",
+      "mapsUrl": "https://maps.google.com/?cid=17893135222462277218",
+      "gbpUrl": "https://maps.google.com/?cid=17893135222462277218",
       "image": "clinic-reception"
     },
     {
@@ -73,7 +75,8 @@
       "address": "E-9, Flat No. 101, Om Vihar Extension, Uttam Nagar, Delhi – 110059",
       "lat": 28.618002491488486,
       "lng": 77.04904231542902,
-      "mapsUrl": "https://maps.google.com/?q=28.618002491488486,77.04904231542902",
+      "mapsUrl": "https://maps.google.com/?cid=10729790905550158102",
+      "gbpUrl": "https://maps.google.com/?cid=10729790905550158102",
       "image": "audiometry-room"
     }
   ],

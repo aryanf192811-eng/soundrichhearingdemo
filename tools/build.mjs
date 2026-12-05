@@ -262,7 +262,7 @@ const clinicNodes = () => site.contactClinics.map((c) => ({
   priceRange: '₹₹', currenciesAccepted: 'INR', paymentAccepted: 'Cash, Credit Card, Debit Card, UPI, EMI',
   address: { '@type': 'PostalAddress', streetAddress: c.street, addressLocality: c.locality === c.city ? c.city : `${c.locality}, ${c.city}`, addressRegion: c.region, postalCode: c.postalCode, addressCountry: 'IN' },
   geo: { '@type': 'GeoCoordinates', latitude: c.lat, longitude: c.lng },
-  hasMap: c.mapsUrl,
+  hasMap: c.mapsUrl, ...(c.gbpUrl ? { sameAs: [c.gbpUrl] } : {}),
   openingHoursSpecification: site.hours.spec.map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.days, opens: h.opens, closes: h.closes })),
   medicalSpecialty: 'Otolaryngologic',
   availableService: ['Pure Tone Audiometry', 'Tympanometry', 'Otoacoustic Emissions test', 'BERA test', 'ASSR test', 'Hearing aid trial', 'Hearing aid fitting', 'Home visit'].map((n) => ({ '@type': 'MedicalProcedure', name: n })),
