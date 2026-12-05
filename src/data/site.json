@@ -1,7 +1,6 @@
 {
   "_note": "SINGLE SOURCE OF TRUTH for business facts. Every page, schema block, sitemap and llms.txt reads from here. Values marked in _pending are taken from the live site but conflict with other pages there; confirm them with the owner (see docs/HANDOFF.md).",
   "_pending": [
-    "reviewer: no audiologist names or RCI numbers are published yet",
     "tie-up centres: phone numbers / whether bookings go through the main number"
   ],
   "url": "https://soundrichhearing.com",
@@ -112,8 +111,22 @@
     "2026-12-05 owner: BERA and ASSR are charged; the basic hearing test is free; home visits are free of charge",
     "2026-12-05 owner: Soundrich sells Starkey",
     "2026-12-05: 10,000+ clients and 99.9% satisfaction confirmed by the owner",
-    "2026-12-05: 6 centres, operating across 10+ locations (owner via account manager)"
+    "2026-12-05: 6 centres, operating across 10+ locations (owner via account manager)",
+    "2026-12-05 owner: free home visits cover the whole of Delhi NCR",
+    "2026-12-05 owner: hearing aids bought elsewhere are serviced too (fee not yet confirmed, so none is published)",
+    "2026-12-05 owner: permission to publish the testimonials on the site",
+    "2026-12-05 owner: reviewer is Mr. Mritunjay Kumar, RCI CRR No. A14052 (BASLP 2008, registered 15-09-2009, valid to 12-03-2029). Publish only name, role, qualification and registration number; never the address, father's name or certificate image"
   ],
+  "reviewer": {
+    "prefix": "Mr.",
+    "name": "Mritunjay Kumar",
+    "jobTitle": "Audiologist and Speech-Language Pathologist",
+    "qualification": "Bachelor in Audiology and Speech-Language Pathology (BASLP), 2008",
+    "rci": "A14052",
+    "rciCategory": "Audiologist and Speech Pathologist",
+    "rciSince": "2009",
+    "rciValidUntil": "2029-03-12"
+  },
   "testDuration": "20–30 minutes",
   "tieUpCentres": [
     {

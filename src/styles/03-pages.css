@@ -57,7 +57,9 @@
 .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 10px; }
 .eyebrow::before { content: ''; width: 16px; height: 2px; background: currentColor; border-radius: 1px; display: block; }
 .lead { font-size: 1.05rem; color: var(--slate); line-height: 1.6; font-weight: 500; }
-.byline { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--slate-light); margin-top: 16px; }
+.byline { display: block; font-size: 0.85rem; line-height: 1.6; color: var(--slate-light); margin-top: 16px; }
+.byline svg { vertical-align: -2px; margin-right: 6px; }
+.byline a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .byline svg { width: 15px; height: 15px; fill: currentColor; }
 .prose { color: #555; font-size: 1rem; line-height: 1.7; }
 .prose > * + * { margin-top: 1em; }
@@ -290,6 +292,7 @@ address { font-style: normal; }
   .table td::before, .table th::before { content: attr(data-label); position: absolute; left: 0; top: 4px; width: 40%; font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--teal-text); padding-top: .15em; line-height: 1.4; }
   .table tbody th:first-child { display: block; font-size: 1rem; padding: 0 0 6px; }
   .table tbody th:first-child::before { content: none; }
+  .table td:not([data-label]) { padding-left: 0; }
 }
 .brand-card picture { display: flex; justify-content: center; width: 100%; }
 

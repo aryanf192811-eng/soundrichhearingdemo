@@ -102,13 +102,17 @@
 - The basic test is **free**. **BERA and ASSR are charged.** **Home visits are free.**
 - Soundrich **sells Starkey**.
 - **Leads go through WhatsApp only for now.**
+- **Free home visits cover the whole of Delhi NCR.**
+- Hearing aids **bought elsewhere are serviced** (fee not confirmed, so none is published).
+- **Testimonials may be published** (permission given).
+- **Reviewer:** Mr. Mritunjay Kumar, Audiologist and Speech-Language Pathologist, BASLP (2008), RCI CRR No. A14052 (valid to 12-03-2029). Every `{{updated}}` byline names him and links to `/about/#team`; schema carries `reviewedBy` → Person with `hasCredential`. Publish only name, role, qualification and RCI number. Renewal is due by March 2029: update `site.reviewer` then.
 
 ## Still open (ask the owner)
 - GTM container ID, Google Ads conversion IDs and labels, GA4 ID, and optionally the Meta Pixel ID.
 - Domain access: DNS for Vercel and Search Console verification.
 - BERA and ASSR fees: publish them or not.
-- 10,000+ clients and 99.9% satisfaction: confirmed 2026-12-05 and shown. "10+ locations" is still unconfirmed, so the site shows 6 centres.
-- Audiologist names, qualifications and RCI numbers, for a visible "Reviewed by" line and `reviewedBy` schema.
+- Fee for servicing hearing aids bought elsewhere (publish or not).
+- Other audiologists at each centre (optional, for the About team section).
 - Tie-up centres: their own phone numbers, or the main number?
 - Google Business Profile, Justdial and Practo links, to add to `sameAs` once verified.
 
@@ -126,6 +130,6 @@
 ## Next steps
 1. Once domain access exists: connect the domain in Vercel, set up Search Console and Bing, submit the sitemap, and run IndexNow.
 2. Once the IDs arrive: set `gtmId`, configure the GA4 and Ads conversion tags in GTM on the dataLayer events above, and test in GTM preview.
-3. Add the "Reviewed by" audiologist line and schema when credentials arrive.
+3. Have Mr. Mritunjay Kumar actually read the health pages he is named on; correct anything he flags.
 4. More keyword pages from `research/competitor-seo-analysis.md` §3: PTA, BERA, OAE, tympanometry, speech therapy and an FAQ page. Also more brand comparisons, such as Signia vs Oticon and ReSound vs Phonak.
-5. Owner items from the audit: written permission for each testimonial, audiologist names and RCI numbers, SPF/DKIM/DMARC on the domain's email, and a professional security review if patient data is ever stored on a server.
+5. Owner items from the audit: SPF/DKIM/DMARC on the domain's email, and a professional security review if patient data is ever stored on a server.

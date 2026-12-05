@@ -200,9 +200,13 @@ function expand(html, page) {
     .replace(/\{\{year\}\}/g, String(new Date().getFullYear()))
     // {{faq}} renders every question; {{faq 0-5}} renders a slice, for pages that group questions under several headings
     .replace(/\{\{faq(?:\s+(\d+)-(\d+))?\}\}/g, (_, a, b) => { page._faqPlaced = true; return renderFaq(a ? page.faq.slice(+a, +b) : page.faq); })
-    .replace(/\{\{updated\}\}/g, () => page.lang === 'hi-IN'
-      ? `<p class="byline">${icon('calendar')} अपडेट: <time datetime="${page.updated}">${new Date(page.updated + 'T00:00:00').toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</time> · Soundrich Hearing क्लिनिकल टीम की जानकारी</p>`
-      : `<p class="byline">${icon('calendar')} Updated <time datetime="${page.updated}">${fmtDate(page.updated)}</time> · Information from the Soundrich Hearing clinical team</p>`)
+    .replace(/\{\{updated\}\}/g, () => {
+      const r = site.reviewer; page._reviewed = !!r;
+      const who = r ? `<a href="/about/#team">${esc(r.prefix + ' ' + r.name)}</a>` : '';
+      return page.lang === 'hi-IN'
+        ? `<p class="byline">${icon('calendar')} अपडेट: <time datetime="${page.updated}">${new Date(page.updated + 'T00:00:00').toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</time> · ${r ? `समीक्षा: ${who}, ऑडियोलॉजिस्ट (RCI रजि. ${esc(r.rci)})` : 'Soundrich Hearing क्लिनिकल टीम की जानकारी'}</p>`
+        : `<p class="byline">${icon('calendar')} Updated <time datetime="${page.updated}">${fmtDate(page.updated)}</time> · ${r ? `Reviewed by ${who}, Audiologist (RCI Reg. ${esc(r.rci)})` : 'Information from the Soundrich Hearing clinical team'}</p>`;
+    })
     .replace(/\{\{site\.([\w.]+)\}\}/g, (_, p) => { const v = get(site, p); if (v == null) warnings.push(`${page.path}: unknown {{site.${p}}}`); return esc(Array.isArray(v) ? v.slice(0, -1).join(', ') + ' and ' + v.at(-1) : v ?? ''); });
 }
 // Blog index: one card per page with meta "article": true, newest first (meta "icon", "section", "cardText").
@@ -225,6 +229,21 @@ const fmtDate = (d) => new Date(d + 'T00:00:00').toLocaleDateString('en-IN', { d
 
 // -------------------------------------------------------------------- schema
 const ORG_ID = abs('/#organization');
+// The audiologist who reviews page content (site.reviewer). Pages that print the {{updated}} byline name them and
+// carry reviewedBy in schema; only name, role, qualification and RCI registration are published.
+const REVIEWER_ID = abs('/about/#reviewer');
+const reviewerNode = () => {
+  const r = site.reviewer;
+  return {
+    '@type': 'Person', '@id': REVIEWER_ID, name: r.name, honorificPrefix: r.prefix, jobTitle: r.jobTitle,
+    worksFor: { '@id': ORG_ID }, url: abs('/about/#team'), knowsAbout: ['Audiology', 'Hearing aids', 'Hearing tests', 'Speech-language pathology'],
+    hasCredential: [
+      { '@type': 'EducationalOccupationalCredential', name: r.qualification, credentialCategory: 'degree' },
+      { '@type': 'EducationalOccupationalCredential', name: `RCI registration, ${r.rciCategory}`, credentialCategory: 'license',
+        identifier: r.rci, recognizedBy: { '@type': 'GovernmentOrganization', name: 'Rehabilitation Council of India', url: 'https://www.rehabcouncil.nic.in/' } },
+    ],
+  };
+};
 const clinicId = (c) => abs(`/clinics/${c.id}/#clinic`);
 const orgNode = () => ({
   '@type': 'MedicalOrganization', '@id': ORG_ID, name: site.name, legalName: site.legalName, url: abs('/'),
@@ -263,8 +282,10 @@ function schemaFor(page) {
       ...(crumbs.length > 1 ? { breadcrumb: { '@id': url + '#breadcrumb' } } : {}),
       ...(pageSources(page).length ? { citation: pageSources(page).map((x) => ({ '@type': 'CreativeWork', name: x.name, url: x.url, publisher: { '@type': 'Organization', name: x.publisher }, ...(x.year ? { datePublished: x.year } : {}) })) } : {}),
       ...(page.type === 'MedicalWebPage' ? { lastReviewed: page.updated, audience: { '@type': 'PeopleAudience', audienceType: 'Patients' } } : {}),
+      ...(page._reviewed && site.reviewer ? { reviewedBy: { '@id': REVIEWER_ID } } : {}),
     },
   ];
+  if (page._reviewed && site.reviewer) graph.push(reviewerNode());
   if (crumbs.length > 1) graph.push({ '@type': 'BreadcrumbList', '@id': url + '#breadcrumb', itemListElement: crumbs.map(([n, p], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: abs(p) })) });
   if (page.clinic === true) graph.push(...clinicNodes());
   else if (page.clinic) graph.push(...clinicNodes().filter((n) => n['@id'] === abs(`/clinics/${page.clinic}/#clinic`)));
@@ -723,7 +744,9 @@ emit('llms.txt', `# ${site.name}
 - Tie-up centres: ${site.tieUpCentres.map((c) => `${c.name}: ${c.address}`).join('; ')}
 - Hours (all centres): ${site.hours.display}
 - A hearing test takes ${site.testDuration}
-- Free basic hearing test, free 7-day hearing aid trial, free home visits; BERA and ASSR tests are charged
+- Free basic hearing test, free 7-day hearing aid trial, free home visits anywhere in Delhi NCR; BERA and ASSR tests are charged
+- Hearing aids bought elsewhere (any major brand) are serviced too
+${site.reviewer ? `- Health content reviewed by ${site.reviewer.prefix} ${site.reviewer.name}, ${site.reviewer.jobTitle}, ${site.reviewer.qualification}, RCI CRR No. ${site.reviewer.rci}` : ""}
 - Book: ${abs('/book-appointment/')}
 
 ## Hearing aids
