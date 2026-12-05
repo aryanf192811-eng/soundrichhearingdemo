@@ -235,7 +235,7 @@
     },
     {
       "source": "/a-9-point-hearing-aid-maintenance-checklist-to-ensure-their-longevity/",
-      "destination": "/services/",
+      "destination": "/services/hearing-aid-repair/",
       "statusCode": 301
     },
     {
@@ -445,7 +445,7 @@
     },
     {
       "source": "/bluetooth-hearing-aids-signia-vs-phonak-vs-widex-vs-oticon/",
-      "destination": "/hearing-aids/brands/signia/",
+      "destination": "/hearing-aids/brands/phonak-vs-signia/",
       "statusCode": 301
     },
     {
@@ -745,7 +745,7 @@
     },
     {
       "source": "/hearing-aid-repair-center-near-me/",
-      "destination": "/services/",
+      "destination": "/services/hearing-aid-repair/",
       "statusCode": 301
     },
     {
@@ -1050,7 +1050,7 @@
     },
     {
       "source": "/protect-your-ears-know-about-the-dangers-of-overusing-earphones-and-how-to-avoid-them-2/",
-      "destination": "/hearing-loss/",
+      "destination": "/hearing-loss/noise-induced/",
       "statusCode": 301
     },
     {
@@ -1155,7 +1155,7 @@
     },
     {
       "source": "/signia-pure-chargego-bct-ix-vs-phonak-bluetooth-hearing-aids-which-one-is-best-for-you/",
-      "destination": "/hearing-aids/brands/signia/",
+      "destination": "/hearing-aids/brands/phonak-vs-signia/",
       "statusCode": 301
     },
     {
@@ -1280,7 +1280,7 @@
     },
     {
       "source": "/the-best-hearing-aids-for-senior-citizens-a-complete-guide/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-aids/seniors/",
       "statusCode": 301
     },
     {
@@ -1335,7 +1335,7 @@
     },
     {
       "source": "/things-you-must-know-about-noise-induced-hearing-loss-nihl/",
-      "destination": "/hearing-loss/",
+      "destination": "/hearing-loss/noise-induced/",
       "statusCode": 301
     },
     {
@@ -1350,7 +1350,7 @@
     },
     {
       "source": "/top-5-best-hearing-aids-for-seniors-expert-recommendations-for-old-age/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-aids/seniors/",
       "statusCode": 301
     },
     {
@@ -1475,7 +1475,7 @@
     },
     {
       "source": "/what-hearing-aid-is-best-in-india-for-old-age/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-aids/seniors/",
       "statusCode": 301
     },
     {
@@ -2065,7 +2065,7 @@
     },
     {
       "source": "/tag/hearing-aid-repair-center-near-me/",
-      "destination": "/services/",
+      "destination": "/services/hearing-aid-repair/",
       "statusCode": 301
     },
     {

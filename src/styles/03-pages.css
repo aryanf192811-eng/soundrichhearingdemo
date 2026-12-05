@@ -391,3 +391,9 @@ address { font-style: normal; }
 .brand-hero-card .bhc-list { list-style: none; display: grid; gap: 10px; text-align: left; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border-soft); }
 .brand-hero-card .bhc-list li { display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: .95rem; }
 .brand-hero-card .bhc-list svg { flex: 0 0 auto; width: 22px; height: 22px; padding: 3px; border-radius: 7px; background: var(--teal-light); fill: var(--teal-dark); }
+
+/* Comparison hero: two logos with a "vs" badge */
+.vs-logos { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.vs-logos picture { flex: 1 1 0; }
+.vs-logos img { max-width: 130px; max-height: 64px; }
+.vs-badge { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--gold); color: var(--charcoal); font-family: var(--f-head); font-size: 1.15rem; }

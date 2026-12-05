@@ -36,12 +36,16 @@ const NAV = [
     ['Starkey', '/hearing-aids/brands/starkey/'],
     ['Invisible hearing aids', '/hearing-aids/invisible/'],
     ['Rechargeable and Bluetooth', '/hearing-aids/rechargeable-bluetooth/'],
+    ['Hearing aids for seniors', '/hearing-aids/seniors/'],
+    ['Phonak vs Signia', '/hearing-aids/brands/phonak-vs-signia/'],
+    ['Oticon vs Phonak', '/hearing-aids/brands/oticon-vs-phonak/'],
   ] },
   { label: 'Hearing Loss', href: '/hearing-loss/', children: [
     ['Hearing loss guide', '/hearing-loss/'],
     ['Signs and symptoms', '/hearing-loss/symptoms/'],
     ['Sudden hearing loss', '/hearing-loss/sudden-hearing-loss/'],
     ['Hearing loss in children', '/hearing-loss/children/'],
+    ['Noise-induced hearing loss', '/hearing-loss/noise-induced/'],
     ['Tinnitus', '/tinnitus/'],
     ['Online hearing self-check', '/hearing-test-online/'],
   ] },
@@ -52,6 +56,7 @@ const NAV = [
     ['Hearing aid trial', '/services/hearing-aid-trial/'],
     ['Hearing aid fitting', '/services/hearing-aid-fitting/'],
     ['Home visit', '/services/home-visit/'],
+    ['Hearing aid repair', '/services/hearing-aid-repair/'],
   ] },
   { label: 'Price', href: '/hearing-aid-price/', children: [
     ['Hearing aid price list', '/hearing-aid-price/'],
@@ -74,7 +79,7 @@ const NAV = [
 ];
 const FOOTER_COLS = [
   ['Hearing Aids', [['Types of hearing aids', '/hearing-aids/'], ['Hearing aid price', '/hearing-aid-price/'], ['Hearing aid brands', '/hearing-aids/brands/'], ['Signia', '/hearing-aids/brands/signia/'], ['Phonak', '/hearing-aids/brands/phonak/'], ['Oticon', '/hearing-aids/brands/oticon/']]],
-  ['Services', [['Hearing test', '/services/hearing-test/'], ['Hearing aid trial', '/services/hearing-aid-trial/'], ['Hearing aid fitting', '/services/hearing-aid-fitting/'], ['Home visit', '/services/home-visit/'], ['All services', '/services/']]],
+  ['Services', [['Hearing test', '/services/hearing-test/'], ['Hearing aid trial', '/services/hearing-aid-trial/'], ['Hearing aid fitting', '/services/hearing-aid-fitting/'], ['Home visit', '/services/home-visit/'], ['Hearing aid repair', '/services/hearing-aid-repair/'], ['All services', '/services/']]],
   ['Hearing Loss', [['Hearing loss guide', '/hearing-loss/'], ['Symptoms', '/hearing-loss/symptoms/'], ['Sudden hearing loss', '/hearing-loss/sudden-hearing-loss/'], ['Children', '/hearing-loss/children/'], ['Tinnitus', '/tinnitus/'], ['Online self-check', '/hearing-test-online/']]],
   ['Centres', [['All centres', '/clinics/'], ['Dwarka', '/clinics/dwarka/'], ['Uttam Nagar', '/clinics/uttam-nagar/'], ['Noida', '/clinics/noida/'], ['Varanasi', '/clinics/varanasi/'], ['Patna', '/clinics/patna/'], ['Ahmedabad', '/clinics/ahmedabad/']]],
   ['Company', [['About us', '/about/'], ['Contact', '/contact/'], ['Book appointment', '/book-appointment/'], ['Privacy policy', '/privacy-policy/'], ['Terms of use', '/terms/']]],

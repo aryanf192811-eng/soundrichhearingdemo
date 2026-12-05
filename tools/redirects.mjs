@@ -16,6 +16,9 @@ const RULES = [
   [/^\/author\//, ['/about/']],
   [/^\/(header|footer)\//, ['/']],
   [/^\/hearing-aid-dealer-in-delhi\/$/, ['/hearing-aids/brands/']],
+  // brand comparisons (before single brands)
+  [/signia.*-vs-.*phonak|phonak.*-vs-.*signia/, ['/hearing-aids/brands/phonak-vs-signia/']],
+  [/oticon.*-vs-.*phonak|phonak.*-vs-.*oticon/, ['/hearing-aids/brands/oticon-vs-phonak/']],
   // brands (before price, so "signia-price" lands on the Signia page)
   [w('signia', 'siemens', 'styletto', 'pure-charge', 'insio', 'silk'), ['/hearing-aids/brands/signia/']],
   [w('phonak', 'audeo', 'lumity', 'infinio', 'naida', 'virto', 'terra'), ['/hearing-aids/brands/phonak/']],
