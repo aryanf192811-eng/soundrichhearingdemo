@@ -107,8 +107,18 @@
 - **Testimonials may be published** (permission given).
 - **Reviewer:** Mr. Mritunjay Kumar, Audiologist and Speech-Language Pathologist, BASLP (2008), RCI CRR No. A14052 (valid to 12-03-2029). Every `{{updated}}` byline names him and links to `/about/#team`; schema carries `reviewedBy` → Person with `hasCredential`. Publish only name, role, qualification and RCI number. Renewal is due by March 2029: update `site.reviewer` then.
 
+## Tracking set up (2026-12-05)
+- **GTM:** `GTM-TR8BGJ85` (account "Soundrich Hearing"), live in `site.gtmId`. The container is code: `node tools/gtm-container.mjs` writes `tools/gtm-container.json`; import it in GTM (Admin → Import Container → Merge) and publish.
+- **GA4:** property "soundrichhearing.com", measurement ID `G-Z4EGN154RW`, India time and INR, data retention 14 months, data sharing with Google off.
+- **Events sent to GA4:** `call_click`, `whatsapp_click`, `generate_lead`, `email_click`, `quiz_complete` (no names, numbers or health data).
+- **To do (after GA4 shows the events, about 24 h):** Admin → Events → star `whatsapp_click`, `call_click`, `generate_lead` as key events.
+- **Tags load on first interaction only** (no idle fallback), so Lighthouse stays 100.
+- **Google Ads:** account 577-371-6621 started but the setup wizard stops at campaign + payment; the owner chooses budget and enters billing. Then add Ads conversion tags (AW- ID + labels) to `tools/gtm-container.mjs` and link GA4 ↔ Ads.
+- **Google Business Profiles:** Dwarka (4.9★, 184 reviews) and Uttam Nagar (4.9★, 45) exist, managed by another account (so…@gmail.com). The owner adds us as Manager. Site links them via `gbpUrl` (maps cid).
+
 ## Still open (ask the owner)
-- GTM container ID, Google Ads conversion IDs and labels, GA4 ID, and optionally the Meta Pixel ID.
+- Google Ads budget and billing; optionally the Meta Pixel ID.
+- Manager access to both Google Business Profiles.
 - Domain access: DNS for Vercel and Search Console verification.
 - BERA and ASSR fees: publish them or not.
 - Fee for servicing hearing aids bought elsewhere (publish or not).
