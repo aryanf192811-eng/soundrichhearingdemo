@@ -30,11 +30,13 @@ const IMAGES = {
   'oae-test': [P + 'Oto-Acoustic-Emissions-OAE.webp', [400, 600]],
   'bera-test': [P + 'Brain-Evoked-Response-Audiometry-BERA.webp', [373]],
   'cic-hearing-aid': [P + 'CIC-Hearing-Aid-.jpeg', [432, 865]],
+  'starkey-evolv': [P + 'starkey-evolv-ai-1000-ric-hearing-aid.jpg', [480, 800]],
   'brand-signia': [D + 'signia.png', [244]],
   'brand-phonak': [D + 'phonak.png', [341]],
   'brand-oticon': [D + 'oticon.png', [180]],
   'brand-resound': [D + 'resound.png', [360]],
   'brand-widex': [D + 'widex.png', [315]],
+  'brand-starkey': [D + 'starkey.png', [300]],
 };
 
 mkdirSync(OUT, { recursive: true });

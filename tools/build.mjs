@@ -31,6 +31,7 @@ const NAV = [
     ['Oticon', '/hearing-aids/brands/oticon/'],
     ['ReSound', '/hearing-aids/brands/resound/'],
     ['Widex', '/hearing-aids/brands/widex/'],
+    ['Starkey', '/hearing-aids/brands/starkey/'],
   ] },
   { label: 'Services', href: '/services/', children: [
     ['All services', '/services/'],
@@ -51,6 +52,11 @@ const FOOTER_COLS = [
 
 // --------------------------------------------------------------------- icons
 const ICONS = {
+  tv: '<path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 1.99-.9 1.99-2L23 5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z"/>',
+  chat: '<path d="M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-4 6V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h10c.55 0 1-.45 1-1z"/>',
+  noise: '<path d="M7 18h2V6H7v12zm4 4h2V2h-2v20zm-8-8h2v-4H3v4zm12 4h2V6h-2v12zm4-8v4h2v-4h-2z"/>',
+  wrench: '<path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/>',
+  globe: '<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>',
   phone: '<path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/>',
   whatsapp: '<path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35zM12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88zm8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/>',
   mail: '<path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>',
@@ -443,9 +449,26 @@ for (const file of walk(join(SRC, 'pages'))) {
   pages.push(page);
 }
 
+// Responsive tables: give every body cell a data-label from its column header, so that on
+// phones CSS can show each row as a labelled card instead of a clipped horizontal scroller.
+function labelTables(html) {
+  return html.replace(/<table class="table[^"]*">[\s\S]*?<\/table>/g, (table) => {
+    const head = table.match(/<thead>([\s\S]*?)<\/thead>/);
+    if (!head) return table;
+    const labels = [...head[1].matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').replace(/"/g, '&quot;').trim());
+    return table.replace(/<tbody>([\s\S]*?)<\/tbody>/, (tb) => tb.replace(/<tr>([\s\S]*?)<\/tr>/g, (row) => {
+      let col = 0;
+      return row.replace(/<(td|th)((?:\s[^>]*)?)>/g, (m, tag, attrs) => {
+        const label = labels[col] || '';
+        col += +((attrs.match(/colspan="(\d+)"/) || [])[1] || 1);
+        return /data-label=/.test(attrs) ? m : `<${tag}${attrs} data-label="${label}">`;
+      });
+    }));
+  });
+}
 const paths = new Set(pages.map((p) => p.path));
 for (const page of pages) {
-  const body = expand(page._src, page);
+  const body = labelTables(expand(page._src, page));
   let html = layout(page, body);
   const pageCss = purgeCss(css, usedTokens(html));
   cssBytes = Math.max(cssBytes, pageCss.length);
@@ -492,7 +515,7 @@ const group = (prefix) => indexable.filter((p) => p.path.startsWith(prefix));
 const line = (p) => `- [${p.crumb}](${abs(p.path)}): ${p.description}`;
 emit('llms.txt', `# ${site.name}
 
-> ${site.legalName} is a hearing care provider in Delhi NCR, India, offering diagnostic hearing tests (PTA, tympanometry, OAE, BERA, ASSR), hearing aid trials and fittings, home visits and lifelong after-sales support. Brands: ${site.brands.join(', ')}. Digital hearing aids start from ${site.priceFrom} per ear, with EMI options.
+> ${site.legalName} is a hearing care provider in Delhi NCR, India, offering a free basic hearing test, specialised tests (PTA, tympanometry, OAE, and charged BERA and ASSR tests), hearing aid trials and fittings, free home visits and lifelong after-sales support. Brands: ${site.brands.join(', ')}. Digital hearing aids start from ${site.priceFrom} per ear, with EMI options.
 
 ## Key facts
 - Phone / WhatsApp: ${site.phone.display}

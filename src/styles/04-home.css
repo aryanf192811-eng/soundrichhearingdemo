@@ -29,7 +29,7 @@ main ul[class], .hero ul[class] { list-style: none; padding-left: 0; margin-top:
 .pain-points .section-label { margin-bottom: 12px; }
 .pain-points .title-sans { margin-bottom: 48px; }
 .pain-card { background: var(--liquid-bg); padding: 32px 24px; border-radius: var(--r-md); border: 1px solid var(--liquid-border); box-shadow: var(--sh-premium); text-align: left; }
-.pain-icon { display: block; margin-bottom: 20px; font-size: 2.5rem; line-height: 1; }
+.pain-icon { margin-bottom: 20px; }
 .pain-card h3 { font-size: 1.1rem; color: var(--charcoal); margin-bottom: 12px; line-height: 1.4; }
 .pain-card p { color: #5c5c5c; font-size: 0.95rem; line-height: 1.6; margin: 0; }
 .conversion-text { color: #fff; font-weight: bold; font-size: 1.1rem; text-align: left; margin: 0; }
@@ -63,7 +63,7 @@ main ul[class], .hero ul[class] { list-style: none; padding-left: 0; margin-top:
 .check-dot { background: var(--teal-text); color: #fff; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; flex-shrink: 0; }
 .why-left .link-arrow { color: var(--teal-text); font-weight: 700; text-decoration: none; font-size: 1.05rem; }
 .why-card { background: var(--liquid-bg); padding: 24px 16px; border-radius: var(--r-md); text-align: center; border: 1px solid var(--liquid-border); box-shadow: var(--sh-premium); }
-.why-card .emoji { display: block; font-size: 2rem; margin-bottom: 12px; line-height: 1.2; }
+.why-card .icon-chip { margin-bottom: 12px; }
 .why-card strong { display: block; color: var(--charcoal); margin-bottom: 4px; font-size: 0.95rem; }
 .why-card span:last-child { font-size: 0.85rem; color: #5c5c5c; }
 .why-banner { position: relative; width: 100%; border-radius: 20px; overflow: hidden; box-shadow: 0 15px 35px rgba(0,0,0,0.15); }

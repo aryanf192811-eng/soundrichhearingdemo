@@ -3,7 +3,6 @@
   "_pending": [
     "stats.clients / stats.satisfaction / stats.centres: live site uses 10,000+, 99.9% and 10+ (unconfirmed)",
     "reviewer: no audiologist names or RCI numbers are published yet",
-    "free scope: are BERA / ASSR free like the basic hearing test? is a home visit charged?",
     "tie-up centres: phone numbers / whether bookings go through the main number"
   ],
   "url": "https://soundrichhearing.com",
@@ -91,7 +90,8 @@
     "Phonak",
     "Oticon",
     "ReSound",
-    "Widex"
+    "Widex",
+    "Starkey"
   ],
   "stats": {
     "clients": "10,000+",
@@ -105,7 +105,9 @@
     "2026-12-05 owner: Dwarka and Uttam Nagar are the main centres; Noida, Varanasi, Ahmedabad, Patna are tie-up centres",
     "2026-12-05 owner: hours 10:00-18:00 Mon-Sat, Sunday closed, same at every centre",
     "2026-12-05 owner: +91 98112 24051 is the single number for calls and WhatsApp",
-    "2026-12-05 owner: a hearing test takes 20-30 minutes"
+    "2026-12-05 owner: a hearing test takes 20-30 minutes",
+    "2026-12-05 owner: BERA and ASSR are charged; the basic hearing test is free; home visits are free of charge",
+    "2026-12-05 owner: Soundrich sells Starkey"
   ],
   "testDuration": "20–30 minutes",
   "tieUpCentres": [

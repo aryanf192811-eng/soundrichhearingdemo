@@ -125,6 +125,14 @@
     "width": 865,
     "height": 635
   },
+  "starkey-evolv": {
+    "widths": [
+      480,
+      800
+    ],
+    "width": 800,
+    "height": 800
+  },
   "brand-signia": {
     "widths": [
       244
@@ -159,6 +167,13 @@
     ],
     "width": 315,
     "height": 180
+  },
+  "brand-starkey": {
+    "widths": [
+      300
+    ],
+    "width": 300,
+    "height": 145
   },
   "logo": {
     "widths": [

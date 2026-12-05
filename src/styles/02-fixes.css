@@ -70,3 +70,6 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
 
 /* Below-the-fold sections skip rendering work until they approach the viewport */
 main > section ~ section, footer { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+
+/* Top-bar hours: demo's 50% white on teal-deeper is 3.6:1; 82% white (as the rest of the bar) passes 4.5:1 */
+.topbar-hours { color: rgba(255, 255, 255, 0.82); }

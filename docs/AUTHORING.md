@@ -64,6 +64,23 @@ Pages are **content fragments** in `src/pages/`; `node tools/build.mjs` wraps th
 - **Buttons:** `.btn` plus `.btn--gold` (primary), `.btn--teal`, `.btn--wa`, `.btn--call`, `.btn--outline`, `.btn--ghost-light` (on dark), with size modifiers `.btn--lg` and `.btn--block`. Put groups in `.btn-row`.
 - **Utilities:** `.inline-cta`, `.mt-4/5/6/7`, `.text-center`, `.reveal` (never on above-the-fold content), `.rounded-img`.
 - **Booking links:** any link to `/book-appointment/` with `data-book` opens the booking dialog.
+- **Logo strip:** `ul.brand-strip > li > a > {{img brand-x}}`.
+- **Form card:** `.card.form-card` > `.consult-header` (with `.consult-title` and `.consult-sub`), then `{{> booking-form}}`.
+
+## Layout and box rules (the CSS enforces these, so don't fight them)
+- **One content measure (880px).** In a full `.container`, these blocks centre in one 880px column, so a heading, its answer box, its table and its note share the same edges:
+  - `.section-head`, `.answer`, `.table-wrap`, `.note`, `.prose`, `.checklist`, `.inline-cta`, `.faq-list`, `.btn-row`
+- **Full width.** Grids, `.steps`, `.stats`, `.split` and `.brand-strip` use the full container width.
+  - A table, note or CTA placed after one of these also goes full width, to line up with it.
+- **Text-only sections:** use `.container--narrow` (the same 880px measure).
+- **Centred headings.** A `.section-head` directly followed by a grid, steps, stats or a brand strip is centred automatically, as on the demo home page. Any other heading stays left-aligned.
+- **Boxes.**
+  - Every card, table, step, price card, CTA bar and rounded image shares the same box: radius `var(--box-r)` (28px), border `--liquid-border` and shadow `--sh-premium`.
+  - Exceptions: FAQ items use 16px, as in the demo, and quote cards use 40px (the demo's `test-card`).
+  - Never set a radius, border or shadow on one page only.
+- **Tables are responsive automatically.** The build copies each column header into `data-label` on the body cells. Below 640px every row becomes a labelled card.
+  - Always give a table a `<thead>`, and use `<th scope="row">` for the first cell of each row.
+- **Icons:** use SVG only, via `{{icon name}}`, usually inside `.icon-chip`. Never use emoji.
 
 ## Content rules
 1. **Source of truth.**

@@ -11,7 +11,7 @@
     { "q": "Can I try a hearing aid before buying it?", "a": "Yes. We offer a free 7-day introductory trial of the hearing aid before you decide to buy, so you can check how it works at home, at work and in noisy places." },
     { "q": "Do you test hearing at home?", "a": "Yes. If visiting a clinic is difficult, for example for senior citizens, our team can do the hearing test at your home. Call or WhatsApp {{phone}} to book a home visit." },
     { "q": "Is the hearing test painful?", "a": "No. A Pure Tone Audiometry (PTA) hearing test is painless and non-invasive. You listen to tones through headphones and respond when you hear them. Tympanometry and OAE tests are also painless." },
-    { "q": "Which hearing aid brand is best?", "a": "There is no single best brand for everyone. We fit Signia, Phonak, Oticon, ReSound and Widex, and your audiologist recommends a brand and model after your hearing test, based on your hearing loss, lifestyle and budget." },
+    { "q": "Which hearing aid brand is best?", "a": "There is no single best brand for everyone. We fit Signia, Phonak, Oticon, ReSound, Widex and Starkey, and your audiologist recommends a brand and model after your hearing test, based on your hearing loss, lifestyle and budget." },
     { "q": "Do you offer EMI on hearing aids?", "a": "Yes. Easy EMI from 6 to 24 months is available, including debit card and credit card EMI." }
   ]
 }
@@ -62,10 +62,10 @@
     <div class="section-label reveal">— Recognise Any of These? —</div>
     <h2 id="signs-h" class="title-sans reveal reveal-d1">Are You Facing These Hearing Problems?</h2>
     <ul class="pain-grid">
-      <li class="pain-card card reveal"><span class="pain-icon emoji" aria-hidden="true">📺</span><h3>TV Volume Always Too High</h3><p>You keep raising the volume while others say it's already loud.</p></li>
-      <li class="pain-card card reveal reveal-d1"><span class="pain-icon emoji" aria-hidden="true">📱</span><h3>Difficulty Hearing on Phone Calls</h3><p>Conversations on calls feel muffled or you miss words constantly.</p></li>
-      <li class="pain-card card reveal reveal-d2"><span class="pain-icon emoji" aria-hidden="true">💬</span><h3>People Often Ask You to Repeat</h3><p>You frequently say "pardon?" or "can you say that again?"</p></li>
-      <li class="pain-card card reveal reveal-d3"><span class="pain-icon emoji" aria-hidden="true">🏪</span><h3>Trouble in Noisy Environments</h3><p>Restaurants, markets and family gatherings feel overwhelming.</p></li>
+      <li class="pain-card card reveal"><span class="icon-chip pain-icon">{{icon tv}}</span><h3>TV Volume Always Too High</h3><p>You keep raising the volume while others say it's already loud.</p></li>
+      <li class="pain-card card reveal reveal-d1"><span class="icon-chip pain-icon">{{icon phone}}</span><h3>Difficulty Hearing on Phone Calls</h3><p>Conversations on calls feel muffled or you miss words constantly.</p></li>
+      <li class="pain-card card reveal reveal-d2"><span class="icon-chip pain-icon">{{icon chat}}</span><h3>People Often Ask You to Repeat</h3><p>You frequently say "pardon?" or "can you say that again?"</p></li>
+      <li class="pain-card card reveal reveal-d3"><span class="icon-chip pain-icon">{{icon noise}}</span><h3>Trouble in Noisy Environments</h3><p>Restaurants, markets and family gatherings feel overwhelming.</p></li>
     </ul>
     <div class="conversion-bar reveal reveal-d4">
       <p class="conversion-text">If yes, it's time to get your hearing checked.</p>
@@ -130,12 +130,12 @@
         <a href="/services/" class="link-arrow">Explore Our Services {{icon arrow}}</a>
       </div>
       <ul class="why-cards-grid reveal reveal-d1">
-        <li class="card why-card"><span class="emoji" aria-hidden="true">🆓</span><strong>Free 7-Day Trial</strong><span>Risk-free experience</span></li>
-        <li class="card why-card"><span class="emoji" aria-hidden="true">🏠</span><strong>Home Visit Service</strong><span>Convenience first</span></li>
-        <li class="card why-card"><span class="emoji" aria-hidden="true">🔧</span><strong>Lifelong After-Sales</strong><span>Dedicated support</span></li>
-        <li class="card why-card"><span class="emoji" aria-hidden="true">👩‍⚕️</span><strong>Expert Audiologists</strong><span>Personalised care</span></li>
-        <li class="card why-card"><span class="emoji" aria-hidden="true">🌍</span><strong>5 Global Brands</strong><span>Premium selection</span></li>
-        <li class="card why-card"><span class="emoji" aria-hidden="true">💳</span><strong>Easy EMI (6–24 mo)</strong><span>Flexible payments</span></li>
+        <li class="card why-card"><span class="icon-chip">{{icon clock}}</span><strong>Free 7-Day Trial</strong><span>Risk-free experience</span></li>
+        <li class="card why-card"><span class="icon-chip">{{icon home}}</span><strong>Home Visit Service</strong><span>Convenience first</span></li>
+        <li class="card why-card"><span class="icon-chip">{{icon wrench}}</span><strong>Lifelong After-Sales</strong><span>Dedicated support</span></li>
+        <li class="card why-card"><span class="icon-chip">{{icon user}}</span><strong>Expert Audiologists</strong><span>Personalised care</span></li>
+        <li class="card why-card"><span class="icon-chip">{{icon globe}}</span><strong>6 Global Brands</strong><span>Premium selection</span></li>
+        <li class="card why-card"><span class="icon-chip">{{icon wallet}}</span><strong>Easy EMI (6–24 mo)</strong><span>Flexible payments</span></li>
       </ul>
     </div>
     <div class="why-banner reveal reveal-d2">
@@ -182,7 +182,7 @@
       <ul class="product-hero-stats">
         <li class="phi-stat"><span class="phi-num">{{site.stats.clients}}</span><span class="phi-label">Happy Clients</span></li>
         <li class="phi-divider" aria-hidden="true"></li>
-        <li class="phi-stat"><span class="phi-num">5</span><span class="phi-label">Global Brands</span></li>
+        <li class="phi-stat"><span class="phi-num">6</span><span class="phi-label">Global Brands</span></li>
         <li class="phi-divider" aria-hidden="true"></li>
         <li class="phi-stat"><span class="phi-num">6–24</span><span class="phi-label">Months EMI</span></li>
       </ul>
@@ -226,8 +226,9 @@
       <li><a class="brand-box" href="/hearing-aids/brands/oticon/"><div class="brand-logo-wrap">{{img brand-oticon|Oticon|sizes=120px}}</div><h3 class="brand-name">Oticon</h3><span class="brand-country">Denmark</span><p class="brand-info">BrainHearing™ technology focused on how the brain processes sound, for natural listening.</p></a></li>
       <li><a class="brand-box" href="/hearing-aids/brands/resound/"><div class="brand-logo-wrap">{{img brand-resound|ReSound|sizes=120px}}</div><h3 class="brand-name">ReSound</h3><span class="brand-country">Denmark</span><p class="brand-info">Pioneers in direct audio streaming, with an organic hearing philosophy.</p></a></li>
       <li><a class="brand-box" href="/hearing-aids/brands/widex/"><div class="brand-logo-wrap">{{img brand-widex|Widex|sizes=120px}}</div><h3 class="brand-name">Widex</h3><span class="brand-country">Denmark</span><p class="brand-info">Known for natural sound quality and solutions that help manage tinnitus.</p></a></li>
-      <li><a class="brand-box brand-box--all" href="/hearing-aids/"><h3 class="brand-name">Not sure which?</h3><span class="brand-country">Compare styles</span><p class="brand-info">See every hearing aid type, from invisible in-canal to powerful behind-the-ear models.</p><span class="pcv2-cta">Types of hearing aids →</span></a></li>
+      <li><a class="brand-box" href="/hearing-aids/brands/starkey/"><div class="brand-logo-wrap">{{img brand-starkey|Starkey|sizes=120px}}</div><h3 class="brand-name">Starkey</h3><span class="brand-country">USA</span><p class="brand-info">Evolv AI hearing aids with Bluetooth streaming, and custom-fit Picasso in-ear styles.</p></a></li>
     </ul>
+    <p class="text-center mt-6"><a class="link-arrow" href="/hearing-aids/brands/">Compare all hearing aid brands {{icon arrow}}</a> &nbsp; <a class="link-arrow" href="/hearing-aids/">Types of hearing aids {{icon arrow}}</a></p>
   </div>
 </section>
 
