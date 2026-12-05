@@ -60,6 +60,7 @@ for (const [key, [src, widths]] of Object.entries(IMAGES)) {
 
 // Logo (PNG kept for crispness; WebP for size) and icons
 const LOGO = join(ROOT, 'src/images-source/logo.png');
+await sharp(LOGO).resize({ width: 200 }).webp({ quality: 88 }).toFile(join(OUT, 'logo-200.webp')); // header/footer (~100px wide, 2x)
 await sharp(LOGO).resize({ width: 400 }).webp({ quality: 90 }).toFile(join(OUT, 'logo-400.webp'));
 await sharp(LOGO).resize({ width: 400 }).png({ compressionLevel: 9, palette: true }).toFile(join(OUT, 'logo-400.png'));
 await sharp(LOGO).resize({ width: 600 }).png({ compressionLevel: 9 }).toFile(join(OUT, 'logo-600.png'));

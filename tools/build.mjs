@@ -84,7 +84,7 @@ function picture(key, alt, opts = '') {
   if (!m) { warnings.push(`missing image "${key}"`); return ''; }
   const o = Object.fromEntries(opts.split(/,(?=\s*[a-z]+(?:=|,|$))/).filter(Boolean).map((x) => { const i = x.indexOf('='); return i < 0 ? [x.trim(), true] : [x.slice(0, i).trim(), x.slice(i + 1).trim()]; }));
   const sizes = o.sizes || '(min-width: 1200px) 600px, (min-width: 768px) 50vw, 100vw';
-  const srcset = (fmt) => m.widths.map((w) => `/img/${key}-${w}.${fmt} ${w}w`).join(', ');
+  const srcset = (fmt) => m.widths.map((w) => `/assets/img/${key}-${w}.${fmt} ${w}w`).join(', ');
   const eager = o.eager === true || o.eager === 'true';
   const cls = o.class ? ` class="${o.class}"` : '';
   return `<picture><source type="image/avif" srcset="${srcset('avif')}" sizes="${sizes}"><source type="image/webp" srcset="${srcset('webp')}" sizes="${sizes}"><img src="/assets/img/${key}-${m.widths[m.widths.length - 1]}.webp" alt="${esc(alt)}" width="${m.width}" height="${m.height}"${cls} ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`;
@@ -208,7 +208,7 @@ function header(page) {
 </div>
 <nav class="navbar" aria-label="Main">
 <div class="nav-inner">
-<a href="/" class="logo"${page.path === '/' ? ' aria-current="page"' : ''}><img src="/assets/img/logo-400.webp" alt="${site.name} home" class="logo-img" width="400" height="161"></a>
+<a href="/" class="logo"${page.path === '/' ? ' aria-current="page"' : ''}><img src="/assets/img/logo-200.webp" alt="${site.name} home" class="logo-img" width="200" height="80"></a>
 <ul class="nav-links">
 <li><a href="/"${cur('/')}>Home</a></li>
 ${items}
@@ -249,7 +249,7 @@ function footer(page) {
   return `<footer>
 <div class="footer-grid">
 <div class="footer-col footer-brand">
-<a href="/" class="footer-logo"><img src="/assets/img/logo-400.webp" alt="${site.name}" class="footer-logo-img" width="400" height="161" loading="lazy"></a>
+<a href="/" class="footer-logo"><img src="/assets/img/logo-200.webp" alt="${site.name}" class="footer-logo-img" width="200" height="80" loading="lazy"></a>
 <p>${site.name} provides hearing tests, hearing aid trials and fittings, home visits and lifelong after-sales support, with hearing aids from ${site.brands.join(', ')}.</p>
 <div class="footer-social">${soc.map(([n, u, d]) => `<a href="${u}" class="soc-btn" target="_blank" rel="noopener" aria-label="${n}">${svgRaw(d)}</a>`).join('')}</div>
 </div>
@@ -311,6 +311,7 @@ function layout(page, body) {
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/dm-sans-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/dm-serif-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm-serif-display-italic.woff2" as="font" type="font/woff2" crossorigin>
 <!--INLINE_CSS-->
 <script>document.documentElement.className='js'</script>
 <script type="application/ld+json">${schemaFor(page)}</script>
@@ -336,7 +337,7 @@ ${expand('{{> booking-dialog}}', page)}
 function preloadTag(key) {
   const m = images[key];
   if (!m) return '';
-  return `<link rel="preload" as="image" type="image/avif" imagesrcset="${m.widths.map((w) => `/img/${key}-${w}.avif ${w}w`).join(', ')}" imagesizes="(min-width: 1200px) 600px, (min-width: 768px) 50vw, 100vw" fetchpriority="high">`;
+  return `<link rel="preload" as="image" type="image/avif" imagesrcset="${m.widths.map((w) => `/assets/img/${key}-${w}.avif ${w}w`).join(', ')}" imagesizes="(min-width: 1200px) 600px, (min-width: 768px) 50vw, 100vw" fetchpriority="high">`;
 }
 
 // --------------------------------------------------------------------- build
@@ -457,6 +458,13 @@ for (const page of pages) {
     if (!paths.has(href)) warnings.push(`${page.path}: link to missing page ${href}`);
   }
   for (const [, t] of html.matchAll(/\{\{([^}]*)\}\}/g)) warnings.push(`${page.path}: unexpanded token {{${t}}}`);
+  // every local asset referenced (src, srcset, preload imagesrcset, href) must exist
+  for (const [, v] of html.matchAll(/(?:src|srcset|imagesrcset|href)="([^"]+)"/g)) {
+    for (const u of v.split(',').map((x) => x.trim().split(' ')[0])) {
+      if (!u.startsWith('/assets/')) continue;
+      if (!existsSync(join(ROOT, u.split(/[?#]/)[0]))) warnings.push(`${page.path}: missing asset ${u}`);
+    }
+  }
   if (RESERVED.has(page.path.split('/')[1])) { warnings.push(`${page.path}: path collides with a reserved root folder`); continue; }
   emit(page.path.endsWith('/') ? page.path.slice(1) + 'index.html' : page.path.slice(1), html);
 }
