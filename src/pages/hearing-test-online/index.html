@@ -1,0 +1,148 @@
+<!--meta
+{
+  "title": "Online Hearing Test: Free 2-Minute Self-Check | Soundrich",
+  "description": "Take a free online hearing self-check in 2 minutes, for yourself or a parent. 10 simple questions, an instant result, then a free hearing test in Delhi NCR.",
+  "ogTitle": "Free online hearing self-check: 10 questions, 2 minutes",
+  "crumb": "Online hearing test",
+  "type": "MedicalWebPage",
+  "updated": "2026-12-05",
+  "faq": [
+    { "q": "Can an online hearing test diagnose hearing loss?", "a": "No. An online self-check only shows whether you have common signs of hearing difficulty. It cannot measure how much hearing loss you have or what is causing it. Only a hearing test by an audiologist, with calibrated equipment, can do that. The basic hearing test at Soundrich Hearing is free." },
+    { "q": "Can I take this hearing check for my mother or father?", "a": "Yes. Many people take it on behalf of a parent. Answer each question as your parent would, based on what you notice at home, such as a loud TV or repeated questions. Then share the result on WhatsApp and we will help you plan a free hearing test, at a centre or at home in Delhi NCR." },
+    { "q": "What should I do if my score is high?", "a": "Book a hearing test with an audiologist. A high score means you show several common signs of hearing difficulty, and a proper test will tell you whether there is hearing loss, its type and degree, and what will help. Call or WhatsApp {{phone}} to book; the basic test is free." },
+    { "q": "Is it worth testing my hearing if I can still hear most things?", "a": "Yes. Hearing loss usually develops slowly, so people adjust without noticing and often wait years before seeking help. Testing early gives you a baseline and more options. The 2024 Lancet Commission on dementia lists hearing loss among the risk factors for dementia that can be modified." },
+    { "q": "Online hearing test kaise karein?", "a": "Is page par 10 aasaan sawaalon ka jawab dijiye: Haan, Kabhi-kabhi ya Nahi. Aapko turant result milega. Yeh check diagnosis nahi hai. Sahi jaanch ke liye Soundrich Hearing par free hearing test book karein: call ya WhatsApp {{phone}}." }
+  ]
+}
+-->
+<section class="page-hero" aria-labelledby="hero-h">
+  <div class="container">
+    <p class="eyebrow">Free online hearing check</p>
+    <h1 id="hero-h">Online hearing test: a 2-minute self-check</h1>
+    <p class="lead">Answer 10 simple questions about everyday listening, for yourself or for a parent. You get an instant result and clear next steps. No sign-up, and nothing is stored.</p>
+    <div class="btn-row">
+      <a class="btn btn--gold btn--lg" href="#check">Start the self-check {{icon arrow}}</a>
+      <a class="btn btn--wa btn--lg" href="{{wa:Hello Soundrich Hearing, I'd like to book a free hearing test.}}" data-track="whatsapp" target="_blank" rel="noopener">{{icon whatsapp}} Book a free test</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="what-h">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Before you start</p>
+      <h2 id="what-h" class="section-title">Can I test my hearing online?</h2>
+      <div class="answer"><p>You can check for common signs of hearing difficulty online, and this self-check takes about two minutes. It cannot measure hearing loss or replace an audiologist's hearing test. If your answers show several signs, the next step is a proper hearing test; at Soundrich Hearing the basic test is free.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--mist" id="check" aria-labelledby="check-h">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Self-check</p>
+      <h2 id="check-h" class="section-title">How is your hearing in daily life?</h2>
+      <p class="section-sub">For each question, choose the answer that fits best. Taking it for a parent? Answer as they would, based on what you notice at home.</p>
+    </div>
+    <form class="quiz card" id="quiz" action="#quiz-result" data-quiz>
+      <fieldset class="quiz-q quiz-who">
+        <legend>Who is this hearing check for?</legend>
+        <div class="quiz-opts">
+          <label><input type="radio" name="who" value="me" checked> Myself</label>
+          <label><input type="radio" name="who" value="parent"> My mother or father</label>
+          <label><input type="radio" name="who" value="family"> Another family member</label>
+        </div>
+      </fieldset>
+      <ol class="quiz-list">
+        <li><fieldset class="quiz-q"><legend>Do you often ask people to repeat what they said?</legend><div class="quiz-opts"><label><input type="radio" name="q1" value="2" required> Yes</label><label><input type="radio" name="q1" value="1"> Sometimes</label><label><input type="radio" name="q1" value="0"> No</label></div></fieldset></li>
+        <li><fieldset class="quiz-q"><legend>Is it hard to follow conversation in noisy places, such as restaurants, weddings or family gatherings?</legend><div class="quiz-opts"><label><input type="radio" name="q2" value="2" required> Yes</label><label><input type="radio" name="q2" value="1"> Sometimes</label><label><input type="radio" name="q2" value="0"> No</label></div></fieldset></li>
+        <li><fieldset class="quiz-q"><legend>Do others say the TV or phone volume is too loud?</legend><div class="quiz-opts"><label><input type="radio" name="q3" value="2" required> Yes</label><label><input type="radio" name="q3" value="1"> Sometimes</label><label><input type="radio" name="q3" value="0"> No</label></div></fieldset></li>
+        <li><fieldset class="quiz-q"><legend>Do people seem to mumble or speak unclearly?</legend><div class="quiz-opts"><label><input type="radio" name="q4" value="2" required> Yes</label><label><input type="radio" name="q4" value="1"> Sometimes</label><label><input type="radio" name="q4" value="0"> No</label></div></fieldset></li>
+        <li><fieldset class="quiz-q"><legend>Is it harder to hear women's and children's voices than men's voices?</legend><div class="quiz-opts"><label><input type="radio" name="q5" value="2" required> Yes</label><label><input type="radio" name="q5" value="1"> Sometimes</label><label><input type="radio" name="q5" value="0"> No</label></div></fieldset></li>
+        <li><fieldset class="quiz-q"><legend>Do you find phone calls difficult to hear?</legend><div class="quiz-opts"><label><input type="radio" name="q6" value="2" required> Yes</label><label><input type="radio" name="q6" value="1"> Sometimes</label><label><input type="radio" name="q6" value="0"> No</label></div></fieldset></li>
+        <li><fieldset class="quiz-q"><legend>Do you hear ringing, buzzing or hissing in your ears?</legend><div class="quiz-opts"><label><input type="radio" name="q7" value="2" required> Yes</label><label><input type="radio" name="q7" value="1"> Sometimes</label><label><input type="radio" name="q7" value="0"> No</label></div></fieldset></li>
+        <li><fieldset class="quiz-q"><legend>Do you avoid gatherings or conversations because hearing is tiring or embarrassing?</legend><div class="quiz-opts"><label><input type="radio" name="q8" value="2" required> Yes</label><label><input type="radio" name="q8" value="1"> Sometimes</label><label><input type="radio" name="q8" value="0"> No</label></div></fieldset></li>
+        <li><fieldset class="quiz-q"><legend>Has a family member or friend said you may not be hearing well?</legend><div class="quiz-opts"><label><input type="radio" name="q9" value="2" required> Yes</label><label><input type="radio" name="q9" value="1"> Sometimes</label><label><input type="radio" name="q9" value="0"> No</label></div></fieldset></li>
+        <li><fieldset class="quiz-q"><legend>Are you over 60, or regularly around loud noise at work or while travelling?</legend><div class="quiz-opts"><label><input type="radio" name="q10" value="2" required> Yes</label><label><input type="radio" name="q10" value="1"> Partly</label><label><input type="radio" name="q10" value="0"> No</label></div></fieldset></li>
+      </ol>
+      <div class="quiz-actions">
+        <button class="btn btn--gold btn--lg" type="submit">See my result</button>
+        <p class="quiz-hint">Yes scores 2, Sometimes scores 1 and No scores 0. The table below explains every score.</p>
+      </div>
+      <div class="quiz-result" id="quiz-result" tabindex="-1" aria-live="polite" hidden>
+        <p class="quiz-score"><span data-quiz-score>0</span> / 20</p>
+        <h3 data-quiz-title>Your result</h3>
+        <p data-quiz-text></p>
+        <div class="btn-row">
+          <a class="btn btn--wa btn--lg" data-quiz-wa href="{{wa:Hello Soundrich Hearing, I took the online hearing self-check and would like to book a free hearing test.}}" data-track="whatsapp" target="_blank" rel="noopener">{{icon whatsapp}} Send my result on WhatsApp</a>
+          <a class="btn btn--outline btn--lg" href="{{tel}}" data-track="call">{{icon phone}} Call {{phone}}</a>
+        </div>
+        <p class="note">This self-check is not a diagnosis. Only a hearing test by an audiologist can measure hearing loss.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="score-h">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Your score</p>
+      <h2 id="score-h" class="section-title">What does my hearing self-check score mean?</h2>
+      <div class="answer"><p>Add up your answers: Yes scores 2, Sometimes scores 1 and No scores 0, for a total out of 20. A score of 4 or more means you show some common signs of hearing difficulty, and a hearing test is a good idea. A score of 10 or more means a hearing test soon is strongly advised.</p></div>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <caption>Online hearing self-check: what each score range suggests</caption>
+        <thead><tr><th scope="col">Score</th><th scope="col">What it suggests</th><th scope="col">Recommended next step</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">0 to 3</th><td>Few signs of hearing difficulty</td><td>Recheck every year after 60, or sooner if anything changes</td></tr>
+          <tr><th scope="row">4 to 9</th><td>Some common signs of hearing difficulty</td><td>Book a hearing test to get a baseline</td></tr>
+          <tr><th scope="row">10 to 20</th><td>Many common signs of hearing difficulty</td><td>Book a hearing test soon; ringing in the ears or sudden changes need prompt attention</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Sudden hearing loss in one or both ears is an emergency: see an ENT doctor the same day.</p>
+  </div>
+</section>
+
+<section class="section section--cream" aria-labelledby="why-h">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Why it matters</p>
+      <h2 id="why-h" class="section-title">Why check your hearing early?</h2>
+      <div class="answer"><p>Hearing loss usually creeps in slowly, so most people adjust without noticing and wait years before getting help. Treating it early keeps conversations easy and protects confidence and social life. The 2024 Lancet Commission on dementia lists hearing loss among the risk factors for dementia that can be modified.</p></div>
+    </div>
+    <ul class="grid-3">
+      <li class="card"><span class="icon-chip">{{icon chat}}</span><h3>Stay part of the conversation</h3><p>Family dinners, phone calls with grandchildren and temple or satsang talks stay enjoyable instead of tiring.</p></li>
+      <li class="card"><span class="icon-chip">{{icon ear}}</span><h3>Look after brain health</h3><p>Hearing well keeps the brain engaged with sound and speech, which is why hearing care is part of healthy ageing.</p></li>
+      <li class="card"><span class="icon-chip">{{icon shield}}</span><h3>Modern aids are discreet</h3><p>Today's hearing aids can be tiny, rechargeable and Bluetooth-connected, and some sit almost invisibly in the ear.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="next-h">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Next step</p>
+      <h2 id="next-h" class="section-title">What happens after the online check?</h2>
+      <div class="answer"><p>Send your result on WhatsApp or call {{phone}}. We book a free basic hearing test at a centre, or a free home visit in Delhi NCR for seniors. The audiologist explains your results on the spot, and if a hearing aid will help, you can try one free for 7 days.</p></div>
+    </div>
+    <ol class="steps">
+      <li class="step"><h3>Share</h3><p>Send your self-check result on WhatsApp, or call us.</p></li>
+      <li class="step"><h3>Test</h3><p>A free basic hearing test at a centre or at home, with the results explained.</p></li>
+      <li class="step"><h3>Try</h3><p>If a hearing aid will help, take one home free for 7 days.</p></li>
+      <li class="step"><h3>Decide</h3><p>Choose only when you are happy, with clear prices and EMI options.</p></li>
+    </ol>
+    <p class="mt-6"><a class="link-arrow" href="/services/hearing-test/">About our hearing tests {{icon arrow}}</a></p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="faq-h">
+  <div class="container container--narrow">
+    <div class="section-head">
+      <p class="eyebrow">Questions</p>
+      <h2 id="faq-h" class="section-title">Online hearing test questions</h2>
+    </div>
+    {{faq}}
+  </div>
+</section>

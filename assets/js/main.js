@@ -89,6 +89,33 @@
     dialog.addEventListener('close', function () { if (lastFocus) lastFocus.focus(); });
   }
 
+  /* ---------- Online hearing self-check ---------- */
+  var quiz = d.querySelector('[data-quiz]');
+  if (quiz) {
+    quiz.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = quiz.elements, score = 0, i, v;
+      for (i = 1; i <= 10; i++) { v = f['q' + i].value; if (v === '') { var first = quiz.querySelector('input[name="q' + i + '"]'); first.focus(); first.reportValidity && first.reportValidity(); return; } score += +v; }
+      var who = f.who.value, parent = who === 'parent', fam = who === 'family';
+      var band = score >= 10 ? 2 : score >= 4 ? 1 : 0;
+      var titles = ['Few signs of hearing difficulty', 'Some signs of hearing difficulty', 'Many signs of hearing difficulty'];
+      var texts = [
+        'Your answers show few common signs of hearing difficulty. A hearing test every year after 60, or sooner if anything changes, keeps a useful record.',
+        'Your answers show some common signs of hearing difficulty. A hearing test will show whether there is hearing loss and what would help. The basic test is free.',
+        'Your answers show many common signs of hearing difficulty. We recommend a hearing test soon. The basic test is free, and home visits are free in Delhi NCR.'
+      ];
+      var res = d.getElementById('quiz-result');
+      res.querySelector('[data-quiz-score]').textContent = score;
+      res.querySelector('[data-quiz-title]').textContent = titles[band];
+      res.querySelector('[data-quiz-text]').textContent = texts[band];
+      var msg = 'Hello Soundrich Hearing, I took the online hearing self-check' + (parent ? ' for my parent' : fam ? ' for a family member' : '') + '. Score: ' + score + '/20 (' + titles[band].toLowerCase() + '). I would like to book a free hearing test' + (parent || fam ? ', possibly a home visit.' : '.') + refTag();
+      res.querySelector('[data-quiz-wa]').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+      res.hidden = false;
+      res.focus();
+      track('quiz_complete', { quiz_score: score, quiz_band: band, quiz_for: who });
+    });
+  }
+
   /* ---------- Booking form -> WhatsApp ---------- */
   d.querySelectorAll('[data-book-form]').forEach(function (form) {
     form.addEventListener('submit', function (e) {

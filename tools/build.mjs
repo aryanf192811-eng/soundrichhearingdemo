@@ -38,6 +38,7 @@ const NAV = [
   { label: 'Services', href: '/services/', children: [
     ['All services', '/services/'],
     ['Hearing test', '/services/hearing-test/'],
+    ['Online hearing self-check', '/hearing-test-online/'],
     ['Hearing aid trial', '/services/hearing-aid-trial/'],
     ['Hearing aid fitting', '/services/hearing-aid-fitting/'],
     ['Home visit', '/services/home-visit/'],
@@ -586,7 +587,7 @@ emit('llms.txt', `# ${site.name}
 ${[...group('/hearing-aids/'), ...group('/hearing-aid-price/')].map(line).join('\n')}
 
 ## Services
-${group('/services/').map(line).join('\n')}
+${[...group('/services/'), ...group('/hearing-test-online/')].map(line).join('\n')}
 
 ## Centres
 ${group('/clinics/').map(line).join('\n')}

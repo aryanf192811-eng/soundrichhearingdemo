@@ -23,7 +23,7 @@ const IMAGES = {
   'consultation': [P + '1.webp', [480, 800, 1200]],
   'hearing-aid-fitting': [P + '2.webp', [480, 800, 1200]],
   'ear-examination': [P + 'audiologist.webp', [480, 800, 1200]],
-  'hearing-aid-trial': [P + 'Hearing-Aid-Trials.webp', [400]],
+  'hearing-aid-trial': [P + 'Hearing-Aid-Trials.webp', [400, 500]],
   'ric-hearing-aid': [P + 'intro-banner-top-more-750h-noshadow-1.webp', [800, 1400]],
   'hearing-aid-styles': [P + '2020_TH19-LandingPage-Lineup.webp', [570, 1140]],
   'tympanometry': [P + 'Tympanometry-Impedance-Audiometry.webp', [400, 612]],

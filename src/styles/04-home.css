@@ -105,3 +105,10 @@ blockquote.test-text { margin: 0; }
 .mt-6 { margin-top: 40px; }
 
 .cc-badge--tieup { background: var(--charcoal); }
+
+/* Self-check link under the hero buttons */
+.hero-selfcheck { margin-top: 18px; font-size: .95rem; }
+.hero-selfcheck a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(255,255,255,.5); }
+.hero-selfcheck a:hover { text-decoration-color: var(--gold); }
+.hero-selfcheck svg { width: 16px; height: 16px; fill: currentColor; }
+@media (max-width: 768px) { .hero-selfcheck { text-align: center; } }
