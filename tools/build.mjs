@@ -23,6 +23,14 @@ if (process.env.SR_GTM_ID) site.gtmId = process.env.SR_GTM_ID;
 // the only inline script on the site; its hash is allowed in the Content-Security-Policy
 const INLINE_JS = "document.documentElement.className='js'";
 const images = JSON.parse(readFileSync(join(SRC, 'data/images.json'), 'utf8'));
+const SOURCES = JSON.parse(readFileSync(join(SRC, 'data/sources.json'), 'utf8'));
+// A page's "sources" keys -> source objects (unknown keys warn)
+const pageSources = (page) => (page.sources || []).map((k) => SOURCES[k] || (warnings.push(`unknown source "${k}" on ${page.path}`), null)).filter(Boolean);
+function sourcesSection(page) {
+  const list = pageSources(page);
+  if (!list.length) return '';
+  return `<section class="section section--tight sources" aria-labelledby="src-h"><div class="container container--narrow"><h2 id="src-h" class="sources-title">Sources</h2><p class="sources-note">This page is general information, checked against these references. It does not replace advice from your audiologist or ENT doctor.</p><ol class="sources-list">${list.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a> <span>${esc(x.publisher)}${x.year ? ', ' + esc(x.year) : ''}</span></li>`).join('')}</ol></div></section>`;
+}
 const PHONE = site.phone.display.replace(/ /g, ' '); // HTML: non-breaking spaces so the number never wraps (llms.txt keeps plain spaces)
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
 const warnings = [];
@@ -248,6 +256,7 @@ function schemaFor(page) {
       dateModified: page.updated, ...(page.published ? { datePublished: page.published } : {}),
       primaryImageOfPage: { '@type': 'ImageObject', url: abs('/assets/img/' + (page.ogImage || 'og-default.jpg')) },
       ...(crumbs.length > 1 ? { breadcrumb: { '@id': url + '#breadcrumb' } } : {}),
+      ...(pageSources(page).length ? { citation: pageSources(page).map((x) => ({ '@type': 'CreativeWork', name: x.name, url: x.url, publisher: { '@type': 'Organization', name: x.publisher }, ...(x.year ? { datePublished: x.year } : {}) })) } : {}),
       ...(page.type === 'MedicalWebPage' ? { lastReviewed: page.updated, audience: { '@type': 'PeopleAudience', audienceType: 'Patients' } } : {}),
     },
   ];
@@ -384,7 +393,7 @@ ${FOOTER_COLS.map(([h, links]) => `<div class="footer-col"><h2 class="footer-h">
 }
 
 function floatAndBar(page) {
-  return `<a href="${esc(waDefault(page))}" class="wa-float" aria-label="Chat on WhatsApp" target="_blank" rel="noopener">${icon('whatsapp', '')}</a>
+  return `<aside aria-label="WhatsApp chat"><a href="${esc(waDefault(page))}" class="wa-float" aria-label="Chat on WhatsApp" target="_blank" rel="noopener">${icon('whatsapp', '')}</a></aside>
 <nav class="action-bar" aria-label="Quick contact">
 <a href="tel:${site.phone.e164}" data-track="call">${icon('phone', '')}<span>Call</span></a>
 <a href="${esc(waDefault(page))}" target="_blank" rel="noopener">${icon('whatsapp', '')}<span>WhatsApp</span></a>
@@ -448,6 +457,7 @@ ${header(page)}
 ${breadcrumbs(page)}
 ${body}
 ${page.faq?.length && !page._faqPlaced ? `<section class="faq" aria-labelledby="faq-h"><div class="container container--narrow"><h2 id="faq-h" class="section-title">Frequently Asked Questions</h2>${renderFaq(page.faq)}</div></section>` : ''}
+${sourcesSection(page)}
 ${page.ctaBand === false ? '' : expand('{{> cta-band}}', page)}
 </main>
 ${footer(page)}

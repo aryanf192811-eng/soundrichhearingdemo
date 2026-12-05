@@ -147,8 +147,9 @@
       var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
       // privacy: never send the name, number or the stated health need to analytics
       track('generate_lead', { lead_type: 'booking_form' });
-      var win = w.open(url, '_blank', 'noopener');
-      if (!win) location.href = url;
+      // open without the 'noopener' feature (it makes open() return null), then cut the opener link
+      var win = w.open(url, '_blank');
+      if (win) win.opener = null; else location.href = url;
       var status = form.querySelector('.form-status');
       if (status) status.textContent = 'WhatsApp is opening with your details. Press send there to confirm your booking.';
     });

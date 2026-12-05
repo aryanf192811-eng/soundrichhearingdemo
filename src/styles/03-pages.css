@@ -474,3 +474,11 @@ a.card:hover::after, a.card:focus-visible::after { transform: scaleX(1); }
 .page-hero .hero-lang svg { width: 16px; height: 16px; fill: currentColor; }
 .page-hero-split .hero-portrait { max-width: 280px; margin: 0 auto; }
 .cf-req { color: var(--slate); font-weight: 500; text-transform: none; letter-spacing: 0; font-size: .85em; }
+
+/* Medical sources (E-E-A-T): quiet, compact reference list */
+.sources { border-top: 1px solid rgba(14, 140, 153, 0.12); }
+.sources-title { font-family: var(--f-head); font-size: 1.25rem; color: var(--charcoal, #0f2a33); margin-bottom: 6px; }
+.sources-note { font-size: 0.88rem; color: var(--body-ink); margin-bottom: 14px; }
+.sources-list { padding-left: 1.2rem; display: grid; gap: 8px; font-size: 0.9rem; }
+.sources-list a { color: var(--teal-text); font-weight: 600; text-underline-offset: 3px; }
+.sources-list span { color: var(--body-ink); }

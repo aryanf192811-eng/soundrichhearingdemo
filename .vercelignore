@@ -13,3 +13,5 @@ README.md
 package.json
 package-lock.json
 .htmlvalidate.json
+tests
+playwright.config.mjs

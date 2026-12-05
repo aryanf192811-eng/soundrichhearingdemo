@@ -1,0 +1,15 @@
+{
+  "_note": "Medical references. A page lists keys in its meta \"sources\"; the build renders a Sources list and adds schema citation. Only cite a source the page's content agrees with. URLs checked 2026-12-05.",
+  "who-factsheet": { "name": "Deafness and hearing loss (fact sheet)", "publisher": "World Health Organization", "url": "https://www.who.int/news-room/fact-sheets/detail/deafness-and-hearing-loss" },
+  "who-report": { "name": "World report on hearing", "publisher": "World Health Organization", "year": "2021", "url": "https://www.who.int/publications/i/item/9789240020481" },
+  "lancet-2024": { "name": "Dementia prevention, intervention, and care: 2024 report of the Lancet standing Commission", "publisher": "The Lancet", "year": "2024", "url": "https://doi.org/10.1016/S0140-6736(24)01296-0" },
+  "jcih-2019": { "name": "Year 2019 Position Statement: Principles and Guidelines for Early Hearing Detection and Intervention Programs", "publisher": "Joint Committee on Infant Hearing", "year": "2019", "url": "https://digitalcommons.usu.edu/jehdi/vol4/iss2/1/" },
+  "aao-sshl-2019": { "name": "Clinical Practice Guideline: Sudden Hearing Loss (Update)", "publisher": "American Academy of Otolaryngology–Head and Neck Surgery Foundation", "year": "2019", "url": "https://doi.org/10.1177/0194599819859885" },
+  "nidcd-sudden": { "name": "Sudden deafness", "publisher": "NIDCD, US National Institutes of Health", "url": "https://www.nidcd.nih.gov/health/sudden-deafness" },
+  "nidcd-tinnitus": { "name": "Tinnitus", "publisher": "NIDCD, US National Institutes of Health", "url": "https://www.nidcd.nih.gov/health/tinnitus" },
+  "nidcd-noise": { "name": "Noise-induced hearing loss", "publisher": "NIDCD, US National Institutes of Health", "url": "https://www.nidcd.nih.gov/health/noise-induced-hearing-loss" },
+  "nidcd-age": { "name": "Age-related hearing loss (presbycusis)", "publisher": "NIDCD, US National Institutes of Health", "url": "https://www.nidcd.nih.gov/health/age-related-hearing-loss" },
+  "nidcd-aids": { "name": "Hearing aids", "publisher": "NIDCD, US National Institutes of Health", "url": "https://www.nidcd.nih.gov/health/hearing-aids" },
+  "nidcd-baby": { "name": "Your baby's hearing screening and next steps", "publisher": "NIDCD, US National Institutes of Health", "url": "https://www.nidcd.nih.gov/health/your-babys-hearing-screening" },
+  "nidcd-ci": { "name": "Cochlear implants", "publisher": "NIDCD, US National Institutes of Health", "url": "https://www.nidcd.nih.gov/health/cochlear-implants" }
+}

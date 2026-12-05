@@ -1,0 +1,116 @@
+// Lead paths and interactive components: booking form, self-check quiz, menu, FAQ, keyboard, privacy of analytics.
+import { test, expect } from '@playwright/test';
+import { prepare, PHONE } from './helpers.mjs';
+
+const lastOpened = (page) => page.evaluate(() => window.__opened[window.__opened.length - 1]);
+const dataLayer = (page) => page.evaluate(() => JSON.stringify(window.dataLayer || []));
+
+test.describe('booking form', () => {
+  test('rejects empty, bad names and bad numbers', async ({ page }) => {
+    await prepare(page);
+    await page.goto('/book-appointment/');
+    const form = page.locator('[data-book-form]').first();
+    const submit = form.locator('button[type="submit"]');
+
+    await submit.click();
+    await expect(form.locator('input[name="name"]')).toHaveAttribute('aria-invalid', 'true');
+    await expect(form.locator('.field-error').first()).toBeVisible();
+
+    await form.locator('input[name="name"]').fill('R2D2 <script>');
+    await form.locator('input[name="phone"]').fill('12345');
+    await submit.click();
+    await expect(form.locator('input[name="name"]')).toHaveAttribute('aria-invalid', 'true');
+    await expect(form.locator('input[name="phone"]')).toHaveAttribute('aria-invalid', 'true');
+    expect(await page.evaluate(() => window.__opened.length)).toBe(0);
+  });
+
+  test('valid entry opens WhatsApp with a clean message and no PII in analytics', async ({ page }) => {
+    const errors = await prepare(page);
+    await page.goto('/book-appointment/?utm_source=google&utm_medium=cpc&utm_campaign=test<b>');
+    const form = page.locator('[data-book-form]').first();
+    await form.locator('input[name="name"]').fill('  Asha   Verma ');
+    await form.locator('input[name="phone"]').fill('+91 98765-43210');
+    await form.locator('textarea').fill('Saturday morning\u0007 please');
+    await form.locator('button[type="submit"]').click();
+
+    const url = new URL(await lastOpened(page));
+    expect(url.hostname).toBe('wa.me');
+    expect(url.pathname).toBe(`/${PHONE}`);
+    const text = url.searchParams.get('text');
+    expect(text).toContain('Name: Asha Verma');
+    expect(text).toContain('Mobile: 98765 43210');
+    expect(text).toContain('Note: Saturday morning please');
+    expect(text).toContain('[Ref: google/cpc/testb]');
+    expect(text).not.toMatch(/[<>\u0007]/);
+    await expect(form.locator('.form-status')).toContainText('WhatsApp is opening');
+
+    const dl = await dataLayer(page);
+    expect(dl).toContain('generate_lead');
+    expect(dl).not.toMatch(/Asha|98765|hearing test|Free hearing/i);
+    expect(errors).toEqual([]);
+  });
+});
+
+test('self-check quiz scores, hands off to WhatsApp, and keeps the score out of analytics', async ({ page }) => {
+  const errors = await prepare(page);
+  await page.goto('/hearing-test-online/');
+  await page.locator('input[name="who"][value="parent"]').check();
+  for (let i = 1; i <= 10; i++) await page.locator(`input[name="q${i}"]`).first().check(); // first option = "Yes" (2 points)
+  await page.locator('[data-quiz] button[type="submit"]').click();
+
+  const result = page.locator('#quiz-result');
+  await expect(result).toBeVisible();
+  await expect(result.locator('[data-quiz-score]')).toHaveText('20');
+  await expect(result.locator('[data-quiz-title]')).toHaveText('Many signs of hearing difficulty');
+  const href = await result.locator('[data-quiz-wa]').getAttribute('href');
+  const url = new URL(href);
+  expect(url.hostname).toBe('wa.me');
+  expect(url.searchParams.get('text')).toContain('for my parent');
+
+  const dl = await dataLayer(page);
+  expect(dl).toContain('quiz_complete');
+  expect(dl).not.toMatch(/score|band|Many signs/i);
+  expect(errors).toEqual([]);
+});
+
+test('quiz will not score until every question is answered', async ({ page }) => {
+  await prepare(page);
+  await page.goto('/hearing-test-online/');
+  await page.locator('input[name="q1"]').first().check();
+  await page.locator('[data-quiz] button[type="submit"]').click();
+  await expect(page.locator('#quiz-result')).toBeHidden();
+});
+
+test('mobile menu opens, closes with Escape, and restores scrolling', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'mobile only');
+  await prepare(page);
+  await page.goto('/');
+  const btn = page.locator('#hamburgerBtn');
+  await btn.click();
+  await expect(btn).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('#mobileMenu')).toHaveClass(/open/);
+  await page.keyboard.press('Escape');
+  await expect(btn).toHaveAttribute('aria-expanded', 'false');
+  expect(await page.evaluate(() => document.body.style.overflow)).toBe('');
+});
+
+test('FAQ answers open from the keyboard', async ({ page }) => {
+  await prepare(page);
+  await page.goto('/faq/');
+  const item = page.locator('details.faq-item').first();
+  await item.locator('summary').focus();
+  await page.keyboard.press('Enter');
+  await expect(item).toHaveAttribute('open', '');
+});
+
+test('skip link is the first tab stop and moves focus to main', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'keyboard test on desktop');
+  await prepare(page);
+  await page.goto('/');
+  await page.keyboard.press('Tab');
+  const skip = page.locator(':focus');
+  await expect(skip).toHaveAttribute('href', '#main');
+  await expect(skip).toBeVisible();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/#main$/);
+});
