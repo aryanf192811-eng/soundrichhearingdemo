@@ -50,7 +50,7 @@
 .cta-phone-link svg { width: 20px; height: 20px; fill: currentColor; }
 .topbar-right { display: flex; gap: 16px; align-items: center; }
 .footer-clinics-btn { font-size: .75rem; padding: 8px 16px; }
-.cf-opt { opacity: .6; text-transform: none; letter-spacing: 0; }
+.cf-opt { color: var(--slate); text-transform: none; letter-spacing: 0; }
 .cf-trust-row svg { fill: var(--teal); }
 
 /* ---------- Typography (eyebrow = the demo's .section-label) ---------- */
@@ -287,3 +287,12 @@ address { font-style: normal; }
   .table tbody th:first-child::before { content: none; }
 }
 .brand-card picture { display: flex; justify-content: center; width: 100%; }
+
+/* Key facts in a page hero (address, hours, phone) */
+.page-hero .hero-facts { list-style: none; display: grid; gap: 8px; margin-top: 20px; color: rgba(255, 255, 255, .92); font-size: .95rem; }
+.hero-facts li { display: flex; gap: 10px; align-items: flex-start; }
+.hero-facts svg { width: 18px; height: 18px; fill: #a8e8f0; flex-shrink: 0; margin-top: .15em; }
+.page-hero .hero-facts + .btn-row { margin-top: 24px; }
+
+/* Form trust row on a white card: demo colour (#5a8494) is 4.06:1, so use the darker slate */
+.form-card .cf-trust-row span, .consult-dialog .cf-trust-row span { color: var(--slate); }

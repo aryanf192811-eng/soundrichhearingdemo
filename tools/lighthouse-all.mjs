@@ -14,6 +14,9 @@ const site = JSON.parse(readFileSync(join(ROOT, 'src/data/site.json'), 'utf8')).
 const paths = [...readFileSync(join(ROOT, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(site, ''));
 mkdirSync(join(ROOT, 'reports'), { recursive: true });
 const tmp = join(ROOT, 'reports', 'lh-tmp.json');
+// Lighthouse 13 + the system Chrome sometimes fails to record traces (NO_NAVSTART); use Playwright's Chromium
+const { chromium } = await import('playwright');
+process.env.CHROME_PATH ||= chromium.executablePath();
 const results = [];
 for (const p of paths) {
   const args = ['lighthouse', base + p, '--quiet', '--output=json', `--output-path=${tmp}`, '--chrome-flags=--headless=new',

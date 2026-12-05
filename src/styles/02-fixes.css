@@ -66,7 +66,7 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
 .emoji { font-style: normal; line-height: 1; }
 
 /* Footer has 5 columns (brand + 3 link groups + contact); the demo grid had 4 */
-@media (min-width: 1101px) { .footer-grid { grid-template-columns: 1.8fr 1fr 1fr 1fr 1.4fr; gap: 32px; } }
+@media (min-width: 1101px) { .footer-grid { grid-template-columns: 1.6fr 1fr 1fr 1fr 1fr 1.4fr; gap: 28px; } }
 
 /* Below-the-fold sections skip rendering work until they approach the viewport */
 main > section ~ section, footer { content-visibility: auto; contain-intrinsic-size: auto 900px; }

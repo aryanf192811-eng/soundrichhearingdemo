@@ -65,37 +65,37 @@
     },
     {
       "source": "/audiologist-in-dwarka/",
-      "destination": "/contact/",
+      "destination": "/clinics/dwarka/",
       "statusCode": 301
     },
     {
       "source": "/audiologist-near-me/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/best-hearing-aids-chandigrah/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/best-hearing-aids-meerut/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/best-hearing-aids-mumbai/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/best-hearing-aids-patna/",
-      "destination": "/contact/",
+      "destination": "/clinics/patna/",
       "statusCode": 301
     },
     {
       "source": "/best-hearing-aids-varanasi/",
-      "destination": "/contact/",
+      "destination": "/clinics/varanasi/",
       "statusCode": 301
     },
     {
@@ -105,12 +105,12 @@
     },
     {
       "source": "/contact-us/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/digital-hearing-aids-in-dwarka/",
-      "destination": "/contact/",
+      "destination": "/clinics/dwarka/",
       "statusCode": 301
     },
     {
@@ -125,32 +125,32 @@
     },
     {
       "source": "/hearing-aid-centre-delhi/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/hearing-aid-centre-faridabad/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/hearing-aid-centre-ghaziabad/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/hearing-aid-centre-greater-noida/",
-      "destination": "/contact/",
+      "destination": "/clinics/noida/",
       "statusCode": 301
     },
     {
       "source": "/hearing-aid-centre-gurugram/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/hearing-aid-centre-noida/",
-      "destination": "/contact/",
+      "destination": "/clinics/noida/",
       "statusCode": 301
     },
     {
@@ -165,7 +165,7 @@
     },
     {
       "source": "/hearing-aid-in-noida/",
-      "destination": "/contact/",
+      "destination": "/clinics/noida/",
       "statusCode": 301
     },
     {
@@ -185,7 +185,7 @@
     },
     {
       "source": "/our-centre-location/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
@@ -230,7 +230,7 @@
     },
     {
       "source": "/7-easy-things-to-do-to-avoid-having-to-rush-to-an-audiologist-near-you/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
@@ -295,22 +295,22 @@
     },
     {
       "source": "/audiologist-in-delhi-ncr-expert-hearing-care-for-better-communication-and-quality-of-life/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/audiologist-in-dwarka-sector-11-hear-every-moment-with-clarity-confidence-and-comfort/",
-      "destination": "/contact/",
+      "destination": "/clinics/dwarka/",
       "statusCode": 301
     },
     {
       "source": "/best-digital-hearing-aids-in-faridabad/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/best-digital-hearing-aids-machine-in-noida/",
-      "destination": "/contact/",
+      "destination": "/clinics/noida/",
       "statusCode": 301
     },
     {
@@ -325,37 +325,37 @@
     },
     {
       "source": "/best-hearing-aid-center-in-delhi-personalized-compassionate-advanced-hearing-care/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/best-hearing-aid-center-in-model-town-expert-hearing-care-solutions-at-soundrich-hearing/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/best-hearing-aid-center-in-tilak-nagar/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/best-hearing-aid-centre-in-gurgaon-comprehensive-trusted-hearing-care-we-deliver/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/best-hearing-aid-centre-in-noida-comprehensive-guide-to-advanced-hearing-care-in-2026/",
-      "destination": "/contact/",
+      "destination": "/clinics/noida/",
       "statusCode": 301
     },
     {
       "source": "/best-hearing-aid-centre-new-delhi-soundrich-hearing/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/best-hearing-aid-clinic-in-dwarka/",
-      "destination": "/contact/",
+      "destination": "/clinics/dwarka/",
       "statusCode": 301
     },
     {
@@ -365,22 +365,22 @@
     },
     {
       "source": "/best-hearing-aid-in-model-town-advanced-hearing-solutions-by-soundrich-hearing/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/best-hearing-aid-in-palam/",
-      "destination": "/contact/",
+      "destination": "/clinics/dwarka/",
       "statusCode": 301
     },
     {
       "source": "/best-hearing-aid-in-rohini-soundrich-hearing-for-advanced-hearing-solutions/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/best-hearing-aid-machine-in-delhi-ncr/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
@@ -400,7 +400,7 @@
     },
     {
       "source": "/best-hearing-aids-in-dwarka-sector-11/",
-      "destination": "/contact/",
+      "destination": "/clinics/dwarka/",
       "statusCode": 301
     },
     {
@@ -440,7 +440,7 @@
     },
     {
       "source": "/bluetooth-hearing-aids-in-dwarka-smart-hearing-solutions/",
-      "destination": "/contact/",
+      "destination": "/clinics/dwarka/",
       "statusCode": 301
     },
     {
@@ -475,7 +475,7 @@
     },
     {
       "source": "/choosing-between-online-and-clinic-fitted-hearing-aids-the-complete-guide-for-smarter-hearing-care/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
@@ -500,7 +500,7 @@
     },
     {
       "source": "/comprehensive-guide-how-audiologists-conduct-hearing-assessments/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
@@ -510,7 +510,7 @@
     },
     {
       "source": "/connaught-place-hearing-aid-solutions-premium-care-at-soundrich-hearing/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
@@ -525,7 +525,7 @@
     },
     {
       "source": "/discover-soundrich-hearing-indias-premier-hearing-aid-clinics-and-audiologists-in-mumbai/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
@@ -535,12 +535,12 @@
     },
     {
       "source": "/discover-the-best-hearing-aids-suppliers-at-soundrich-hearing-new-center-in-dwarka/",
-      "destination": "/contact/",
+      "destination": "/clinics/dwarka/",
       "statusCode": 301
     },
     {
       "source": "/discover-why-soundrich-hearing-is-the-best-hearing-aid-centre-greater-noida/",
-      "destination": "/contact/",
+      "destination": "/clinics/noida/",
       "statusCode": 301
     },
     {
@@ -620,12 +620,12 @@
     },
     {
       "source": "/finding-the-perfect-hearing-aid-center-near-me/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/find-the-best-hearing-aid-centre-in-delhi-a-complete-guide/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
@@ -645,12 +645,12 @@
     },
     {
       "source": "/from-busy-streeets-to-clear-cpnversations-finding-the-right-hearing-hearing-aid-in-connaught-place/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/guide-to-finding-the-right-hearing-aid-in-janakpuri/",
-      "destination": "/contact/",
+      "destination": "/clinics/uttam-nagar/",
       "statusCode": 301
     },
     {
@@ -665,7 +665,7 @@
     },
     {
       "source": "/hearing-aid-centre-in-shahdara-soundrich-hearing/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
@@ -685,32 +685,32 @@
     },
     {
       "source": "/hearing-aid-in-connaught-place-find-the-right-audiologist-in-cp-for-premium-digital-invisible-hearing-aids/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/hearing-aid-in-indirapuram-trusted-hearing-aid-centre-at-soundrich-hearing/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/hearing-aid-in-indirapuram-trusted-hearing-care-audiologists-digital-hearing-aids/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/hearing-aid-in-janakpuri-expert-audiologist-care-by-soundrich-hearing/",
-      "destination": "/contact/",
+      "destination": "/clinics/uttam-nagar/",
       "statusCode": 301
     },
     {
       "source": "/hearing-aid-in-mahavir-enclave-best-hearing-aid-centre-in-mahavir-enclave/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/hearing-aid-in-north-delhi-best-hearing-solutions-in-delhi-ncr/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
@@ -735,7 +735,7 @@
     },
     {
       "source": "/hearing-aid-in-vikaspuri-best-hearing-aid-centre-in-vikaspuri-by-soundrich-hearing/",
-      "destination": "/contact/",
+      "destination": "/clinics/uttam-nagar/",
       "statusCode": 301
     },
     {
@@ -780,17 +780,17 @@
     },
     {
       "source": "/hearing-aids-in-delhi-ncr-a-comprehensive-guide-for-confident-informed-decisions/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/hearing-aids-in-ghaziabad-a-clearer-way-to-reconnect-with-the-sounds-you-love/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/hearing-aids-in-uttam-nagar-expert-hearing-care-and-digital-hearing-solutions-at-soundrich-hearing/",
-      "destination": "/contact/",
+      "destination": "/clinics/uttam-nagar/",
       "statusCode": 301
     },
     {
@@ -835,12 +835,12 @@
     },
     {
       "source": "/hear-the-difference-soundrich-hearing-the-premier-supplier-of-hearing-aids-in-patna/",
-      "destination": "/contact/",
+      "destination": "/clinics/patna/",
       "statusCode": 301
     },
     {
       "source": "/home-hearing-aid-consultation-in-delhi-ncr-what-to-expect-before-booking/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
@@ -850,7 +850,7 @@
     },
     {
       "source": "/how-audiologists-help-seniors-stay-socially-connected-a-complete-guide-to-hearing-care-and-healthy-ageing/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
@@ -870,7 +870,7 @@
     },
     {
       "source": "/how-do-hearing-aids-work-a-friendly-guide-from-an-audiologist/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
@@ -910,7 +910,7 @@
     },
     {
       "source": "/how-to-choose-a-reliable-hearing-aid-centre-in-delhi/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
@@ -955,12 +955,12 @@
     },
     {
       "source": "/invisible-hearing-aids-in-west-delhi/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/invisible-hearing-aids-the-preferred-choice-in-dwarka/",
-      "destination": "/contact/",
+      "destination": "/clinics/dwarka/",
       "statusCode": 301
     },
     {
@@ -1030,12 +1030,12 @@
     },
     {
       "source": "/premium-hearing-aids-centre-in-connaugh-place-in-delhi/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/premium-hearing-aids-fitted-by-audiologists-book-a-free-test/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
@@ -1075,7 +1075,7 @@
     },
     {
       "source": "/reclaim-the-symphony-of-sound-why-soundrich-hearing-is-your-top-choice-for-hearing-aids-in-mumbai/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
@@ -1195,7 +1195,7 @@
     },
     {
       "source": "/soundrich-hearing-is-the-best-audiology-clinics-near-me-in-dwarka-delhi-your-trusted-destination-for-better-hearing/",
-      "destination": "/contact/",
+      "destination": "/clinics/dwarka/",
       "statusCode": 301
     },
     {
@@ -1235,12 +1235,12 @@
     },
     {
       "source": "/soundrich-hearing-turning-into-clear-conversations-in-delhi/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/soundrich-hearing-your-premier-destination-for-digital-hearing-aids-in-delhi/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
@@ -1355,7 +1355,7 @@
     },
     {
       "source": "/top-hearing-aid-clinic-in-dwarka-what-to-look-for-before-making-your-decision/",
-      "destination": "/contact/",
+      "destination": "/clinics/dwarka/",
       "statusCode": 301
     },
     {
@@ -1380,12 +1380,12 @@
     },
     {
       "source": "/top-hearing-aid-in-dwarka-delhi-by-soundrich-hearing/",
-      "destination": "/contact/",
+      "destination": "/clinics/dwarka/",
       "statusCode": 301
     },
     {
       "source": "/top-hearing-aid-wholesalers-in-delhi/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
@@ -1425,7 +1425,7 @@
     },
     {
       "source": "/unlocking-clarity-the-quest-for-the-best-hearing-aids-in-mumbai/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
@@ -1450,7 +1450,7 @@
     },
     {
       "source": "/unveiling-the-soundscape-discovering-the-best-hearing-aids-in-delhi/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
@@ -1535,17 +1535,17 @@
     },
     {
       "source": "/why-buy-hearing-aids-from-an-audiologist-instead-of-online/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/why-choose-janakpuri-for-professional-hearing-aid-services/",
-      "destination": "/contact/",
+      "destination": "/clinics/uttam-nagar/",
       "statusCode": 301
     },
     {
       "source": "/why-choosing-an-audiologist-in-delhi-is-far-better-than-buying-hearing-aids-online/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
@@ -1555,7 +1555,7 @@
     },
     {
       "source": "/why-expert-audiology-care-in-delhi-outperforms-online-hearing-aid-purchases/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
@@ -1570,12 +1570,12 @@
     },
     {
       "source": "/why-seniors-in-vikaspuri-are-choosing-digital-hearing-aids/",
-      "destination": "/contact/",
+      "destination": "/clinics/uttam-nagar/",
       "statusCode": 301
     },
     {
       "source": "/why-soundrich-hearing-is-a-trusted-choice-for-hearing-aids-in-dwarka/",
-      "destination": "/contact/",
+      "destination": "/clinics/dwarka/",
       "statusCode": 301
     },
     {
@@ -1605,22 +1605,22 @@
     },
     {
       "source": "/category/best-hearing-aid-centre-in-delhi/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/category/best-hearing-aids-delhi/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/category/best-hearing-aids-mumbai/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/category/best-hearing-aids-patna/",
-      "destination": "/contact/",
+      "destination": "/clinics/patna/",
       "statusCode": 301
     },
     {
@@ -1640,17 +1640,17 @@
     },
     {
       "source": "/category/hearingaid/best-hearing-aids-in-varanasi/",
-      "destination": "/contact/",
+      "destination": "/clinics/varanasi/",
       "statusCode": 301
     },
     {
       "source": "/category/hearing-aid-centre-greater-noida/",
-      "destination": "/contact/",
+      "destination": "/clinics/noida/",
       "statusCode": 301
     },
     {
       "source": "/category/hearing-aid-centre-in-dwarka/",
-      "destination": "/contact/",
+      "destination": "/clinics/dwarka/",
       "statusCode": 301
     },
     {
@@ -1665,12 +1665,12 @@
     },
     {
       "source": "/category/hearing-aids/hearing-aid-in-noida/",
-      "destination": "/contact/",
+      "destination": "/clinics/noida/",
       "statusCode": 301
     },
     {
       "source": "/category/hearing-aids-delhi/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
@@ -1740,12 +1740,12 @@
     },
     {
       "source": "/tag/audiologists-and-hearing-aids-in-mumbai/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/tag/audiologists-in-patna/",
-      "destination": "/contact/",
+      "destination": "/clinics/patna/",
       "statusCode": 301
     },
     {
@@ -1775,32 +1775,32 @@
     },
     {
       "source": "/tag/best-digital-hearing-aids-in-patna/",
-      "destination": "/contact/",
+      "destination": "/clinics/patna/",
       "statusCode": 301
     },
     {
       "source": "/tag/best-digital-hearing-aids-machine-in-delhi/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/tag/best-digital-hearing-aids-machine-in-noida/",
-      "destination": "/contact/",
+      "destination": "/clinics/noida/",
       "statusCode": 301
     },
     {
       "source": "/tag/best-hearing-aid-centre-in-delhi/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/tag/best-hearing-aid-centre-in-greater-noida/",
-      "destination": "/contact/",
+      "destination": "/clinics/noida/",
       "statusCode": 301
     },
     {
       "source": "/tag/best-hearing-aid-clinic-in-delhi/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
@@ -1820,7 +1820,7 @@
     },
     {
       "source": "/tag/best-hearing-aid-machine-in-delhi-ncr/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
@@ -1830,62 +1830,62 @@
     },
     {
       "source": "/tag/best-hearing-aids-clinic-in-faridabad/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/tag/best-hearing-aids-delhi/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/tag/best-hearing-aids-in-delhi/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/tag/best-hearing-aids-in-faridabad/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/tag/best-hearing-aids-in-mumbai/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/tag/best-hearing-aids-in-patna/",
-      "destination": "/contact/",
+      "destination": "/clinics/patna/",
       "statusCode": 301
     },
     {
       "source": "/tag/best-hearing-aids-in-varanasi/",
-      "destination": "/contact/",
+      "destination": "/clinics/varanasi/",
       "statusCode": 301
     },
     {
       "source": "/tag/best-hearing-aids-machine-in-patna/",
-      "destination": "/contact/",
+      "destination": "/clinics/patna/",
       "statusCode": 301
     },
     {
       "source": "/tag/best-hearing-aids-mumbai/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/tag/best-hearing-aid-solution-in-greater-noida/",
-      "destination": "/contact/",
+      "destination": "/clinics/noida/",
       "statusCode": 301
     },
     {
       "source": "/tag/best-hearing-aids-patna/",
-      "destination": "/contact/",
+      "destination": "/clinics/patna/",
       "statusCode": 301
     },
     {
       "source": "/tag/best-hearing-aids-varanasi/",
-      "destination": "/contact/",
+      "destination": "/clinics/varanasi/",
       "statusCode": 301
     },
     {
@@ -1940,7 +1940,7 @@
     },
     {
       "source": "/tag/ear-machine-in-faridabad/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
@@ -1955,42 +1955,42 @@
     },
     {
       "source": "/tag/hearing-aid-center/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/tag/hearing-aid-center-near-me/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/tag/hearing-aid-centre-greater-noida/",
-      "destination": "/contact/",
+      "destination": "/clinics/noida/",
       "statusCode": 301
     },
     {
       "source": "/tag/hearing-aid-centre-in-faridabad/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/tag/hearing-aid-centre-in-noida/",
-      "destination": "/contact/",
+      "destination": "/clinics/noida/",
       "statusCode": 301
     },
     {
       "source": "/tag/hearing-aid-centre-near-me/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/tag/hearing-aid-clinic-in-delhi/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/tag/hearing-aid-clinic-in-faridabad/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
@@ -2030,22 +2030,22 @@
     },
     {
       "source": "/tag/hearing-aid-in-delhi/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/tag/hearing-aid-in-noida/",
-      "destination": "/contact/",
+      "destination": "/clinics/noida/",
       "statusCode": 301
     },
     {
       "source": "/tag/hearing-aid-machine-in-mumbai/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/tag/hearing-aid-machine-in-patna/",
-      "destination": "/contact/",
+      "destination": "/clinics/patna/",
       "statusCode": 301
     },
     {
@@ -2055,7 +2055,7 @@
     },
     {
       "source": "/tag/hearing-aid-noida/",
-      "destination": "/contact/",
+      "destination": "/clinics/noida/",
       "statusCode": 301
     },
     {
@@ -2080,12 +2080,12 @@
     },
     {
       "source": "/tag/hearing-aids-centre-in-delhi/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/tag/hearing-aids-clinic-in-delhi/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
@@ -2095,17 +2095,17 @@
     },
     {
       "source": "/tag/hearingaids-delhi/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/tag/hearing-aids-delhi/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/tag/hearing-aid-service-in-new-delhi/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
@@ -2120,57 +2120,57 @@
     },
     {
       "source": "/tag/hearing-aid-shop-in-delhi/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/tag/hearing-aid-shop-near-me/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/tag/hearing-aids-in-delhi/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/tag/hearing-aids-in-delhi-ncr/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/tag/hearing-aids-in-faridabad/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/tag/hearing-aids-in-mumbai/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/tag/hearing-aids-in-noida/",
-      "destination": "/contact/",
+      "destination": "/clinics/noida/",
       "statusCode": 301
     },
     {
       "source": "/tag/hearing-aids-in-patna/",
-      "destination": "/contact/",
+      "destination": "/clinics/patna/",
       "statusCode": 301
     },
     {
       "source": "/tag/hearing-aids-in-varanasi/",
-      "destination": "/contact/",
+      "destination": "/clinics/varanasi/",
       "statusCode": 301
     },
     {
       "source": "/tag/hearing-aids-mumbai/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/tag/hearing-aids-near-me/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
@@ -2205,7 +2205,7 @@
     },
     {
       "source": "/tag/hearing-in-mumbai/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
@@ -2225,7 +2225,7 @@
     },
     {
       "source": "/tag/hearings-aids-greater-noida/",
-      "destination": "/contact/",
+      "destination": "/clinics/noida/",
       "statusCode": 301
     },
     {
@@ -2255,7 +2255,7 @@
     },
     {
       "source": "/tag/invisible-hearing-aids-in-delhi/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
@@ -2265,7 +2265,7 @@
     },
     {
       "source": "/tag/near-by-hearing-aid-centre/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
@@ -2575,12 +2575,12 @@
     },
     {
       "source": "/tag/top-5-hearing-aids-centers-clinics-in-delhi/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/tag/top-digital-hearing-aids-machine-in-faridabad/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
@@ -2630,17 +2630,17 @@
     },
     {
       "source": "/tag/top-hearing-aid-manufacturers-in-mumbai/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/tag/top-hearing-aids-machine-in-mumbai/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
       "source": "/tag/top-hearing-aid-wholesalers-in-delhi/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {
@@ -2705,7 +2705,7 @@
     },
     {
       "source": "/best-hearing-aid-centre-in-delhi/",
-      "destination": "/contact/",
+      "destination": "/clinics/",
       "statusCode": 301
     },
     {

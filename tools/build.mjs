@@ -43,12 +43,25 @@ const NAV = [
     ['Home visit', '/services/home-visit/'],
   ] },
   { label: 'Price', href: '/hearing-aid-price/' },
-  { label: 'About', href: '/about/' },
-  { label: 'Contact', href: '/contact/' },
+  { label: 'Centres', href: '/clinics/', children: [
+    ['All centres', '/clinics/'],
+    ['Dwarka', '/clinics/dwarka/'],
+    ['Uttam Nagar', '/clinics/uttam-nagar/'],
+    ['Noida', '/clinics/noida/'],
+    ['Varanasi', '/clinics/varanasi/'],
+    ['Ahmedabad', '/clinics/ahmedabad/'],
+    ['Patna', '/clinics/patna/'],
+  ] },
+  { label: 'About', href: '/about/', children: [
+    ['About us', '/about/'],
+    ['Contact', '/contact/'],
+    ['Book appointment', '/book-appointment/'],
+  ] },
 ];
 const FOOTER_COLS = [
   ['Hearing Aids', [['Types of hearing aids', '/hearing-aids/'], ['Hearing aid price', '/hearing-aid-price/'], ['Hearing aid brands', '/hearing-aids/brands/'], ['Signia', '/hearing-aids/brands/signia/'], ['Phonak', '/hearing-aids/brands/phonak/'], ['Oticon', '/hearing-aids/brands/oticon/']]],
   ['Services', [['Hearing test', '/services/hearing-test/'], ['Hearing aid trial', '/services/hearing-aid-trial/'], ['Hearing aid fitting', '/services/hearing-aid-fitting/'], ['Home visit', '/services/home-visit/'], ['All services', '/services/']]],
+  ['Centres', [['All centres', '/clinics/'], ['Dwarka', '/clinics/dwarka/'], ['Uttam Nagar', '/clinics/uttam-nagar/'], ['Noida', '/clinics/noida/'], ['Varanasi', '/clinics/varanasi/'], ['Patna', '/clinics/patna/'], ['Ahmedabad', '/clinics/ahmedabad/']]],
   ['Company', [['About us', '/about/'], ['Contact', '/contact/'], ['Book appointment', '/book-appointment/'], ['Privacy policy', '/privacy-policy/'], ['Terms of use', '/terms/']]],
 ];
 
@@ -143,7 +156,7 @@ const fmtDate = (d) => new Date(d + 'T00:00:00').toLocaleDateString('en-IN', { d
 
 // -------------------------------------------------------------------- schema
 const ORG_ID = abs('/#organization');
-const clinicId = (c) => abs('/contact/#clinic-' + c.id);
+const clinicId = (c) => abs(`/clinics/${c.id}/#clinic`);
 const orgNode = () => ({
   '@type': 'MedicalOrganization', '@id': ORG_ID, name: site.name, legalName: site.legalName, url: abs('/'),
   logo: { '@type': 'ImageObject', url: abs('/assets/img/logo-600.png'), width: 600, height: 241 },
@@ -156,7 +169,7 @@ const orgNode = () => ({
 });
 // One MedicalClinic per main centre (tie-up centres are partners, shown on the page but not claimed as ours)
 const clinicNodes = () => site.contactClinics.map((c) => ({
-  '@type': 'MedicalClinic', '@id': clinicId(c), name: `${site.name} – ${c.name}`, url: abs('/contact/'),
+  '@type': 'MedicalClinic', '@id': clinicId(c), name: `${site.name} – ${c.name}`, url: abs(`/clinics/${c.id}/`),
   parentOrganization: { '@id': ORG_ID }, image: abs('/assets/img/og-default.jpg'), telephone: site.phone.e164, email: site.email,
   priceRange: '₹₹', currenciesAccepted: 'INR', paymentAccepted: 'Cash, Credit Card, Debit Card, UPI, EMI',
   address: { '@type': 'PostalAddress', streetAddress: c.street, addressLocality: c.locality === c.city ? c.city : `${c.locality}, ${c.city}`, addressRegion: c.region, postalCode: c.postalCode, addressCountry: 'IN' },
@@ -183,7 +196,8 @@ function schemaFor(page) {
     },
   ];
   if (crumbs.length > 1) graph.push({ '@type': 'BreadcrumbList', '@id': url + '#breadcrumb', itemListElement: crumbs.map(([n, p], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: abs(p) })) });
-  if (page.clinic) graph.push(...clinicNodes());
+  if (page.clinic === true) graph.push(...clinicNodes());
+  else if (page.clinic) graph.push(...clinicNodes().filter((n) => n['@id'] === abs(`/clinics/${page.clinic}/#clinic`)));
   if (page.faq?.length) graph.push({ '@type': 'FAQPage', '@id': url + '#faq', mainEntity: page.faq.map((f) => ({ '@type': 'Question', name: stripTags(f.q), acceptedAnswer: { '@type': 'Answer', text: stripTags(f.a) } })) });
   for (const s of page.schema || []) graph.push(s);
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
@@ -210,7 +224,7 @@ function header(page) {
 </div>
 <div class="topbar-right">
 <div class="topbar-hours">${icon('clock', '')}${site.hours.display}</div>
-<a href="/contact/" class="topbar-cta">Find a Clinic</a>
+<a href="/clinics/" class="topbar-cta">Find a Clinic</a>
 </div>
 </div>
 </div>
@@ -268,7 +282,7 @@ ${FOOTER_COLS.map(([h, links]) => `<div class="footer-col"><h2 class="footer-h">
 <div class="fci"><div class="fci-icon">${icon('pin', '')}</div><div class="fci-body"><span class="fci-val">${site.mainClinic.street}, ${site.mainClinic.locality}, ${site.mainClinic.city} – ${site.mainClinic.postalCode}</span></div></div>
 <div class="fci"><div class="fci-icon">${icon('phone', '')}</div><div class="fci-body"><span class="fci-val"><a href="tel:${site.phone.e164}" data-track="call">${PHONE}</a></span></div></div>
 <div class="fci"><div class="fci-icon">${icon('clock', '')}</div><div class="fci-body"><span class="fci-val">${site.hours.display}</span></div></div>
-<div class="fci"><a href="/contact/" class="btn-ghost-white footer-clinics-btn">View All Clinics</a></div>
+<div class="fci"><a href="/clinics/" class="btn-ghost-white footer-clinics-btn">View All Clinics</a></div>
 </div>
 </div>
 </div>
@@ -573,6 +587,9 @@ ${[...group('/hearing-aids/'), ...group('/hearing-aid-price/')].map(line).join('
 
 ## Services
 ${group('/services/').map(line).join('\n')}
+
+## Centres
+${group('/clinics/').map(line).join('\n')}
 
 ## About
 ${indexable.filter((p) => ['/', '/about/', '/contact/', '/book-appointment/'].includes(p.path)).map(line).join('\n')}
