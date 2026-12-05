@@ -20,6 +20,8 @@ const RESERVED = new Set(['src', 'tools', 'docs', 'research', 'design-system', '
 const site = JSON.parse(readFileSync(join(SRC, 'data/site.json'), 'utf8'));
 // Local testing only: SR_GTM_ID=GTM-TEST npm run build renders the consent banner without editing site.json
 if (process.env.SR_GTM_ID) site.gtmId = process.env.SR_GTM_ID;
+// the only inline script on the site; its hash is allowed in the Content-Security-Policy
+const INLINE_JS = "document.documentElement.className='js'";
 const images = JSON.parse(readFileSync(join(SRC, 'data/images.json'), 'utf8'));
 const PHONE = site.phone.display.replace(/ /g, ' '); // HTML: non-breaking spaces so the number never wraps (llms.txt keeps plain spaces)
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
@@ -435,7 +437,7 @@ ${hreflangLinks(page)}${page.path === '/' && site.verification?.google ? `<meta 
 <link rel="preload" href="/assets/fonts/dm-sans-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/dm-serif-display.woff2" as="font" type="font/woff2" crossorigin>
 ${/<h1[^>]*>(?:(?!<\/h1>)[\s\S])*<em>/.test(body) ? '<link rel="preload" href="/assets/fonts/dm-serif-display-italic.woff2" as="font" type="font/woff2" crossorigin>\n' : ''}<!--INLINE_CSS-->
-<script>document.documentElement.className='js'</script>
+<script>${INLINE_JS}</script>
 <script type="application/ld+json">${schemaFor(page)}</script>
 <script src="/assets/js/main.js" defer></script>
 </head>
@@ -638,12 +640,27 @@ const sec = [
   { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=()' },
+  { key: 'Content-Security-Policy', value: csp() },
 ];
+// Content-Security-Policy: scripts only from this site plus the one inline line that sets the "js" class
+// (allowed by hash). Google tag domains are added only when a GTM container is configured.
+function csp() {
+  const inline = `'sha256-${createHash('sha256').update(INLINE_JS).digest('base64')}'`;
+  const g = site.gtmId ? {
+    script: ' https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.google.com https://connect.facebook.net',
+    connect: ' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com https://pagead2.googlesyndication.com https://www.facebook.com',
+    img: ' https:',
+    frame: " frame-src https://www.googletagmanager.com https://td.doubleclick.net https://www.facebook.com;",
+  } : { script: '', connect: '', img: '', frame: " frame-src 'none';" };
+  return `default-src 'self'; script-src 'self' ${inline}${g.script}; style-src 'self' 'unsafe-inline'; img-src 'self' data:${g.img}; font-src 'self'; connect-src 'self'${g.connect};${g.frame} object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests`;
+}
 emit('vercel.json', JSON.stringify({
   $schema: 'https://openapi.vercel.sh/vercel.json',
   trailingSlash: true,
   headers: [
     { source: '/(.*)', headers: sec },
+    // the vercel.app preview/demo hosts must never compete with the real domain in search
+    { source: '/(.*)', has: [{ type: 'host', value: '.*\\.vercel\\.app' }], headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] },
     // asset URLs carry ?v=<content hash> (see versionAssets), so they can be cached for a year
     { source: '/assets/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
     { source: '/(robots.txt|sitemap.xml|llms.txt|site.webmanifest)', headers: [{ key: 'Cache-Control', value: 'public, max-age=3600' }] },

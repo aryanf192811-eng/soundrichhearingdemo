@@ -473,3 +473,4 @@ a.card:hover::after, a.card:focus-visible::after { transform: scaleX(1); }
 .page-hero .hero-lang a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; gap: 6px; }
 .page-hero .hero-lang svg { width: 16px; height: 16px; fill: currentColor; }
 .page-hero-split .hero-portrait { max-width: 280px; margin: 0 auto; }
+.cf-req { color: var(--slate); font-weight: 500; text-transform: none; letter-spacing: 0; font-size: .85em; }

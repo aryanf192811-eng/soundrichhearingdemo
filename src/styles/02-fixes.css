@@ -55,6 +55,9 @@ html { scroll-padding-top: calc(var(--nav-h) + 16px); }
 
 /* Reveal: content stays visible without JS; never animate for reduced-motion users */
 html:not(.js) .reveal { opacity: 1; transform: none; }
+/* Content is never hidden while it waits to be scrolled to (screenshots, print, slow devices, crawlers):
+   the reveal is a gentle rise only, not a fade from invisible. */
+.reveal { opacity: 1; transition: transform .6s cubic-bezier(0.22, 1, 0.36, 1); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -68,8 +71,6 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
 /* Footer has 5 columns (brand + 3 link groups + contact); the demo grid had 4 */
 @media (min-width: 1101px) { .footer-grid { grid-template-columns: 1.5fr repeat(5, 1fr) 1.4fr; gap: 24px; } }
 
-/* Below-the-fold sections skip rendering work until they approach the viewport */
-main > section ~ section, footer { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 
 /* Top-bar hours: demo's 50% white on teal-deeper is 3.6:1; 82% white (as the rest of the bar) passes 4.5:1 */
 .topbar-hours { color: rgba(255, 255, 255, 0.82); }

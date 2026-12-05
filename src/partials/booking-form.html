@@ -1,14 +1,14 @@
 <form class="consult-form" data-book-form novalidate>
   <div class="cf-row">
     <div class="cf-field">
-      <label for="bf-name-{{formId}}">Full Name</label>
-      <input type="text" id="bf-name-{{formId}}" name="name" placeholder="Your full name" autocomplete="name" required aria-describedby="bf-name-{{formId}}-err">
-      <p class="field-error" id="bf-name-{{formId}}-err" hidden>Please enter your name.</p>
+      <label for="bf-name-{{formId}}">Full Name <span class="cf-req">(required)</span></label>
+      <input type="text" id="bf-name-{{formId}}" name="name" placeholder="Your full name" autocomplete="name" required minlength="2" maxlength="60" aria-describedby="bf-name-{{formId}}-err">
+      <p class="field-error" id="bf-name-{{formId}}-err" hidden>Please enter your name (letters only, 2 to 60 characters).</p>
     </div>
     <div class="cf-field">
-      <label for="bf-phone-{{formId}}">Phone Number</label>
-      <input type="tel" id="bf-phone-{{formId}}" name="phone" placeholder="+91 XXXXX XXXXX" inputmode="tel" autocomplete="tel" required aria-describedby="bf-phone-{{formId}}-err">
-      <p class="field-error" id="bf-phone-{{formId}}-err" hidden>Please enter a valid 10-digit mobile number.</p>
+      <label for="bf-phone-{{formId}}">Mobile Number <span class="cf-req">(required)</span></label>
+      <input type="tel" id="bf-phone-{{formId}}" name="phone" placeholder="+91 XXXXX XXXXX" inputmode="tel" autocomplete="tel" required maxlength="16" aria-describedby="bf-phone-{{formId}}-err">
+      <p class="field-error" id="bf-phone-{{formId}}-err" hidden>Please enter a valid 10-digit Indian mobile number, for example 98112 24051.</p>
     </div>
   </div>
   <div class="cf-row">
@@ -35,7 +35,7 @@
   </div>
   <div class="cf-field">
     <label for="bf-msg-{{formId}}">Additional Notes <span class="cf-opt">(optional)</span></label>
-    <textarea id="bf-msg-{{formId}}" name="message" rows="3" placeholder="Any specific symptoms or questions for our audiologist..."></textarea>
+    <textarea id="bf-msg-{{formId}}" name="message" rows="3" maxlength="300" placeholder="Preferred day or time, or a question for our audiologist"></textarea>
   </div>
   <div class="cf-trust-row">
     <span>{{icon shield}} 100% Confidential</span>

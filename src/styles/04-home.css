@@ -112,3 +112,7 @@ blockquote.test-text { margin: 0; }
 .hero-selfcheck a:hover { text-decoration-color: var(--gold); }
 .hero-selfcheck svg { width: 16px; height: 16px; fill: currentColor; }
 @media (max-width: 768px) { .hero-selfcheck { text-align: center; } }
+
+/* SVG ticks instead of text glyphs (consistent icon set) */
+.hero-badge-pill .i { width: 14px; height: 14px; fill: var(--gold); flex-shrink: 0; }
+.check-dot .i { width: 14px; height: 14px; fill: #fff; }

@@ -22,7 +22,9 @@
   function refTag() {
     var src = attr.utm_source || (attr.gclid || attr.gbraid || attr.wbraid ? 'google-ads' : attr.fbclid ? 'meta-ads' : '');
     if (!src) return '';
-    return ' [Ref: ' + [src, attr.utm_medium, attr.utm_campaign].filter(Boolean).join('/') + ']';
+    // only short, plain campaign labels go into the WhatsApp text; click IDs (gclid etc.) never do
+    var clean = function (v) { return String(v || '').replace(/[^\w.-]/g, '').slice(0, 40); };
+    return ' [Ref: ' + [clean(src), clean(attr.utm_medium), clean(attr.utm_campaign)].filter(Boolean).join('/') + ']';
   }
   // Append the ref tag to every WhatsApp prefill on the page
   if (refTag()) {
@@ -112,7 +114,8 @@
       res.querySelector('[data-quiz-wa]').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
       res.hidden = false;
       res.focus();
-      track('quiz_complete', { quiz_score: score, quiz_band: band, quiz_for: who });
+      // privacy: no score, band or answers are sent to analytics, only that the check was completed
+      track('quiz_complete');
     });
   }
 
@@ -121,7 +124,11 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var ok = true, first = null;
-      [['name', function (v) { return v.trim().length > 1; }], ['phone', function (v) { return /^[+]?[\d\s()-]{10,16}$/.test(v.trim()) && v.replace(/\D/g, '').length >= 10; }]].forEach(function (rule) {
+      // plain text only: drop control characters and collapse whitespace, then cap the length
+      var tidy = function (v, max) { return String(v || '').replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max); };
+      // Indian mobile: 10 digits starting 6-9, optionally written with +91, 91 or 0 in front
+      var mobile = function (v) { var n = String(v).replace(/[\s()-]/g, ''); return /^(?:\+?91|0)?[6-9]\d{9}$/.test(n) ? n.slice(-10) : ''; };
+      [['name', function (v) { var t = tidy(v, 60); return t.length >= 2 && /^[^\d<>@#$%^&*={}[\]|\\/:;"~`]+$/.test(t); }], ['phone', function (v) { return !!mobile(v); }]].forEach(function (rule) {
         var input = form.elements[rule[0]], err = d.getElementById(input.id + '-err'), valid = rule[1](input.value);
         input.setAttribute('aria-invalid', String(!valid));
         if (err) err.hidden = valid;
@@ -129,15 +136,17 @@
       });
       if (!ok) { first.focus(); return; }
       var f = form.elements;
+      var note = tidy(f.message.value, 300);
       var msg = 'Hello Soundrich Hearing, I would like to book an appointment.\n' +
-        'Name: ' + f.name.value.trim() + '\n' +
-        'Mobile: ' + f.phone.value.trim() + '\n' +
+        'Name: ' + tidy(f.name.value, 60) + '\n' +
+        'Mobile: ' + mobile(f.phone.value).replace(/(\d{5})(\d{5})/, '$1 $2') + '\n' +
         'Visit: ' + f.where.value + '\n' +
         'Need: ' + f.need.value +
-        (f.message.value.trim() ? '\nNote: ' + f.message.value.trim() : '') +
+        (note ? '\nNote: ' + note : '') +
         '\n(Page: ' + d.title + ')' + refTag();
       var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
-      track('generate_lead', { lead_type: 'booking_form', lead_need: f.need.value, lead_where: f.where.value });
+      // privacy: never send the name, number or the stated health need to analytics
+      track('generate_lead', { lead_type: 'booking_form' });
       var win = w.open(url, '_blank', 'noopener');
       if (!win) location.href = url;
       var status = form.querySelector('.form-status');
