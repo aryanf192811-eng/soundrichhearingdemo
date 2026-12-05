@@ -172,3 +172,63 @@ a, button, summary { -webkit-tap-highlight-color: rgba(14, 140, 153, 0.12); }
 .page-hero-split > *, .grid-2 > *, .grid-3 > *, .grid-4 > * { min-width: 0; }
 .brand-hero-card, .vs-card { max-width: 100%; }
 @media (max-width: 767px) { .vs-card { padding-left: 18px; padding-right: 18px; } }
+
+/* ==========================================================================
+   Consistency layer (design audit, Dec 2026): one radius scale, one padding
+   scale, one border/shadow for every box, readable labels, 44px targets.
+   ========================================================================== */
+:root { --r-lg: 24px; --r-md: 20px; --r-sm: 16px; }
+
+/* every box uses the same border and depth */
+.step, .brand-box, .clinic-card, .test-card, .quote-card, .form-card, .price-card, .stat, .media-card {
+  border: 1px solid var(--card-border) !important;
+  box-shadow: var(--card-shadow) !important;
+}
+.price-card.is-featured { border-color: rgba(14, 140, 153, 0.4) !important; box-shadow: var(--card-shadow-hover) !important; }
+
+@media (max-width: 767px) {
+  /* radius scale: big boxes 24, tiles 20, inline boxes 16 */
+  .card, .clinic-card, .pcv2, .test-card, .svc-card, .table-wrap, .step, .inline-cta, .brand-box, .quote-card, .form-card, .consult-dialog .consult-box { border-radius: var(--r-lg) !important; }
+  .path-card, .pain-card, .why-card, .home-steps-list .step, .grid-4 .card, .brands-grid > * { border-radius: var(--r-md) !important; }
+  .faq-item, .answer, .alert, .hero-facts li, .facts li { border-radius: var(--r-sm) !important; }
+
+  /* padding scale: cards 20/18, tiles 18/16, call-outs 22/20 */
+  .card, .step, .test-card, .brand-box { padding: 20px 18px !important; }
+  .path-card, .pain-card, .why-card, .home-steps-list .step, .grid-4 .card, .brands-grid > * { padding: 18px 16px !important; }
+  .clinic-card, .table-wrap, .media-card { padding: 0 !important; }
+  .media-card > :not(picture):not(img) { padding-left: 18px; padding-right: 18px; }
+  .inline-cta { padding: 22px 20px !important; }
+  .answer { padding: 18px 18px 18px 20px !important; }
+
+  /* the auto FAQ section and narrow containers: one gutter, not two */
+  section.faq:has(> .container) { padding-left: 0 !important; padding-right: 0 !important; }
+
+  /* readable micro-labels (eyebrows, badges, footer heads): never under 12px */
+  .section-label, .eyebrow, .footer-h, .cc-badge, .cc-region, .phi-label, .offer-text, .mini-card, .cf-req, .card-tag, .hero-badge-pill, .price-tag, .pcv2-badge, .price-tier, .price-flag { font-size: max(12px, 0.75rem) !important; }
+  .offer-text { line-height: 1.45; }
+
+  /* app header: the phone and email already live in the bottom bar and footer */
+  .topbar { display: none !important; }
+
+  /* 44px tap targets for standalone links */
+  .cc-cta, .link-arrow, a.link-arrow, .section-cta a, .see-all, .crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+  .crumbs ol { row-gap: 0; }
+  .sources-list a, .step h3 a, main li > a:only-child:not(.card):not([class*="btn"]):not(.cc-cta) { display: inline-block; padding: 10px 0; }
+  .table th a, .table td a { display: inline-block; padding: 8px 0; }
+  .legal a[href^="tel:"], .legal a[href^="mailto:"], .prose a[href^="tel:"], .prose a[href^="mailto:"] { display: inline-block; padding: 8px 0; }
+}
+
+@media (max-width: 767px) {
+  /* breadcrumbs: one baseline */
+  .crumbs ol { display: flex; flex-wrap: wrap; align-items: center; }
+  .crumbs li { display: inline-flex; align-items: center; }
+  /* an odd last tile in a 2-column grid spans the row instead of leaving a hole */
+  :is(.grid-4, .path-grid, .pain-grid, .why-cards-grid, .brands-grid, .home-steps-list) > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  /* booking form: one box, not a box inside a box */
+  .form-card { padding: 0 !important; overflow: hidden; }
+  .form-card .consult-header { padding: 22px 18px 14px !important; margin: 0 !important; border-radius: 0 !important; }
+  .form-card .consult-form { padding: 6px 18px 22px !important; }
+  /* the bottom bar's space belongs to the footer, so no white strip below it */
+  body { padding-bottom: 0 !important; }
+  body > footer, .lp-footer { padding-bottom: calc(var(--bar-h) + 24px + env(safe-area-inset-bottom)) !important; }
+}

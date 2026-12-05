@@ -7,7 +7,7 @@
 - **Local:** `npm run build`, then `npm run serve`, then http://localhost:8080.
 - **The repo root is the website.** Generated pages sit at the root; sources are in `src/`. The layout is in `CLAUDE.md` and the page-writing rules are in `docs/AUTHORING.md`.
 
-## Built: 59 pages
+## Built: 70 pages (incl. 6 area pages + hub, second opinion, 4 Hindi pages)
 - **Home**, about, contact, book appointment, privacy, terms, 404.
 - **Hearing aids:**
   - types hub
@@ -69,7 +69,7 @@
 - **Search Console and Bing verification:** prefer DNS for Google and "import from GSC" for Bing. If meta tags are needed, set `verification.google` or `verification.bing` in `site.json`; they are rendered on the home page only.
 
 ## Quality and security (Dec 2026 audit fixes)
-- **`npm test`:** 113 Playwright + axe tests. Run `npm run build` first; the tests start the server themselves if it isn't running.
+- **`npm test`:** 130 Playwright + axe + SEO tests (126 pass, 4 consent cases need a GTM build). Run `npm run build` first; the tests start the server themselves if it isn't running.
   - Every page returns 200 with no console errors or CSP violations. The production CSP from `vercel.json` is applied locally.
   - Call and WhatsApp links are well formed.
   - Booking-form validation and the WhatsApp message it builds.
@@ -77,12 +77,16 @@
   - Analytics events carry no personal or health data.
   - The mobile menu, FAQ keyboard access and the skip link.
   - axe checks on 18 templates.
+  - Layout at phone width on every page: no sideways scroll, no box touching the screen edge.
+  - `tests/seo.spec.mjs`: title ≤60 and description ≤155 characters (unique), canonical, sitemap coverage, one h1, no heading jumps, valid JSON-LD with BreadcrumbList, FAQPage count = visible FAQ, dateModified, reciprocal hreflang, AI bots in robots.txt.
+- **Design audit:** `node tools/audit-design.mjs 360` (server running) lists clipped text, tiny text, small tap targets and card styles. Known false positives: page-hero/hero decorative clipping, stacked-table `thead`, `sr-only`, the price-card ribbon, inline links in sentences.
   - Consent: run `SR_GTM_ID=GTM-TEST123 npm run build && npx playwright test consent`, then rebuild normally.
 - **Headers:**
   - a Content-Security-Policy with a hash-pinned inline script. GTM hosts are added only when `gtmId` is set.
   - `X-Robots-Tag: noindex` on `*.vercel.app`, so the preview never competes with the real domain.
   - HSTS, nosniff, frame and referrer policies, and Permissions-Policy.
 - **Privacy:** `quiz_complete` and `generate_lead` send no score, answers, name, number or health need. UTM labels are sanitised before they go into WhatsApp messages.
+- **Brand claims** match the live site: "authorised dealer" for Phonak, Widex, Signia, ReSound, Oticon; "certified Starkey dealer" (`research/content/latest-hearing-aids-models.md`).
 - **Trust claims:** only verifiable facts are shown: 6 centres in 5 cities, 6 brands, free home visits and a 20–30 minute test. The owner confirmed 10,000+ clients and 99.9% satisfaction on 2026-12-05.
 
 ## Scores (Lighthouse mobile, local, `--throttling.cpuSlowdownMultiplier=2`)

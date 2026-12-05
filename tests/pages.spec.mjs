@@ -45,5 +45,5 @@ test('unknown URL shows the 404 page', async ({ page }) => {
   const res = await page.goto('/this-page-does-not-exist/');
   expect(res.status()).toBe(404);
   await expect(page.locator('h1')).toHaveCount(1);
-  await expect(page.locator('a[href^="tel:"]').first()).toBeVisible();
+  await expect(page.locator('a[href^="tel:"]:visible').first()).toBeVisible();
 });
