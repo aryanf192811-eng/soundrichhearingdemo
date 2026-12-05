@@ -153,6 +153,17 @@ function expand(html, page) {
     .replace(/\{\{updated\}\}/g, () => `<p class="byline">${icon('calendar')} Updated <time datetime="${page.updated}">${fmtDate(page.updated)}</time> · Information from the Soundrich Hearing clinical team</p>`)
     .replace(/\{\{site\.([\w.]+)\}\}/g, (_, p) => { const v = get(site, p); if (v == null) warnings.push(`${page.path}: unknown {{site.${p}}}`); return esc(v ?? ''); });
 }
+// Key-facts strip: meta "facts": [[icon, value, label], ...] renders as glass tiles at the bottom
+// of the page hero (inside its first </section>), so every page shows them in the same place.
+function withFacts(page) {
+  const src = page._src;
+  if (!page.facts?.length) return src;
+  const strip = `<div class="container"><ul class="fact-strip">${page.facts.map(([ic, v, l]) =>
+    `<li><span class="fact-ico">{{icon ${ic}}}</span><span><strong>${v}</strong><span class="fact-label">${l}</span></span></li>`).join('')}</ul></div>\n`;
+  const i = src.indexOf('</section>');
+  if (!/class="page-hero/.test(src.slice(0, i))) { warnings.push(`${page.path}: "facts" needs a page-hero section first`); return src; }
+  return src.slice(0, i) + strip + src.slice(i);
+}
 const fmtDate = (d) => new Date(d + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 
 // -------------------------------------------------------------------- schema
@@ -496,7 +507,7 @@ function versionAssets(html) {
 
 const paths = new Set(pages.map((p) => p.path));
 for (const page of pages) {
-  const body = labelTables(expand(page._src, page));
+  const body = labelTables(expand(withFacts(page), page));
   let html = layout(page, body);
   const pageCss = purgeCss(css, usedTokens(html));
   cssBytes = Math.max(cssBytes, pageCss.length);

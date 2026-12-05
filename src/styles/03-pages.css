@@ -282,9 +282,9 @@ address { font-style: normal; }
   .table tbody, .table tr { display: block; }
   .table tr { padding: 14px 18px; border-top: 1px solid var(--border-soft); }
   .table tbody tr:nth-child(even) { background: #f7fcfd; }
-  .table th, .table td { display: grid; grid-template-columns: minmax(96px, 40%) 1fr; gap: 12px; padding: 4px 0; border: 0; }
-  .table td::before, .table th::before { content: attr(data-label); font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--teal-text); padding-top: .15em; }
-  .table tbody th:first-child { display: block; font-size: 1rem; padding-bottom: 6px; }
+  .table th, .table td { display: block; position: relative; padding: 4px 0 4px calc(40% + 12px); border: 0; min-height: 1.6em; }
+  .table td::before, .table th::before { content: attr(data-label); position: absolute; left: 0; top: 4px; width: 40%; font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--teal-text); padding-top: .15em; line-height: 1.4; }
+  .table tbody th:first-child { display: block; font-size: 1rem; padding: 0 0 6px; }
   .table tbody th:first-child::before { content: none; }
 }
 .brand-card picture { display: flex; justify-content: center; width: 100%; }
@@ -302,7 +302,7 @@ address { font-style: normal; }
 .quiz { max-width: var(--measure); margin: 0 auto; padding: 32px; }
 .quiz:hover { transform: none; }
 .quiz-list { list-style: none; counter-reset: q; display: grid; gap: 14px; margin-top: 14px; }
-main .quiz-list { margin-top: 14px; }
+.quiz .quiz-list { margin-top: 14px; }
 .quiz-list > li { counter-increment: q; }
 .quiz-q { border: 1px solid var(--border); border-radius: var(--r-md); padding: 18px 20px; background: #fff; margin: 0; min-width: 0; }
 .quiz-q legend { float: left; width: 100%; padding: 0; font-weight: 600; color: var(--charcoal); line-height: 1.45; margin-bottom: 12px; }
@@ -321,3 +321,44 @@ main .quiz-list { margin-top: 14px; }
 .quiz-result h3 { margin: 10px 0 8px; }
 .quiz-result .btn-row { margin-top: 20px; }
 @media (max-width: 640px) { .quiz { padding: 20px 16px; } .quiz-q { padding: 16px; } }
+
+/* ===================================================================
+   Visual polish layer (2026-12-05): fewer "bookish" blocks, more scannable boxes.
+   Applies to every inner page through shared components.
+   =================================================================== */
+
+/* Key-facts strip at the bottom of every page hero (meta "facts") */
+.page-hero > .container + .container { margin-top: 0; }
+.fact-strip { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-top: 40px; }
+.page-hero .fact-strip { margin-top: 40px; }
+.fact-strip li { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 18px; background: rgba(255, 255, 255, .09); border: 1px solid rgba(255, 255, 255, .2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12); }
+.fact-ico { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(212, 168, 67, .18); border: 1px solid rgba(212, 168, 67, .45); }
+.fact-ico svg { width: 22px; height: 22px; fill: var(--gold); }
+.fact-strip strong { display: block; font-family: var(--f-head); font-weight: 400; font-size: 1.3rem; line-height: 1.15; color: #fff; }
+.fact-label { display: block; font-size: .85rem; line-height: 1.35; color: rgba(255, 255, 255, .86); margin-top: 2px; }
+@media (max-width: 640px) {
+  .fact-strip { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 28px; }
+  .page-hero .fact-strip { margin-top: 28px; }
+  .fact-strip li { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px; }
+  .fact-strip strong { font-size: 1.12rem; }
+}
+
+/* Checklists become a grid of small boxed tiles with an icon chip */
+.checklist { grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 12px; }
+.checklist li { padding: 14px 16px 14px 56px; min-height: 58px; display: block; background: #fff; border: 1px solid var(--border-soft); border-radius: 14px; box-shadow: var(--sh-xs); transition: border-color .2s, box-shadow .2s; }
+.checklist li:hover { border-color: var(--teal-mid); box-shadow: var(--sh-sm); }
+.checklist li::before { content: ''; position: absolute; left: 12px; top: 12px; width: 32px; height: 32px; border-radius: 10px; background: var(--teal-light); }
+.checklist li > svg:first-child { left: 19px; top: 19px; z-index: 1; fill: var(--teal-dark); }
+.section--mist .checklist li, .section--cream .checklist li { border-color: var(--border); }
+
+/* Quick-answer box: a proper card, not a tinted paragraph */
+.answer { position: relative; background: linear-gradient(135deg, #ffffff 0%, var(--teal-light) 100%); border: 1px solid var(--teal-mid); border-left: 5px solid var(--teal); border-radius: var(--r-md); padding: 20px 24px; box-shadow: var(--sh-sm); color: var(--charcoal); }
+
+/* Body copy: darker and a touch larger for older readers */
+.prose { color: var(--slate); font-size: 1.05rem; }
+.split p:not([class]), .section > .container > p:not([class]) { color: var(--slate); }
+/* Inside a card the list is already boxed: keep it compact */
+.card .checklist { grid-template-columns: 1fr; gap: 8px; }
+.card .checklist li { background: none; border: 0; box-shadow: none; padding: 2px 0 2px 34px; min-height: 0; }
+.card .checklist li::before { left: 0; top: 0; width: 24px; height: 24px; border-radius: 7px; }
+.card .checklist li > svg:first-child { left: 4px; top: 4px; width: 16px; height: 16px; }
