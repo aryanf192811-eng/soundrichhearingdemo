@@ -13,7 +13,8 @@
  *  - exportAdsConversions (weekly): builds the Google Ads offline-conversion upload (ad click ID, time, value only:
  *    no name, phone or health details leave this sheet).
  */
-const NOTIFY = ''; // clinic email for lead alerts, e.g. 'info@soundrichhearing.com'. Empty = no emails.
+const NOTIFY = ''; // email for lead alerts. Empty = the sheet owner's Google account. 'off' = no emails.
+function to_() { return NOTIFY === 'off' ? '' : NOTIFY || Session.getEffectiveUser().getEmail(); }
 const REMIND_AFTER_MIN = 10; // remind if a form lead is still "New" after this many minutes (opening hours only)
 const TZ = 'Asia/Calcutta';
 const LEADS = 'Leads', UPLOAD = 'Ads upload';
@@ -56,8 +57,9 @@ function doPost(e) {
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'gclid', 'gbraid', 'wbraid', 'fbclid'].forEach((k) => set(k, cl_(d[k], 200)));
     sh.insertRowAfter(1); // newest lead on top
     sh.getRange(2, 1, 1, HEAD.length).setValues([row]);
-    if (NOTIFY && d.type === 'form' && !dup) {
-      MailApp.sendEmail(NOTIFY, (s.label === 'HOT' ? 'HOT lead ' : 'New lead ') + d.id + ': call within 5 minutes',
+    styleRows_(sh, 2, 1); // a row inserted under the header copies the header's style, so give it the body style
+    if (to_() && d.type === 'form' && !dup) {
+      MailApp.sendEmail(to_(), (s.label === 'HOT' ? 'HOT lead ' : 'New lead ') + d.id + ': call within 5 minutes',
         ['Priority: ' + s.label + ' (' + s.score + ')', 'Name: ' + d.name, 'Mobile: ' + d.phone, 'Area: ' + (d.area || '-') + (region ? ' (' + region + ')' : ''),
           'Visit: ' + d.visit, 'Need: ' + d.need, 'Budget: ' + (d.budget || '-'), 'Best time: ' + (d.when || '-'), 'Note: ' + (d.note || '-'), 'From: ' + from,
           '', SpreadsheetApp.getActive().getUrl()].join('\n'));
@@ -135,7 +137,7 @@ function onEdit(e) {
 
 /* ---------------- Every 10 minutes: chase form leads nobody has called ---------------- */
 function remindUncalled() {
-  if (!NOTIFY) return;
+  if (!to_()) return;
   const now = new Date(), day = Number(Utilities.formatDate(now, TZ, 'u')), hr = Number(Utilities.formatDate(now, TZ, 'H'));
   if (day === 7 || hr < 10 || hr >= 18) return; // Mon–Sat 10:00–18:00 IST
   const sh = sheet_(), last = Math.min(sh.getLastRow(), 300);
@@ -148,7 +150,7 @@ function remindUncalled() {
       sh.getRange(i + 2, C['Reminded']).setValue(now);
     }
   });
-  if (late.length) MailApp.sendEmail(NOTIFY, late.length + ' lead(s) not called yet', late.join('\n') + '\n\nSet Status after calling.\n' + SpreadsheetApp.getActive().getUrl());
+  if (late.length) MailApp.sendEmail(to_(), late.length + ' lead(s) not called yet', late.join('\n') + '\n\nSet Status after calling.\n' + SpreadsheetApp.getActive().getUrl());
 }
 
 /* ---------------- Weekly: Google Ads offline conversions ---------------- */
@@ -176,19 +178,29 @@ function setup() {
   const sh = sheet_();
   sh.getRange(1, 1, 1, HEAD.length).setValues([HEAD]).setFontWeight('bold').setBackground('#0f5257').setFontColor('#ffffff');
   sh.setFrozenRows(1); sh.setFrozenColumns(3);
-  const body = (h) => sh.getRange(2, C[h], sh.getMaxRows() - 1, 1);
-  body('Status').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(STATUSES, true).build());
-  body('Centre assigned').setDataValidation(SpreadsheetApp.newDataValidation()
-    .requireValueInList(['Dwarka', 'Uttam Nagar', 'Home visit', 'Noida (tie-up)', 'Varanasi (tie-up)', 'Ahmedabad (tie-up)', 'Patna (tie-up)', 'Other'], true).build());
-  body('Received').setNumberFormat('dd MMM yyyy, HH:mm'); body('First contact').setNumberFormat('dd MMM, HH:mm');
-  body('Booked at').setNumberFormat('dd MMM, HH:mm'); body('Sale date').setNumberFormat('dd MMM yyyy'); body('Reminded').setNumberFormat('dd MMM, HH:mm');
-  body('Sale value (INR)').setNumberFormat('₹#,##0');
-  const pr = body('Priority'), rule = (t, bg) => SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo(t).setBackground(bg).setRanges([pr]).build();
+  // remove setup test rows (Lead IDs starting SR-TEST) and the blank default tab
+  for (let r = sh.getLastRow(); r >= 2; r--) if (/^SR-TEST/.test(sh.getRange(r, 1).getValue())) sh.deleteRow(r);
+  const blank = SpreadsheetApp.getActive().getSheetByName('Sheet1');
+  if (blank && blank.getLastRow() === 0) SpreadsheetApp.getActive().deleteSheet(blank);
+  styleRows_(sh, 2, sh.getMaxRows() - 1);
+  const pr = sh.getRange('C:C'), rule = (t, bg) => SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo(t).setBackground(bg).setRanges([pr]).build(); // whole column: survives rows inserted at the top
   sh.setConditionalFormatRules([rule('HOT', '#f8c9c4'), rule('WARM', '#fde9b8'), rule('NORMAL', '#e6f2f1')]);
   sh.hideColumns(C['utm_source'], 9); // click IDs and Reminded: needed by the script, not by staff
   ScriptApp.getProjectTriggers().forEach((t) => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('remindUncalled').timeBased().everyMinutes(10).create();
   ScriptApp.newTrigger('exportAdsConversions').timeBased().onWeekDay(ScriptApp.WeekDay.MONDAY).atHour(9).create();
+}
+
+/* Body style, dropdowns and date formats for n rows starting at row r */
+function styleRows_(sh, r, n) {
+  const col = (h) => sh.getRange(r, C[h], n, 1);
+  sh.getRange(r, 1, n, HEAD.length).setFontWeight('normal').setBackground(null).setFontColor('#1f2933');
+  col('Status').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(STATUSES, true).build());
+  col('Centre assigned').setDataValidation(SpreadsheetApp.newDataValidation()
+    .requireValueInList(['Dwarka', 'Uttam Nagar', 'Home visit', 'Noida (tie-up)', 'Varanasi (tie-up)', 'Ahmedabad (tie-up)', 'Patna (tie-up)', 'Other'], true).build());
+  col('Received').setNumberFormat('dd MMM yyyy, HH:mm'); col('First contact').setNumberFormat('dd MMM, HH:mm');
+  col('Booked at').setNumberFormat('dd MMM, HH:mm'); col('Sale date').setNumberFormat('dd MMM yyyy'); col('Reminded').setNumberFormat('dd MMM, HH:mm');
+  col('Sale value (INR)').setNumberFormat('₹#,##0');
 }
 
 function sheet_() {

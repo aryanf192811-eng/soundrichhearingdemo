@@ -101,7 +101,7 @@
   },
   "priceFrom": "₹20,990",
   "gtmId": "GTM-TR8BGJ85",
-  "leadWebhook": "",
+  "leadWebhook": "https://script.google.com/macros/s/AKfycbwEs2k0yIkIRQvgKxmXZggylorW74u-P5pfPurm9oFdA45W9LjzTLR0JcdwIFsmgjzu/exec",
   "indexNowKey": "779f1b5164295c4d67b13dfe69790fb5",
   "verification": {
     "google": "",

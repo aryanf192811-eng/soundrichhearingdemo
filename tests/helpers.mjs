@@ -14,11 +14,18 @@ export function sitePaths() {
 }
 
 /**
- * Serve HTML with the production Content-Security-Policy, collect console errors,
+ * Stub the clinic lead sheet, serve HTML with the production Content-Security-Policy, collect console errors,
  * page errors and CSP violations, and stub window.open to record WhatsApp URLs.
  */
+const posted = new WeakMap();
+/** Lead-sheet posts the page made (bodies). The real sheet is never called from tests. */
+export const leadPosts = (page) => posted.get(page) || [];
+
 export async function prepare(page) {
   const errors = [];
+  const leads = [];
+  posted.set(page, leads);
+  await page.route('https://script.google.com/**', (route) => { leads.push(route.request().postData()); route.fulfill({ status: 200, body: 'ok' }); });
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   page.on('pageerror', (e) => errors.push(e.message));
   await page.route('http://localhost:8080/**', async (route) => {
