@@ -1,0 +1,82 @@
+// 301 map from the old WordPress site (src/data/legacy-urls.json, scraped 2026-12-05) to the new pages.
+// Each rule lists targets in order of preference; the first one that exists as a built page wins, so
+// redirects upgrade automatically when a more specific page (e.g. /tinnitus/) is added later.
+// Old URLs that are also new URLs (/, /hearing-aids/, /services/, /privacy-policy/) are never redirected.
+
+// keywords match at the start of a slug word, so 'emi' matches 'emi-options' but not 'premium'
+const w = (...k) => new RegExp(`(?:^|[-/])(?:${k.join('|')})`);
+
+const RULES = [
+  // exact pages first
+  [/^\/(about|about-us)\/$/, ['/about/']],
+  [/^\/(contact-us|our-centre-location)\/$/, ['/clinics/', '/contact/']],
+  [/^\/(terms-and-conditions|privacy-policy-for-soundrich-hearing|disclaimer|disclaimer-for-soundrich-hearing)\/$/, ['/terms/']],
+  [/^\/(blog|learn)\/$|^\/(blog\/)?page\/\d+\/$/, ['/blog/', '/']],
+  [/^\/(product|latest-hearing-aids-models)\/$/, ['/hearing-aids/brands/']],
+  [/^\/author\//, ['/about/']],
+  [/^\/(header|footer)\//, ['/']],
+  [/^\/hearing-aid-dealer-in-delhi\/$/, ['/hearing-aids/brands/']],
+  // brands (before price, so "signia-price" lands on the Signia page)
+  [w('signia', 'siemens', 'styletto', 'pure-charge', 'insio', 'silk'), ['/hearing-aids/brands/signia/']],
+  [w('phonak', 'audeo', 'lumity', 'infinio', 'naida', 'virto', 'terra'), ['/hearing-aids/brands/phonak/']],
+  [w('oticon', 'zircon', 'intent', 'opn'), ['/hearing-aids/brands/oticon/']],
+  [w('resound', 'nexia', 'omnia'), ['/hearing-aids/brands/resound/']],
+  [w('widex', 'smartric'), ['/hearing-aids/brands/widex/']],
+  [w('starkey', 'evolv', 'picasso', 'genesis'), ['/hearing-aids/brands/starkey/']],
+  // conditions
+  [w('tinnitus', 'ringing', 'buzzing', 'seeti'), ['/tinnitus/', '/hearing-loss/', '/services/']],
+  [w('child', 'kid', 'baby', 'newborn', 'infant', 'pediatric', 'paediatric'), ['/hearing-loss/children/', '/services/hearing-test/']],
+  [w('sudden'), ['/hearing-loss/sudden-hearing-loss/', '/hearing-loss/', '/services/hearing-test/']],
+  [w('symptom', 'signs-of', 'sign-of'), ['/hearing-loss/symptoms/', '/hearing-loss/', '/services/hearing-test/']],
+  [w('dementia', 'cognitive', 'brain-health', 'untreated', 'depression', 'mental'), ['/hearing-loss/', '/hearing-aids/']],
+  [w('earphone', 'headphone', 'noise-induced', 'loud-noise', 'noise-exposure'), ['/hearing-loss/noise-induced/', '/hearing-loss/', '/hearing-aids/']],
+  [w('hearing-loss', 'deaf', 'presbycusis', 'ear-wax', 'earwax', 'vertigo', 'otitis', 'ear-infection', 'causes'), ['/hearing-loss/', '/hearing-aids/']],
+  // services
+  [w('hearing-test', 'audiometr', 'audiogram', 'pta', 'bera', 'oae', 'tympan', 'assr', 'screening', 'check-up', 'checkup'), ['/services/hearing-test/']],
+  [w('trial', 'try-before'), ['/services/hearing-aid-trial/']],
+  [w('fitting', 'programming', 'fine-tun'), ['/services/hearing-aid-fitting/']],
+  [w('home-visit', 'at-home', 'doorstep', 'home-service'), ['/services/home-visit/']],
+  [w('repair', 'service-cent', 'servicing', 'maintenance', 'clean'), ['/services/hearing-aid-repair/', '/services/']],
+  // price and finance
+  [w('emi', 'instal', 'finance', 'loan'), ['/hearing-aid-price/emi/', '/hearing-aid-price/']],
+  [w('adip', 'cghs', 'echs', 'scheme', 'insurance', 'gst', 'subsid', 'government'), ['/hearing-aid-price/schemes-insurance/', '/hearing-aid-price/']],
+  [w('price', 'cost', 'cheap', 'afford', 'budget', 'lakh', 'offer', 'discount', 'dhamaka', 'deal'), ['/hearing-aid-price/']],
+  // places with a real centre
+  [w('dwarka', 'palam'), ['/clinics/dwarka/', '/clinics/', '/contact/']],
+  [w('uttam-nagar', 'janakpuri', 'vikaspuri', 'om-vihar'), ['/clinics/uttam-nagar/', '/clinics/', '/contact/']],
+  [w('noida'), ['/clinics/noida/', '/clinics/', '/contact/']],
+  [w('varanasi', 'banaras', 'benaras'), ['/clinics/varanasi/', '/clinics/', '/contact/']],
+  [w('patna', 'bihar'), ['/clinics/patna/', '/clinics/', '/contact/']],
+  [w('ahmedabad', 'gujarat'), ['/clinics/ahmedabad/', '/clinics/', '/contact/']],
+  // places without a centre, and generic "near me / centre / clinic" pages
+  [w('delhi', 'gurugram', 'gurgaon', 'faridabad', 'ghaziabad', 'rohini', 'model-town', 'connaught', 'south-ex', 'chandigrah', 'chandigarh', 'meerut', 'mumbai', 'near-me', 'centre', 'center', 'clinic', 'dealer', 'audiologist'), ['/clinics/', '/contact/']],
+  // hearing aid types and features
+  [w('invisible', 'cic', 'iic', 'smallest', 'discreet'), ['/hearing-aids/types/invisible/', '/hearing-aids/']],
+  [w('rechargeable', 'battery', 'batteries'), ['/hearing-aids/rechargeable-bluetooth/', '/hearing-aids/']],
+  [w('bluetooth', 'smartphone', 'app-control', 'connectivity', 'streaming'), ['/hearing-aids/rechargeable-bluetooth/', '/hearing-aids/']],
+  [w('senior', 'elderly', 'old-age', 'aged', 'parents', 'grand'), ['/hearing-aids/seniors/', '/hearing-aids/']],
+  [w('compare', 'vs', 'versus', 'best-hearing-aid-brand'), ['/hearing-aids/brands/']],
+  [w('hearing-aid', 'hearing-machine', 'ear-machine', 'kaan', 'digital', 'ric', 'bte', 'ite', 'itc', 'types', 'ai-powered', 'technology'), ['/hearing-aids/']],
+];
+
+export function legacyRedirects(legacy, pagePaths) {
+  const out = [];
+  const seen = new Set();
+  for (const [type, url] of legacy) {
+    if (pagePaths.has(url) || seen.has(url)) continue;
+    seen.add(url);
+    const slug = decodeURIComponent(url).toLowerCase();
+    let dest = null;
+    for (const [re, targets] of RULES) {
+      if (!re.test(slug)) continue;
+      dest = targets.find((t) => pagePaths.has(t));
+      if (dest) break;
+    }
+    if (!dest) dest = type === 'post' || type === 'tag' || type === 'category' ? (pagePaths.has('/blog/') ? '/blog/' : '/hearing-aids/') : '/';
+    // Vercel matches the raw path; give both the encoded (as published) and an escaped regex-safe form
+    const source = url.replace(/[()[\]{}*+?.\\^$|:]/g, '\\$&');
+    out.push({ source, destination: dest, statusCode: 301 });
+    if (/%[0-9a-f]{2}/.test(url)) out.push({ source: source.replace(/%[0-9a-f]{2}/g, (m) => m.toUpperCase()), destination: dest, statusCode: 301 });
+  }
+  return out;
+}

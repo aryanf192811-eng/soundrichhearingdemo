@@ -7,6 +7,8 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, cpSync, rmSync, existsSync, rmdirSync } from 'node:fs';
 import { join, dirname, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
+import { legacyRedirects } from './redirects.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'src');
@@ -466,6 +468,17 @@ function labelTables(html) {
     }));
   });
 }
+// Cache-busting: every /assets/ URL gets ?v=<first 8 hex chars of the file's SHA-1>
+const assetHash = new Map();
+function versionAssets(html) {
+  return html.replace(/(["'(\s,])(\/assets\/[^"'\s?#),]+)/g, (m, pre, url) => {
+    const file = join(ROOT, url);
+    if (!existsSync(file)) return m;
+    if (!assetHash.has(url)) assetHash.set(url, createHash('sha1').update(readFileSync(file)).digest('hex').slice(0, 8));
+    return `${pre}${url}?v=${assetHash.get(url)}`;
+  });
+}
+
 const paths = new Set(pages.map((p) => p.path));
 for (const page of pages) {
   const body = labelTables(expand(page._src, page));
@@ -488,9 +501,38 @@ for (const page of pages) {
       if (!existsSync(join(ROOT, u.split(/[?#]/)[0]))) warnings.push(`${page.path}: missing asset ${u}`);
     }
   }
+  html = versionAssets(html);
   if (RESERVED.has(page.path.split('/')[1])) { warnings.push(`${page.path}: path collides with a reserved root folder`); continue; }
   emit(page.path.endsWith('/') ? page.path.slice(1) + 'index.html' : page.path.slice(1), html);
 }
+
+// vercel.json: production config (the site is served by Vercel on the company domain)
+const legacy = JSON.parse(readFileSync(join(SRC, 'data/legacy-urls.json'), 'utf8'));
+const redirects = legacyRedirects(legacy, paths);
+const sec = [
+  { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=()' },
+  { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
+];
+emit('vercel.json', JSON.stringify({
+  $schema: 'https://openapi.vercel.sh/vercel.json',
+  trailingSlash: true,
+  headers: [
+    { source: '/(.*)', headers: sec },
+    // asset URLs carry ?v=<content hash> (see versionAssets), so they can be cached for a year
+    { source: '/assets/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
+    { source: '/(robots.txt|sitemap.xml|llms.txt|site.webmanifest)', headers: [{ key: 'Cache-Control', value: 'public, max-age=3600' }] },
+  ],
+  redirects: [
+    { source: '/:path*', has: [{ type: 'host', value: `www.${new URL(site.url).host}` }], destination: `${site.url}/:path*`, statusCode: 301 },
+    ...redirects,
+  ],
+}, null, 2) + '\n');
+for (const r of redirects) if (!paths.has(r.destination)) warnings.push(`redirect ${r.source} -> missing page ${r.destination}`);
+if (redirects.length > 1900) warnings.push(`${redirects.length} redirects: close to Vercel's 2,048-route limit`);
 
 // sitemap.xml
 const indexable = pages.filter((p) => !p.noindex && p.path !== '/404.html').sort((a, b) => a.path.localeCompare(b.path));
@@ -524,7 +566,7 @@ emit('llms.txt', `# ${site.name}
 - Tie-up centres: ${site.tieUpCentres.map((c) => `${c.name}: ${c.address}`).join('; ')}
 - Hours (all centres): ${site.hours.display}
 - A hearing test takes ${site.testDuration}
-- Free hearing test, free 7-day hearing aid trial, home visits available
+- Free basic hearing test, free 7-day hearing aid trial, free home visits; BERA and ASSR tests are charged
 - Book: ${abs('/book-appointment/')}
 
 ## Hearing aids

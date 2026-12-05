@@ -40,13 +40,13 @@ Current status and next steps: **read `docs/HANDOFF.md` first.**
 ## Layout
 **The repo root is the website.** The deployable pages sit at the root and are generated, so never edit them by hand:
 - `index.html`, `404.html` and page folders such as `about/`, `services/` and `hearing-aids/`
-- `robots.txt`, `sitemap.xml`, `llms.txt` and `site.webmanifest`
+- `robots.txt`, `sitemap.xml`, `llms.txt`, `site.webmanifest` and `vercel.json` (headers, caching, and 301s from the old WordPress URLs via `tools/redirects.mjs`)
 
 `tools/generated-files.json` lists every generated file. The build only ever deletes or overwrites files on that list.
 
 **Hand-written and served:**
 - `assets/`: `img/`, `fonts/`, `js/main.js` and `icons/`.
-- `.htaccess`: production config for Apache/LiteSpeed. It handles HTTPS and the canonical host, compression, caching and security headers. It also returns 404 for every private folder below.
+- `.vercelignore`: keeps every private folder below out of the Vercel deployment. Hosting is Vercel only (owner, 2026-12-05); WordPress is discontinued.
 
 **Private (never served):**
 - `src/`: **edit the site here.**

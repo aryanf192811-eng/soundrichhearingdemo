@@ -8,7 +8,7 @@ import { brotliCompressSync, gzipSync, constants } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), '..');
-// Same rule as .htaccess: sources, tooling and docs are never served
+// Same rule as .vercelignore: sources, tooling and docs are never served
 const PRIVATE = /^\/(src|tools|docs|research|design-system|node_modules|reports|test-results)(\/|$)|^\/(package(-lock)?\.json|CLAUDE\.md|README\.md|\.[^/]*)$/i;
 const PORT = Number(process.argv[2] || process.env.PORT || 8080);
 const TYPES = {

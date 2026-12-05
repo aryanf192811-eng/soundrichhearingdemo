@@ -3,9 +3,9 @@
 ## Where things are
 - **GitHub:** https://github.com/aryanf192811-eng/soundrichhearingdemo, branch `main`. The new site is committed on top of the demo's history, and the approved demo is tagged `demo-approved` (commit 17ba79d).
 - **Live preview:** https://soundrichhearingdemo.vercel.app. Vercel redeploys automatically on every push to `main`. `.vercelignore` keeps `src/`, `tools/`, `docs/` and `research/` out of the deployment.
-- **Hosting plan (owner, 2026-12-05):** soundrichhearing.com moves to Vercel, and the company domain is connected once we get access. Until then `.htaccess` is not used; its rules (redirects and headers) move to `vercel.json`.
+- **Hosting (owner, 2026-12-05):** Vercel only; WordPress is discontinued. The company domain gets connected in Vercel once we have access (steps in `README.md`). The build generates `vercel.json`: security headers, one-year caching of `?v=`-hashed assets, `www` to bare domain, and 301s for all 536 old WordPress URLs.
 - **Local:** `npm run build`, then `npm run serve`, then open http://localhost:8080. Open pages through the server: links use root paths, so opening the HTML files directly breaks them.
-- **The repo root is the website.** The generated pages sit at the root, sources are in `src/`, and the full layout is in `CLAUDE.md`. Production config for Apache/LiteSpeed (the current WordPress host) is in `.htaccess`.
+- **The repo root is the website.** The generated pages sit at the root, sources are in `src/`, and the full layout is in `CLAUDE.md`. 
 
 ## Built
 - **21 pages:**

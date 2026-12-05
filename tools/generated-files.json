@@ -23,5 +23,6 @@
   "services/index.html",
   "site.webmanifest",
   "sitemap.xml",
-  "terms/index.html"
+  "terms/index.html",
+  "vercel.json"
 ]
