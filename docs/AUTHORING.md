@@ -66,6 +66,11 @@ Pages are **content fragments** in `src/pages/`; `node tools/build.mjs` wraps th
 - **Booking links:** any link to `/book-appointment/` with `data-book` opens the booking dialog.
 - **Logo strip:** `ul.brand-strip > li > a > {{img brand-x}}`.
 - **Form card:** `.card.form-card` > `.consult-header` (with `.consult-title` and `.consult-sub`), then `{{> booking-form}}`.
+- **Hero key facts (every inner page should have them):** set meta `"facts": [["icon", "Short value", "Label"], …]` (4 items). The build places the glass tiles at the bottom of the page hero. Values may use tokens such as `{{site.priceFrom}}`. Only use confirmed facts.
+- **Urgent medical note:** `<div class="alert" role="note"><span class="alert-ico">{{icon alert}}</span><div><p><strong>…</strong> …</p></div></div>`. Use it for "see an ENT doctor the same day" warnings only.
+- **Degree scale:** `ol.scale > li > span.scale-db + h3 + p` (up to 6 steps, coloured light to dark).
+- **Keep pages visual:** after each answer box, prefer a grid of icon cards, a table, steps or a checklist (rendered as tiles) over more paragraphs. Long `.prose` belongs only on legal pages.
+- **Icons:** `alert, battery, bluetooth, child, medical, tv, chat, noise, wrench, globe, phone, whatsapp, mail, clock, pin, check, arrow, star, calendar, shield, home, ear, wallet, user`.
 
 ## Layout and box rules (the CSS enforces these, so don't fight them)
 - **One content measure (880px).** In a full `.container`, these blocks centre in one 880px column, so a heading, its answer box, its table and its note share the same edges:

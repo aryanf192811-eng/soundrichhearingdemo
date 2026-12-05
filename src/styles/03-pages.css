@@ -141,6 +141,7 @@ a.card { display: block; color: inherit; }
 .media-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; }
 .card-tag { font-size: .8rem; color: var(--teal-text); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 10px; order: 2; }
 .media-card .card-tag { order: 0; }
+.card:has(> .icon-chip) > .card-tag { order: 0; margin-bottom: 4px; }
 
 /* Stats: the demo's trust-card */
 .stats { display: grid; gap: 20px; grid-template-columns: 1fr; list-style: none; }
@@ -362,3 +363,21 @@ address { font-style: normal; }
 .card .checklist li { background: none; border: 0; box-shadow: none; padding: 2px 0 2px 34px; min-height: 0; }
 .card .checklist li::before { left: 0; top: 0; width: 24px; height: 24px; border-radius: 7px; }
 .card .checklist li > svg:first-child { left: 4px; top: 4px; width: 16px; height: 16px; }
+
+/* Urgent medical alert (sudden hearing loss, one-sided tinnitus) */
+.alert { display: flex; gap: 16px; align-items: flex-start; background: #fff5f3; border: 1px solid #f4c7bf; border-left: 5px solid #b42318; border-radius: var(--r-md); padding: 18px 22px; color: #5c1a12; box-shadow: var(--sh-xs); }
+.alert .alert-ico { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 12px; background: #fde3de; }
+.alert .alert-ico svg { width: 22px; height: 22px; fill: #b42318; }
+.alert strong { color: #7a1a10; }
+.alert p + p { margin-top: .4em; }
+.section > .container > .alert { max-width: var(--measure); margin-left: auto; margin-right: auto; }
+* + .alert { margin-top: 24px; }
+
+/* Degree scale: colour steps from mild to profound */
+.scale { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.scale li { background: #fff; border: 1px solid var(--border-soft); border-top: 6px solid var(--s, var(--teal)); border-radius: 14px; padding: 16px; box-shadow: var(--sh-xs); }
+.scale li:nth-child(1) { --s: #a8dde5; } .scale li:nth-child(2) { --s: #5fc0cc; } .scale li:nth-child(3) { --s: #17a2b4; }
+.scale li:nth-child(4) { --s: #0e8c99; } .scale li:nth-child(5) { --s: #0a6875; } .scale li:nth-child(6) { --s: #0d2b38; }
+.scale .scale-db { display: block; font-family: var(--f-head); font-size: 1.35rem; color: var(--charcoal); line-height: 1.1; }
+.scale h3 { font-size: 1rem; margin: 6px 0 4px; color: var(--teal-dark); }
+.scale p { font-size: .9rem; color: var(--slate); line-height: 1.5; }

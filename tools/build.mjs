@@ -34,6 +34,16 @@ const NAV = [
     ['ReSound', '/hearing-aids/brands/resound/'],
     ['Widex', '/hearing-aids/brands/widex/'],
     ['Starkey', '/hearing-aids/brands/starkey/'],
+    ['Invisible hearing aids', '/hearing-aids/invisible/'],
+    ['Rechargeable and Bluetooth', '/hearing-aids/rechargeable-bluetooth/'],
+  ] },
+  { label: 'Hearing Loss', href: '/hearing-loss/', children: [
+    ['Hearing loss guide', '/hearing-loss/'],
+    ['Signs and symptoms', '/hearing-loss/symptoms/'],
+    ['Sudden hearing loss', '/hearing-loss/sudden-hearing-loss/'],
+    ['Hearing loss in children', '/hearing-loss/children/'],
+    ['Tinnitus', '/tinnitus/'],
+    ['Online hearing self-check', '/hearing-test-online/'],
   ] },
   { label: 'Services', href: '/services/', children: [
     ['All services', '/services/'],
@@ -43,7 +53,10 @@ const NAV = [
     ['Hearing aid fitting', '/services/hearing-aid-fitting/'],
     ['Home visit', '/services/home-visit/'],
   ] },
-  { label: 'Price', href: '/hearing-aid-price/' },
+  { label: 'Price', href: '/hearing-aid-price/', children: [
+    ['Hearing aid price list', '/hearing-aid-price/'],
+    ['Hearing aids on EMI', '/hearing-aid-price/emi/'],
+  ] },
   { label: 'Centres', href: '/clinics/', children: [
     ['All centres', '/clinics/'],
     ['Dwarka', '/clinics/dwarka/'],
@@ -62,12 +75,18 @@ const NAV = [
 const FOOTER_COLS = [
   ['Hearing Aids', [['Types of hearing aids', '/hearing-aids/'], ['Hearing aid price', '/hearing-aid-price/'], ['Hearing aid brands', '/hearing-aids/brands/'], ['Signia', '/hearing-aids/brands/signia/'], ['Phonak', '/hearing-aids/brands/phonak/'], ['Oticon', '/hearing-aids/brands/oticon/']]],
   ['Services', [['Hearing test', '/services/hearing-test/'], ['Hearing aid trial', '/services/hearing-aid-trial/'], ['Hearing aid fitting', '/services/hearing-aid-fitting/'], ['Home visit', '/services/home-visit/'], ['All services', '/services/']]],
+  ['Hearing Loss', [['Hearing loss guide', '/hearing-loss/'], ['Symptoms', '/hearing-loss/symptoms/'], ['Sudden hearing loss', '/hearing-loss/sudden-hearing-loss/'], ['Children', '/hearing-loss/children/'], ['Tinnitus', '/tinnitus/'], ['Online self-check', '/hearing-test-online/']]],
   ['Centres', [['All centres', '/clinics/'], ['Dwarka', '/clinics/dwarka/'], ['Uttam Nagar', '/clinics/uttam-nagar/'], ['Noida', '/clinics/noida/'], ['Varanasi', '/clinics/varanasi/'], ['Patna', '/clinics/patna/'], ['Ahmedabad', '/clinics/ahmedabad/']]],
   ['Company', [['About us', '/about/'], ['Contact', '/contact/'], ['Book appointment', '/book-appointment/'], ['Privacy policy', '/privacy-policy/'], ['Terms of use', '/terms/']]],
 ];
 
 // --------------------------------------------------------------------- icons
 const ICONS = {
+  alert: '<path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>',
+  battery: '<path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4zM11 20v-5.5H9L13 7v5.5h2L11 20z"/>',
+  bluetooth: '<path d="M17.71 7.71 12 2h-1v7.59L6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 11 14.41V22h1l5.71-5.71-4.3-4.29 4.3-4.29zM13 5.83l1.88 1.88L13 9.59V5.83zm1.88 10.46L13 18.17v-3.76l1.88 1.88z"/>',
+  child: '<path d="M9 11.75c-.69 0-1.25.56-1.25 1.25s.56 1.25 1.25 1.25 1.25-.56 1.25-1.25-.56-1.25-1.25-1.25zm6 0c-.69 0-1.25.56-1.25 1.25s.56 1.25 1.25 1.25 1.25-.56 1.25-1.25-.56-1.25-1.25-1.25zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8 0-.29.02-.58.05-.86 2.36-1.05 4.23-2.98 5.21-5.37C11.07 8.33 14.05 10 17.42 10c.78 0 1.53-.09 2.25-.26.21.71.33 1.47.33 2.26 0 4.41-3.59 8-8 8z"/>',
+  medical: '<path d="M19 3H5c-1.1 0-1.99.9-1.99 2L3 19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 11h-4v4h-4v-4H6v-4h4V6h4v4h4v4z"/>',
   tv: '<path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 1.99-.9 1.99-2L23 5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z"/>',
   chat: '<path d="M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-4 6V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h10c.55 0 1-.45 1-1z"/>',
   noise: '<path d="M7 18h2V6H7v12zm4 4h2V2h-2v20zm-8-8h2v-4H3v4zm12 4h2V6h-2v12zm4-8v4h2v-4h-2z"/>',
@@ -599,6 +618,9 @@ ${[...group('/hearing-aids/'), ...group('/hearing-aid-price/')].map(line).join('
 
 ## Services
 ${[...group('/services/'), ...group('/hearing-test-online/')].map(line).join('\n')}
+
+## Hearing loss and tinnitus
+${[...group('/hearing-loss/'), ...group('/tinnitus/')].map(line).join('\n')}
 
 ## Centres
 ${group('/clinics/').map(line).join('\n')}

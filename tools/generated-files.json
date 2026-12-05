@@ -10,6 +10,7 @@
   "clinics/uttam-nagar/index.html",
   "clinics/varanasi/index.html",
   "contact/index.html",
+  "hearing-aid-price/emi/index.html",
   "hearing-aid-price/index.html",
   "hearing-aids/brands/index.html",
   "hearing-aids/brands/oticon/index.html",
@@ -19,6 +20,12 @@
   "hearing-aids/brands/starkey/index.html",
   "hearing-aids/brands/widex/index.html",
   "hearing-aids/index.html",
+  "hearing-aids/invisible/index.html",
+  "hearing-aids/rechargeable-bluetooth/index.html",
+  "hearing-loss/children/index.html",
+  "hearing-loss/index.html",
+  "hearing-loss/sudden-hearing-loss/index.html",
+  "hearing-loss/symptoms/index.html",
   "hearing-test-online/index.html",
   "index.html",
   "llms.txt",
@@ -32,5 +39,6 @@
   "site.webmanifest",
   "sitemap.xml",
   "terms/index.html",
+  "tinnitus/index.html",
   "vercel.json"
 ]

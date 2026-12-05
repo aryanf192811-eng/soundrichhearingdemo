@@ -315,12 +315,12 @@
     },
     {
       "source": "/best-hearing-aid-accessories-for-superior-comfort-performance-and-seamless-connectivity/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-aids/rechargeable-bluetooth/",
       "statusCode": 301
     },
     {
       "source": "/best-hearing-aid-accessories-in-2026-a-complete-guide-to-connectivity-comfort-and-daily-care/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-aids/rechargeable-bluetooth/",
       "statusCode": 301
     },
     {
@@ -395,7 +395,7 @@
     },
     {
       "source": "/best-hearing-aids-for-android-in-india-bluetooth-compatibility-brands-features-and-buying-guide/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-aids/rechargeable-bluetooth/",
       "statusCode": 301
     },
     {
@@ -430,7 +430,7 @@
     },
     {
       "source": "/best-premium-hearing-aids-for-severe-hearing-loss-complete-guide-to-choosing-the-right-hearing-solution/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-loss/",
       "statusCode": 301
     },
     {
@@ -450,17 +450,17 @@
     },
     {
       "source": "/buy-affordable-and-reliable-hearing-aids-with-free-test-emi-facility/",
-      "destination": "/hearing-aid-price/",
+      "destination": "/hearing-aid-price/emi/",
       "statusCode": 301
     },
     {
       "source": "/can-hearing-aids-connect-to-smartphones-guide-to-bluetooth-compatibilty/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-aids/rechargeable-bluetooth/",
       "statusCode": 301
     },
     {
       "source": "/causes-of-hearing-loss-in-adults/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-loss/",
       "statusCode": 301
     },
     {
@@ -470,7 +470,7 @@
     },
     {
       "source": "/childrens-hearing-care-services-in-rajouri-garden-helping-young-ears-thrive-with-soundrich-hearing/",
-      "destination": "/services/hearing-test/",
+      "destination": "/hearing-loss/children/",
       "statusCode": 301
     },
     {
@@ -505,7 +505,7 @@
     },
     {
       "source": "/comprehensive-guide-to-hearing-loss-grading-types-levels-and-diagnosis-explained/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-loss/",
       "statusCode": 301
     },
     {
@@ -545,17 +545,17 @@
     },
     {
       "source": "/do-you-need-a-hearing-aid-signs-symptoms-solutions/",
-      "destination": "/services/hearing-test/",
+      "destination": "/hearing-loss/symptoms/",
       "statusCode": 301
     },
     {
       "source": "/early-signs-of-hearing-loss-in-adults-you-should-not-ignore/",
-      "destination": "/services/hearing-test/",
+      "destination": "/hearing-loss/symptoms/",
       "statusCode": 301
     },
     {
       "source": "/early-warning-signs-of-hearing-loss-in-different-life-stages-an-indicative-check-list-on-how-to-determine-if-one-needs-to-get-their-hearing-assessed/",
-      "destination": "/services/hearing-test/",
+      "destination": "/hearing-loss/symptoms/",
       "statusCode": 301
     },
     {
@@ -590,7 +590,7 @@
     },
     {
       "source": "/entry-level-vs-premium-rechargeable-hearing-aids-making-the-right-investment/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-aids/rechargeable-bluetooth/",
       "statusCode": 301
     },
     {
@@ -610,12 +610,12 @@
     },
     {
       "source": "/exploring-the-best-bluetooth-hearing-aids-for-2024/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-aids/rechargeable-bluetooth/",
       "statusCode": 301
     },
     {
       "source": "/facts-on-hearing-loss/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-loss/",
       "statusCode": 301
     },
     {
@@ -760,12 +760,12 @@
     },
     {
       "source": "/hearing-aids-for-different-levels-of-hearing-loss-mild-moderate-severe-profound/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-loss/",
       "statusCode": 301
     },
     {
       "source": "/hearing-aids-for-kids-sky-link-marvel/",
-      "destination": "/services/hearing-test/",
+      "destination": "/hearing-loss/children/",
       "statusCode": 301
     },
     {
@@ -815,12 +815,12 @@
     },
     {
       "source": "/hearing-loss-in-one-ear-causes-symptoms-and-effective-treatments/",
-      "destination": "/services/hearing-test/",
+      "destination": "/hearing-loss/symptoms/",
       "statusCode": 301
     },
     {
       "source": "/hearing-loss-treatment-and-hearing-aid-solutions-in-janakpuri-why-soundrich-hearing-is-transforming-lives/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-loss/",
       "statusCode": 301
     },
     {
@@ -855,7 +855,7 @@
     },
     {
       "source": "/how-bluetooth-hearing-aids-are-empowering-a-new-generation-of-listeners/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-aids/rechargeable-bluetooth/",
       "statusCode": 301
     },
     {
@@ -875,7 +875,7 @@
     },
     {
       "source": "/how-do-hearing-aids-work-for-the-deaf/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-loss/",
       "statusCode": 301
     },
     {
@@ -885,7 +885,7 @@
     },
     {
       "source": "/how-hearing-loss-affects-your-life-a-complete-in-depth-guide-to-its-real-impact-and-solutions/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-loss/",
       "statusCode": 301
     },
     {
@@ -945,12 +945,12 @@
     },
     {
       "source": "/impact-of-untreated-hearing-loss-on-overall-health/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-loss/",
       "statusCode": 301
     },
     {
       "source": "/impact-of-untreated-hearing-loss-on-overall-health-2/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-loss/",
       "statusCode": 301
     },
     {
@@ -965,7 +965,7 @@
     },
     {
       "source": "/is-your-hearing-loss-worsening-this-fall-when-to-seek-a-hearing-specialist/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-loss/",
       "statusCode": 301
     },
     {
@@ -1050,7 +1050,7 @@
     },
     {
       "source": "/protect-your-ears-know-about-the-dangers-of-overusing-earphones-and-how-to-avoid-them-2/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-loss/",
       "statusCode": 301
     },
     {
@@ -1065,7 +1065,7 @@
     },
     {
       "source": "/rechargeable-hearing-aids-a-truly-revolutionary-invention/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-aids/rechargeable-bluetooth/",
       "statusCode": 301
     },
     {
@@ -1080,22 +1080,22 @@
     },
     {
       "source": "/recognizing-the-early-warning-signs-of-hearing-loss-this-fall-when-to-seek-help-from-a-hearing-specialist/",
-      "destination": "/services/hearing-test/",
+      "destination": "/hearing-loss/symptoms/",
       "statusCode": 301
     },
     {
       "source": "/recognizing-the-signs-are-you-experiencing-hearing-loss/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-loss/",
       "statusCode": 301
     },
     {
       "source": "/ringing-in-your-ears-read-about-what-you-can-do-to-help-with-your-tinnitus-issues/",
-      "destination": "/services/",
+      "destination": "/tinnitus/",
       "statusCode": 301
     },
     {
       "source": "/say-goodbye-to-hearing-loss-forever-with-this-amazing-hearing-aids/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-loss/",
       "statusCode": 301
     },
     {
@@ -1165,12 +1165,12 @@
     },
     {
       "source": "/signs-and-symptoms-of-hearing-loss-to-look-out-for/",
-      "destination": "/services/hearing-test/",
+      "destination": "/hearing-loss/symptoms/",
       "statusCode": 301
     },
     {
       "source": "/smallest-hearing-aids-in-modern-hearing-technology-precision-discretion-and-performance/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-aids/invisible/",
       "statusCode": 301
     },
     {
@@ -1265,17 +1265,17 @@
     },
     {
       "source": "/speech-delay-in-children-could-hearing-loss-be-the-hidden-cause/",
-      "destination": "/services/hearing-test/",
+      "destination": "/hearing-loss/children/",
       "statusCode": 301
     },
     {
       "source": "/stay-connected-advanced-bluetooth-hearing-aids-for-everyday-life/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-aids/rechargeable-bluetooth/",
       "statusCode": 301
     },
     {
       "source": "/the-advantages-of-smartphone-compatible-hearing-aids/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-aids/rechargeable-bluetooth/",
       "statusCode": 301
     },
     {
@@ -1290,7 +1290,7 @@
     },
     {
       "source": "/the-correlation-between-hearing-loss-and-brain-shrinkage-a-critical-analysis/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-loss/",
       "statusCode": 301
     },
     {
@@ -1330,12 +1330,12 @@
     },
     {
       "source": "/the-transformative-power-of-hearing-loss-treatment/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-loss/",
       "statusCode": 301
     },
     {
       "source": "/things-you-must-know-about-noise-induced-hearing-loss-nihl/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-loss/",
       "statusCode": 301
     },
     {
@@ -1405,7 +1405,7 @@
     },
     {
       "source": "/types-of-hearing-loss/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-loss/",
       "statusCode": 301
     },
     {
@@ -1430,7 +1430,7 @@
     },
     {
       "source": "/unlocking-the-world-of-sound-embrace-the-power-of-bluetooth-hearing-aids/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-aids/rechargeable-bluetooth/",
       "statusCode": 301
     },
     {
@@ -1455,7 +1455,7 @@
     },
     {
       "source": "/unveiling-the-truth-behind-invisible-hearing-aids/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-aids/invisible/",
       "statusCode": 301
     },
     {
@@ -1485,7 +1485,7 @@
     },
     {
       "source": "/what-level-of-hearing-loss-requires-a-hearing-aid/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-loss/",
       "statusCode": 301
     },
     {
@@ -1495,7 +1495,7 @@
     },
     {
       "source": "/when-do-you-need-a-hearing-aid-understanding-levels-of-hearing-loss/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-loss/",
       "statusCode": 301
     },
     {
@@ -1525,12 +1525,12 @@
     },
     {
       "source": "/which-hearing-loss-levels-require-a-hearing-aid-a-complete-guide-to-understanding-hearing-loss-and-choosing-the-right-solution/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-loss/",
       "statusCode": 301
     },
     {
       "source": "/why-bluetooth-hearing-aids-are-convenient-in-todays-modern-fast-world/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-aids/rechargeable-bluetooth/",
       "statusCode": 301
     },
     {
@@ -1550,7 +1550,7 @@
     },
     {
       "source": "/why-do-i-keep-increasing-the-tv-volume-could-it-be-a-sign-of-hearing-loss/",
-      "destination": "/services/hearing-test/",
+      "destination": "/hearing-loss/symptoms/",
       "statusCode": 301
     },
     {
@@ -1560,7 +1560,7 @@
     },
     {
       "source": "/why-men-experience-higher-rates-of-hearing-loss-practical-insights-and-preventive-strategies/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-loss/",
       "statusCode": 301
     },
     {
@@ -1590,7 +1590,7 @@
     },
     {
       "source": "/why-you-may-need-hearing-aids-even-with-a-mild-hearing-loss-book-your-trial-with-soundrich-hearing-in-mumbai/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-loss/",
       "statusCode": 301
     },
     {
@@ -1625,7 +1625,7 @@
     },
     {
       "source": "/category/bluetooth-hearing-aids/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-aids/rechargeable-bluetooth/",
       "statusCode": 301
     },
     {
@@ -1760,12 +1760,12 @@
     },
     {
       "source": "/tag/best-bluetooth-enabled-hearing-aids/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-aids/rechargeable-bluetooth/",
       "statusCode": 301
     },
     {
       "source": "/tag/best-bluetooth-hearing-aids-for-2024/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-aids/rechargeable-bluetooth/",
       "statusCode": 301
     },
     {
@@ -1890,7 +1890,7 @@
     },
     {
       "source": "/tag/best-invisible-hearing-aids-machine-in-india/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-aids/invisible/",
       "statusCode": 301
     },
     {
@@ -1905,7 +1905,7 @@
     },
     {
       "source": "/tag/bluetooth-hearing-aids/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-aids/rechargeable-bluetooth/",
       "statusCode": 301
     },
     {
@@ -2190,7 +2190,7 @@
     },
     {
       "source": "/tag/hearing-aid-with-bluetooth/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-aids/rechargeable-bluetooth/",
       "statusCode": 301
     },
     {
@@ -2210,17 +2210,17 @@
     },
     {
       "source": "/tag/hearing-loss/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-loss/",
       "statusCode": 301
     },
     {
       "source": "/tag/hearing-loss-symptoms/",
-      "destination": "/services/hearing-test/",
+      "destination": "/hearing-loss/symptoms/",
       "statusCode": 301
     },
     {
       "source": "/tag/hearing-loss-testing/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-loss/",
       "statusCode": 301
     },
     {
@@ -2240,12 +2240,12 @@
     },
     {
       "source": "/tag/how-do-hearing-aids-work-for-the-deaf/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-loss/",
       "statusCode": 301
     },
     {
       "source": "/tag/invisible-hearing-aids/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-aids/invisible/",
       "statusCode": 301
     },
     {

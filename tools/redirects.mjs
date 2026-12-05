@@ -51,7 +51,7 @@ const RULES = [
   // places without a centre, and generic "near me / centre / clinic" pages
   [w('delhi', 'gurugram', 'gurgaon', 'faridabad', 'ghaziabad', 'rohini', 'model-town', 'connaught', 'south-ex', 'chandigrah', 'chandigarh', 'meerut', 'mumbai', 'near-me', 'centre', 'center', 'clinic', 'dealer', 'audiologist'), ['/clinics/', '/contact/']],
   // hearing aid types and features
-  [w('invisible', 'cic', 'iic', 'smallest', 'discreet'), ['/hearing-aids/types/invisible/', '/hearing-aids/']],
+  [w('invisible', 'cic', 'iic', 'smallest', 'discreet'), ['/hearing-aids/invisible/', '/hearing-aids/']],
   [w('rechargeable', 'battery', 'batteries'), ['/hearing-aids/rechargeable-bluetooth/', '/hearing-aids/']],
   [w('bluetooth', 'smartphone', 'app-control', 'connectivity', 'streaming'), ['/hearing-aids/rechargeable-bluetooth/', '/hearing-aids/']],
   [w('senior', 'elderly', 'old-age', 'aged', 'parents', 'grand'), ['/hearing-aids/seniors/', '/hearing-aids/']],
