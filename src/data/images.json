@@ -1,0 +1,170 @@
+{
+  "clinic-reception": {
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "width": 1200,
+    "height": 710
+  },
+  "clinic-reception-2": {
+    "widths": [
+      480,
+      800,
+      1100
+    ],
+    "width": 1100,
+    "height": 595
+  },
+  "clinic-waiting": {
+    "widths": [
+      480,
+      800,
+      1100
+    ],
+    "width": 1100,
+    "height": 592
+  },
+  "clinic-desk": {
+    "widths": [
+      480,
+      800,
+      1100
+    ],
+    "width": 1100,
+    "height": 584
+  },
+  "audiometry-room": {
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "width": 1200,
+    "height": 688
+  },
+  "consultation": {
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "width": 1200,
+    "height": 795
+  },
+  "hearing-aid-fitting": {
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "width": 1200,
+    "height": 779
+  },
+  "ear-examination": {
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "width": 1200,
+    "height": 800
+  },
+  "hearing-aid-trial": {
+    "widths": [
+      400
+    ],
+    "width": 400,
+    "height": 323
+  },
+  "ric-hearing-aid": {
+    "widths": [
+      800,
+      1400
+    ],
+    "width": 1400,
+    "height": 547
+  },
+  "hearing-aid-styles": {
+    "widths": [
+      570,
+      1140
+    ],
+    "width": 1140,
+    "height": 397
+  },
+  "tympanometry": {
+    "widths": [
+      400,
+      612
+    ],
+    "width": 612,
+    "height": 408
+  },
+  "oae-test": {
+    "widths": [
+      400,
+      600
+    ],
+    "width": 600,
+    "height": 500
+  },
+  "bera-test": {
+    "widths": [
+      373
+    ],
+    "width": 373,
+    "height": 500
+  },
+  "cic-hearing-aid": {
+    "widths": [
+      432,
+      865
+    ],
+    "width": 865,
+    "height": 635
+  },
+  "brand-signia": {
+    "widths": [
+      244
+    ],
+    "width": 244,
+    "height": 104
+  },
+  "brand-phonak": {
+    "widths": [
+      341
+    ],
+    "width": 341,
+    "height": 180
+  },
+  "brand-oticon": {
+    "widths": [
+      180
+    ],
+    "width": 180,
+    "height": 180
+  },
+  "brand-resound": {
+    "widths": [
+      360
+    ],
+    "width": 360,
+    "height": 180
+  },
+  "brand-widex": {
+    "widths": [
+      315
+    ],
+    "width": 315,
+    "height": 180
+  },
+  "logo": {
+    "widths": [
+      400
+    ],
+    "width": 400,
+    "height": 161
+  }
+}

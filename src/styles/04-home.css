@@ -1,0 +1,107 @@
+/* Home-page section styles ported 1:1 from the inline styles in the approved demo
+   (research/design-reference/soundrichhearingdemo-ORIGINAL-DEMO/index.html). Values are copied, not reinterpreted. */
+
+/* Lists used for semantics where the demo used divs: no bullets */
+main ul[class], .hero ul[class] { list-style: none; padding-left: 0; margin-top: 0; }
+
+/* Hero */
+.hero .hero-trust-row, .hero .hero-actions { margin-bottom: 24px; }
+.hero-quick-info { display: flex; gap: 16px; font-size: 0.9rem; color: rgba(255, 255, 255, 0.85); flex-wrap: wrap; }
+.hero-quick-info li { display: inline-flex; align-items: center; gap: 6px; }
+.hero-quick-info svg { width: 15px; height: 15px; fill: currentColor; }
+.hero-anchor-price { margin-top: 16px; font-weight: bold; color: var(--gold); }
+.hero-img-wrap { position: relative; }
+.hero-mini-cards { position: absolute; top: 8px; right: 8px; display: flex; flex-direction: column; gap: 5px; z-index: 2; margin: 0; }
+.mini-card { background: var(--liquid-bg); color: var(--charcoal); padding: 5px 9px; border-radius: 5px; font-size: 0.68rem; font-weight: 600; box-shadow: var(--sh-premium); display: flex; align-items: center; gap: 5px; border: 1px solid var(--liquid-border); }
+.mini-card svg { width: 11px; height: 11px; flex-shrink: 0; }
+.mini-card:nth-child(1) svg { fill: var(--teal); }
+.mini-card:nth-child(2) svg { fill: var(--gold); }
+.mini-card:nth-child(3) svg { fill: #16a34a; }
+
+/* Shared section heading pattern used by pain / about / why sections */
+.title-sans { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 2.5rem); color: var(--charcoal); line-height: 1.2; margin-bottom: 24px; }
+.section-header.text-center .section-label { justify-content: center; }
+.section-header.text-center .section-sub { margin: 0 auto; }
+
+/* Pain points */
+.pain-points { background-color: #fdf9f4; padding: 80px 5%; position: relative; }
+.pain-points .section-inner { max-width: 1200px; margin: 0 auto; text-align: center; }
+.pain-points .section-label { margin-bottom: 12px; }
+.pain-points .title-sans { margin-bottom: 48px; }
+.pain-card { background: var(--liquid-bg); padding: 32px 24px; border-radius: var(--r-md); border: 1px solid var(--liquid-border); box-shadow: var(--sh-premium); text-align: left; }
+.pain-icon { display: block; margin-bottom: 20px; font-size: 2.5rem; line-height: 1; }
+.pain-card h3 { font-size: 1.1rem; color: var(--charcoal); margin-bottom: 12px; line-height: 1.4; }
+.pain-card p { color: #5c5c5c; font-size: 0.95rem; line-height: 1.6; margin: 0; }
+.conversion-text { color: #fff; font-weight: bold; font-size: 1.1rem; text-align: left; margin: 0; }
+.conversion-bar .btn-dark { background: var(--charcoal); color: #fff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; transition: background 0.3s; }
+.conversion-bar .btn-dark:hover { background: #000; }
+
+/* Trust strip: numbers are <p> here, divs in the demo */
+.trust-card .tc-num, .trust-card .tc-label { margin: 0; }
+.trust-card .tc-num { font-size: 2.2rem; margin-bottom: 4px; }
+.trust-card .tc-label { font-size: 0.86rem; }
+.trust-grid-inner { margin-bottom: 0; }
+
+/* About */
+.about-content .section-label { margin-bottom: 12px; }
+.about-p { color: #555; font-size: 1rem; line-height: 1.7; margin-bottom: 16px; }
+.about-p:last-of-type { margin-bottom: 24px; }
+.about-list { list-style: none; padding: 0; margin-bottom: 32px; }
+.about-list li { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; color: var(--charcoal); font-weight: 500; }
+.about-list span { color: var(--teal); }
+.about-content .btn-teal { display: inline-block; color: #fff; padding: 12px 28px; border-radius: 8px; font-weight: 600; text-decoration: none; transition: background 0.3s; }
+.about-visual { text-align: center; margin: 0; }
+.about-visual img { width: 100%; height: auto; border-radius: 20px; border: 4px solid var(--teal); box-shadow: 0 20px 40px rgba(0,0,0,0.1); display: block; margin-bottom: 16px; }
+.about-visual figcaption { color: #6b6b6b; font-size: 0.9rem; font-style: italic; }
+
+/* Why choose us */
+.why-us { padding: 80px 5%; background: #fdf9f4; }
+.why-us > .section-inner { max-width: 1200px; margin: 0 auto; }
+.why-left .section-label { margin-bottom: 12px; }
+.animated-check-list { list-style: none; padding: 0; margin-bottom: 32px; }
+.animated-check-list li { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; font-size: 1.1rem; color: var(--charcoal); font-weight: 500; }
+.check-dot { background: var(--teal-text); color: #fff; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; flex-shrink: 0; }
+.why-left .link-arrow { color: var(--teal-text); font-weight: 700; text-decoration: none; font-size: 1.05rem; }
+.why-card { background: var(--liquid-bg); padding: 24px 16px; border-radius: var(--r-md); text-align: center; border: 1px solid var(--liquid-border); box-shadow: var(--sh-premium); }
+.why-card .emoji { display: block; font-size: 2rem; margin-bottom: 12px; line-height: 1.2; }
+.why-card strong { display: block; color: var(--charcoal); margin-bottom: 4px; font-size: 0.95rem; }
+.why-card span:last-child { font-size: 0.85rem; color: #5c5c5c; }
+.why-banner { position: relative; width: 100%; border-radius: 20px; overflow: hidden; box-shadow: 0 15px 35px rgba(0,0,0,0.15); }
+.why-banner img { width: 100%; height: 350px; display: block; object-fit: cover; }
+.why-banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 100%); }
+.why-banner-text { position: absolute; bottom: 30px; left: 30px; right: 30px; z-index: 1; margin: 0; color: #fff; font-size: clamp(1.2rem, 3vw, 1.8rem); font-family: var(--font-display); font-weight: 600; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+
+/* Services cards are links now */
+a.unified-card { display: block; height: 100%; color: inherit; text-decoration: none; }
+.services-grid > li, .pricing-grid > li, .brands-grid > li { display: flex; }
+.services-grid > li > *, .pricing-grid > li > *, .brands-grid > li > * { flex: 1; }
+.uc-img img, picture.uc-img img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Pricing */
+.answer--center { max-width: 760px; margin: 0 auto 40px; text-align: center; }
+a.price-card-v2 { display: flex; flex-direction: column; color: inherit; text-decoration: none; }
+.pcv2-tier-badge--premium { background: #7b4f2e; }
+.featured-v2 .pcv2-tier-badge { background: var(--teal-text); }
+.pcv2-price-tag { margin: 0 0 8px; }
+.products .note { margin-top: 14px; font-size: .85rem; color: var(--slate); }
+
+/* Brands: linked boxes */
+a.brand-box { display: block; color: inherit; text-decoration: none; }
+.brand-box--all { display: flex !important; flex-direction: column; justify-content: center; }
+
+/* Testimonials */
+.test-avatar { display: inline-flex; align-items: center; justify-content: center; }
+blockquote.test-text { margin: 0; }
+.test-name, .test-role { margin: 0; }
+
+/* Clinics: full address shown (no hidden modal) */
+.cc-cta { text-decoration: none; }
+
+/* FAQ sidebar heading is an h2 here (h3 in demo) for a correct outline */
+.faq-sidebar-card .faq-side-title { font-family: var(--f-head); font-size: 1.4rem; margin-bottom: 10px; color: inherit; }
+.faq-list-col .faq-title { font-size: 2rem; }
+.faq-list-col .section-header { margin-bottom: 24px; }
+
+.mt-6 { margin-top: 40px; }
+
+.cc-badge--tieup { background: var(--charcoal); }

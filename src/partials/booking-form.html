@@ -1,0 +1,49 @@
+<form class="consult-form" data-book-form novalidate>
+  <div class="cf-row">
+    <div class="cf-field">
+      <label for="bf-name-{{formId}}">Full Name</label>
+      <input type="text" id="bf-name-{{formId}}" name="name" placeholder="Your full name" autocomplete="name" required aria-describedby="bf-name-{{formId}}-err">
+      <p class="field-error" id="bf-name-{{formId}}-err" hidden>Please enter your name.</p>
+    </div>
+    <div class="cf-field">
+      <label for="bf-phone-{{formId}}">Phone Number</label>
+      <input type="tel" id="bf-phone-{{formId}}" name="phone" placeholder="+91 XXXXX XXXXX" inputmode="tel" autocomplete="tel" required aria-describedby="bf-phone-{{formId}}-err">
+      <p class="field-error" id="bf-phone-{{formId}}-err" hidden>Please enter a valid 10-digit mobile number.</p>
+    </div>
+  </div>
+  <div class="cf-row">
+    <div class="cf-field">
+      <label for="bf-where-{{formId}}">Preferred Clinic</label>
+      <select id="bf-where-{{formId}}" name="where">
+        <option value="Dwarka centre">Dwarka (Sector-11)</option>
+        <option value="Uttam Nagar centre">Uttam Nagar</option>
+        <option value="Home visit">Home visit</option>
+        <option value="Not sure yet">Not sure yet, please advise</option>
+      </select>
+    </div>
+    <div class="cf-field">
+      <label for="bf-need-{{formId}}">Primary Concern</label>
+      <select id="bf-need-{{formId}}" name="need">
+        <option>Free hearing test</option>
+        <option>Hearing aid trial or fitting</option>
+        <option>Hearing aid price / quote</option>
+        <option>Child hearing evaluation (OAE / BERA)</option>
+        <option>Hearing aid service or adjustment</option>
+        <option>Something else</option>
+      </select>
+    </div>
+  </div>
+  <div class="cf-field">
+    <label for="bf-msg-{{formId}}">Additional Notes <span class="cf-opt">(optional)</span></label>
+    <textarea id="bf-msg-{{formId}}" name="message" rows="3" placeholder="Any specific symptoms or questions for our audiologist..."></textarea>
+  </div>
+  <div class="cf-trust-row">
+    <span>{{icon shield}} 100% Confidential</span>
+    <span>{{icon star}} Free Consultation</span>
+    <span>{{icon whatsapp}} Confirmed on WhatsApp</span>
+  </div>
+  <p class="form-consent">By sending, you agree that Soundrich Hearing may contact you about this request. See our <a href="/privacy-policy/">privacy policy</a>.</p>
+  <button type="submit" class="cf-submit is-wa">{{icon whatsapp}} Send Booking on WhatsApp</button>
+  <p class="form-alt">Prefer to talk? <a href="{{tel}}" data-track="call">Call {{phone}}</a></p>
+  <p class="form-status" role="status" aria-live="polite"></p>
+</form>

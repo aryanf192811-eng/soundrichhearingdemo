@@ -1,10 +1,15 @@
-# Local IDE / System files
-.gemini/
+node_modules/
+reports/
+test-results/
+playwright-report/
+.playwright-mcp/
+__pycache__/
+*.pyc
+.claude/settings.local.json
 .DS_Store
 Thumbs.db
 
-# Node modules (if any)
-node_modules/
-
-# Logs
-*.log
+# Raw scrape (94 MB) and the local demo archive: the pipeline's sources are in src/images-source,
+# and the demo's full history lives in git (commit 17ba79d) and at soundrichhearingdemo.vercel.app
+research/assets/
+research/design-reference/

@@ -1,0 +1,85 @@
+<!--meta
+{
+  "title": "Book a Free Hearing Test in Delhi | Soundrich",
+  "description": "Book a free hearing test at our Dwarka or Uttam Nagar centre, or at home. Free 7-day hearing aid trial, no obligation, EMI available. Call or WhatsApp now.",
+  "ogTitle": "Book a free hearing test with Soundrich Hearing",
+  "crumb": "Book appointment",
+  "type": "WebPage",
+  "ctaBand": false,
+  "updated": "2026-12-05",
+  "faq": [
+    { "q": "What happens after I send the booking form?", "a": "WhatsApp opens with your details already filled in. Press send in WhatsApp to share them with us. Our team then replies on WhatsApp or calls you to confirm the date, time and place of your free hearing test. Nothing is booked until we confirm it with you." },
+    { "q": "Can I book a hearing test for my parent or grandparent?", "a": "Yes. Many bookings are made by a son, daughter or grandchild. Enter your own mobile number so we can reach you, add your family member's name, and mention any mobility needs in the note. We can arrange a home visit if travelling is difficult for them." },
+    { "q": "Is the booking free, and do I have to buy anything?", "a": "Booking is free and so is the hearing test. Your audiologist explains your results and your options, and you can try a recommended hearing aid free for 7 days. You decide only after that, and there is no obligation to buy." },
+    { "q": "Can I change or cancel my appointment?", "a": "Yes. Simply reply on the same WhatsApp chat or call {{phone}} during opening hours ({{hours}}) and our team will move your appointment to a time that suits you, or cancel it." }
+  ]
+}
+-->
+<section class="page-hero" aria-labelledby="book-page-h">
+  <div class="container">
+    <p class="eyebrow">Free · No obligation</p>
+    <h1 id="book-page-h">Book a free hearing test</h1>
+    <p class="lead">Choose a time at our Dwarka or Uttam Nagar centre, or ask for a home visit. The quickest way is a call or a WhatsApp message: our team will confirm your appointment the same way.</p>
+    <div class="btn-row">
+      <a class="btn btn--gold btn--lg" href="{{tel}}" data-track="call">{{icon phone}} Call {{phone}}</a>
+      <a class="btn btn--wa btn--lg" href="{{wa:Hello Soundrich Hearing, I'd like to book a free hearing test.}}" target="_blank" rel="noopener">{{icon whatsapp}} Book on WhatsApp</a>
+    </div>
+    <p class="byline">{{icon clock}} Open {{hours}}</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="form-h">
+  <div class="container split">
+    <div class="card form-card">
+      <h2 id="form-h" class="section-title">Request your appointment</h2>
+      <p>Takes under a minute. Your details open in WhatsApp, and you press send to share them with us.</p>
+      {{> booking-form}}
+    </div>
+    <div>
+      <p class="eyebrow">Why book with us</p>
+      <h2 id="why-book-h" class="section-title">Is the hearing test really free?</h2>
+      <div class="answer"><p>Yes. The hearing test at {{site.name}} is free, and so is a 7-day introductory trial of the recommended hearing aid. Our audiologist explains your report in plain language. There is no obligation to buy, and if you do choose a hearing aid, EMI from 6 to 24 months is available.</p></div>
+      <ul class="checklist mt-5">
+        <li>{{icon check}} Free hearing test</li>
+        <li>{{icon check}} Free 7-day introductory trial before you buy</li>
+        <li>{{icon check}} No obligation to buy</li>
+        <li>{{icon check}} Easy EMI from 6 to 24 months</li>
+        <li>{{icon check}} Home visits for hearing tests</li>
+        <li>{{icon check}} Lifelong after-sales service and support</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section--mist" aria-labelledby="next-h">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">What happens next</p>
+      <h2 id="next-h" class="section-title">What happens after I book?</h2>
+    </div>
+    <ol class="steps">
+      <li class="step"><h3>We confirm your time</h3><p>Our team replies on WhatsApp or calls you to agree a date and time that suits you.</p></li>
+      <li class="step"><h3>Visit us, or we visit you</h3><p>Come to our Dwarka or Uttam Nagar centre, or we come to your home if travelling is difficult.</p></li>
+      <li class="step"><h3>Free test, clearly explained</h3><p>A painless hearing test, then your audiologist explains the results and your options in plain language.</p></li>
+      <li class="step"><h3>Free 7-day trial</h3><p>If a hearing aid will help, try it in your daily life for 7 days before you decide anything.</p></li>
+    </ol>
+    <div class="inline-cta">
+      <p>Prefer to talk to someone now?</p>
+      <div class="btn-row">
+        <a class="btn btn--gold" href="{{tel}}" data-track="call">{{icon phone}} Call {{phone}}</a>
+        <a class="btn btn--wa" href="{{wa:Hello Soundrich Hearing, I'd like to book a free hearing test.}}" target="_blank" rel="noopener">{{icon whatsapp}} WhatsApp us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="faq-book-h">
+  <div class="container container--narrow">
+    <div class="section-head">
+      <p class="eyebrow">Booking questions</p>
+      <h2 id="faq-book-h" class="section-title">Questions about booking</h2>
+    </div>
+    {{faq}}
+    <p class="mt-6"><a class="link-arrow" href="/contact/">Centre addresses and directions {{icon arrow}}</a></p>
+  </div>
+</section>

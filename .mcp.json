@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "context7": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "@upstash/context7-mcp@latest"],
+      "env": { "PATH": "C:\\Program Files\\nodejs;${APPDATA}\\npm;${PATH}" }
+    },
+    "playwright": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "@playwright/mcp@latest", "--isolated", "--output-dir", "reports/playwright"],
+      "env": { "PATH": "C:\\Program Files\\nodejs;${APPDATA}\\npm;${PATH}" }
+    }
+  }
+}

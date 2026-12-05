@@ -1,0 +1,315 @@
+{
+  "_meta": {
+    "source": "https://soundrichhearing.com/ (scraped 2026-12-05; WordPress + Elementor + Yoast SEO, theme 'Avante' by ThemeGoods)",
+    "note": "Values are copied verbatim from the live site. 'sources' = page(s) where the statement appears (paths relative to research/content/). Where the site disagrees with itself, every variant is listed under 'conflicts' - nothing has been silently resolved."
+  },
+  "business_name": {
+    "primary": "Soundrich Hearing",
+    "legal_name_as_shown": "Soundrich Hearing Pvt. Ltd.",
+    "legal_name_sources": ["home.md (LocalBusiness JSON-LD name)", "contact-us.md", "our-centre-location.md", "_global/header-footer.md (footer heading 'Soundrich Hearing Pvt. Ltd.')", "audiologist-in-dwarka.md", "digital-hearing-aids-in-dwarka.md", "hearing-test-in-dwarka.md", "hearing-aid-fitting-in-dwarka.md", "hearing-aid-dealer-in-delhi.md"],
+    "yoast_website_name": "Soundrich Hearing",
+    "yoast_website_tagline": "Best Hearing Dealers in Delhi",
+    "variants_seen_in_copy": {
+      "Soundrich Hearing": "333 files",
+      "Soundrich Hearing Pvt. Ltd.": "9 files",
+      "Soundrich Hearing Pvt Ltd.": "blog/discover-the-best-hearing-aids-suppliers-at-soundrich-hearing-new-center-in-dwarka.md",
+      "Sound Rich Hearing": "about-us.md + 3 blog posts",
+      "Sound Rich Hearing Aid": "home.md ('Why Choose Sound Rich Hearing Aid?')",
+      "Soundrich Hearing Solutions": "best-hearing-aids-varanasi.md, hearing-aid-in-noida.md",
+      "Soundrich Hearing Aid Centre / Center / Clinic": "hearing-aid-dealer-in-delhi.md, audiologist-near-me.md, several blog posts",
+      "Soundrich Hearing Centre": "our-centre-location.md"
+    },
+    "author_name_on_posts": "Soundrich Hearing (WordPress author slug 'thebrandme')"
+  },
+  "phones": [
+    {"number": "+91 98112 24051", "e164": "+919811224051", "display_variants": ["+91 98112 24051/ 98112 24059", "+91 98112 24051 / 98112 24059", "+91 98112 24051 / +91 98112 24059", "+91 9811224051"], "links": ["tel:+91%2098112%2024051 (header)", "tel:9811224051 (contact-us, our-centre-location 'Call Now')"], "sources": ["_global/header-footer.md (header top bar)", "home.md (meta description + LocalBusiness JSON-LD telephone '+91 98112 24051')", "contact-us.md", "our-centre-location.md", "audiologist-in-dwarka.md", "hearing-test-in-dwarka.md", "hearing-aid-fitting-in-dwarka.md", "digital-hearing-aids-in-dwarka.md", "hearing-aid-dealer-in-delhi.md", "audiologist-near-me.md", "hearing-aid-centre-faridabad.md", "privacy-policy-for-soundrich-hearing.md", "best-hearing-aids-* city pages (meta descriptions)", "~15 blog posts"]},
+    {"number": "+91 98112 24059", "e164": "+919811224059", "display_variants": ["98112 24059", "+91 98112 24059"], "links": [], "sources": ["_global/header-footer.md (header top bar, shown after a slash; the tel: link only dials 24051)", "audiologist-in-dwarka.md", "hearing-test-in-dwarka.md", "hearing-aid-fitting-in-dwarka.md", "digital-hearing-aids-in-dwarka.md", "hearing-aid-dealer-in-delhi.md", "audiologist-near-me.md", "hearing-aid-centre-faridabad.md", "privacy-policy-for-soundrich-hearing.md", "~6 blog posts"]}
+  ],
+  "whatsapp": [
+    {"number": "+91 98112 24051", "link": "https://wa.me/919811224051?text=Hello,%20I%20want%20to%20book%20a%20hearing%20test%20at%20your%20entre.", "note": "Prefilled text contains typo 'entre' (centre).", "sources": ["contact-us.md", "our-centre-location.md"]}
+  ],
+  "emails": [
+    {"email": "info@soundrichhearing.com", "sources": ["_global/header-footer.md (header top bar + footer)", "disclaimer.md", "disclaimer-for-soundrich-hearing.md", "privacy-policy-for-soundrich-hearing.md"]}
+  ],
+  "website": "https://soundrichhearing.com/",
+  "opening_hours": {
+    "header_site_wide": {"text": "Mon-Sat 10am - 7.30pm", "source": "_global/header-footer.md (header top bar, every page)"},
+    "dwarka_page": {"text": "Monday–Saturday, 10:00 AM–7:30 PM", "source": "audiologist-in-dwarka.md"},
+    "json_ld_localbusiness": {"dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "10:00", "closes": "18:00", "source": "home.md (custom LocalBusiness JSON-LD)"},
+    "see_conflicts": "hours"
+  },
+  "locations": [
+    {
+      "id": "dwarka",
+      "name": "Soundrich Hearing Pvt. Ltd. – Dwarka",
+      "address_lines": ["Flat No. 63, Ground Floor,", "Sunview Apartment, Pocket-4,", "Sector-11, Dwarka,", "New Delhi – 110075"],
+      "address_single_line": "Flat No. 63, Ground Floor, Sunview Apartment, Pocket-4, Sector-11, Dwarka, New Delhi – 110075",
+      "json_ld_streetAddress": "Flat No. 63, Ground Floor, Sunview Apartment, Pocket 4, Sector 11 Dwarka, Dwarka",
+      "locality": "Dwarka", "city": "New Delhi (JSON-LD addressLocality: 'Delhi')", "state": "Delhi", "pincode": "110075", "country": "IN",
+      "phone": "+91 98112 24051 / 98112 24059",
+      "hours": "Monday–Saturday, 10:00 AM–7:30 PM (audiologist-in-dwarka.md); JSON-LD says Mon–Sun 10:00–18:00 (see conflicts)",
+      "google_maps_embed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3503.4103914128564!2d77.04210707578292!3d28.587462775689406!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d1b242e8ed213%3A0xbe994668657604d8!2sSunView%20Apartment!5e0!3m2!1sen!2sin!4v1770037604900!5m2!1sen!2sin",
+      "embed_place_label": "SunView Apartment",
+      "lat": 28.587462775689406, "lng": 77.04210707578292,
+      "lat_lng_source": "decoded from the Maps embed pb parameter (!3d / !2d)",
+      "google_links": ["https://share.google/pqwvABRvX0UiFYBHc ('Book Your Hearing Consultation Today' button on the 4 Dwarka service pages)", "https://share.google/trNCln9TgsSHUCt4y (blog/best-hearing-aids-in-dwarka-sector-11.md)", "https://share.google/gSo15y5lDETwvtni5 (blog/soundrich-hearing-is-the-best-audiology-clinics-near-me-in-dwarka-...)", "https://share.google/n0LMoeOmuiBle2OIk (blog/hearing-aid-dealer-in-dwarka-...)", "https://share.google/mgXPQBh0wJxaRO801 (blog/invisible-hearing-aids-the-preferred-choice-in-dwarka.md)"],
+      "map_embed_caption_on_site": "Hearing Aid Centre in Dwarka Delhi | Hearing Test Near Me",
+      "sources": ["contact-us.md", "our-centre-location.md", "_global/header-footer.md (footer)", "home.md (JSON-LD)", "audiologist-in-dwarka.md", "hearing-test-in-dwarka.md", "hearing-aid-fitting-in-dwarka.md", "digital-hearing-aids-in-dwarka.md", "hearing-aid-dealer-in-delhi.md"]
+    },
+    {
+      "id": "uttam-nagar",
+      "name": "Soundrich Hearing Pvt. Ltd. – Uttam Nagar",
+      "address_lines": ["E-9, Flat No. – 101,", "Om Vihar Extension, Uttam Nagar,", "Delhi – 110059"],
+      "address_single_line": "E-9, Flat No. – 101, Om Vihar Extension, Uttam Nagar, Delhi – 110059",
+      "address_variant_in_terms": "Soundrich Hearing, E-9, Flat No. – 101, Om Vihar Extn, Uttam Nagar, Delhi, 110059 (named as 'the Company' address in privacy-policy-for-soundrich-hearing.md)",
+      "locality": "Uttam Nagar", "city": "Delhi", "state": "Delhi", "pincode": "110059",
+      "phone": "+91 98112 24051 (Call Now / WhatsApp buttons on contact-us.md)",
+      "hours": null,
+      "google_maps_embed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.392293604216!2d77.04904231542902!3d28.618002491488486!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d056de63f5fed%3A0x94e7dffacf88b916!2sSoundrich%20Hearing!5e0!3m2!1sen!2sin!4v1666177055606!5m2!1sen!2sin",
+      "embed_place_label": "Soundrich Hearing",
+      "lat": 28.618002491488486, "lng": 77.04904231542902,
+      "lat_lng_source": "decoded from the Maps embed pb parameter",
+      "google_links": ["https://share.google/zE0n1sFbmroq8pCvt (blog/trusted-hearing-aids-dealer-in-uttam-nagar-...)"],
+      "map_embed_caption_on_site": "Hearing Aid Centre in Dwarka Delhi | Hearing Test Near Me (same caption reused under the Uttam Nagar map)",
+      "sources": ["contact-us.md", "our-centre-location.md (Delhi-NCR #1)", "_global/header-footer.md (footer)", "privacy-policy-for-soundrich-hearing.md"]
+    },
+    {
+      "id": "janakpuri",
+      "name": "Soundrich Hearing – Janakpuri",
+      "address_lines": ["Shop No. 1/105, Block C4E,", "Near C4E Bus Stop,", "Janakpuri,", "New Delhi – 110058"],
+      "address_single_line": "Shop No. 1/105, Block C4E, Near C4E Bus Stop, Janakpuri, New Delhi – 110058",
+      "locality": "Janakpuri", "city": "New Delhi", "state": "Delhi", "pincode": "110058",
+      "phone": null, "hours": null, "google_maps_embed": null, "lat": null, "lng": null,
+      "sources": ["_global/header-footer.md (footer)", "audiologist-in-dwarka.md", "hearing-test-in-dwarka.md", "hearing-aid-fitting-in-dwarka.md", "digital-hearing-aids-in-dwarka.md", "hearing-aid-dealer-in-delhi.md"],
+      "note": "Not listed on our-centre-location.md or contact-us.md."
+    },
+    {
+      "id": "derawal-nagar",
+      "name": "(no branch name given) – listed under 'Delhi-NCR'",
+      "address_single_line": "B-51, Derawal Nagar, Near GD Goenka Public School, New Delhi – 110009",
+      "locality": "Derawal Nagar (North Delhi)", "city": "New Delhi", "state": "Delhi", "pincode": "110009",
+      "phone": null, "hours": null,
+      "sources": ["our-centre-location.md (Delhi-NCR #2)", "blog/best-hearing-test-services-in-north-delhi.md ('The North Delhi center is conveniently located at Derawal Nagar')"]
+    },
+    {
+      "id": "varanasi",
+      "address_single_line": "Shop No. 5A,Second Floor, B-27/90, Shakumbhari Complex, Bhelpur, Varanasi, UP-221010",
+      "city": "Varanasi", "state": "Uttar Pradesh", "pincode": "221010",
+      "sources": ["our-centre-location.md (Uttar Pradesh #1)"], "related_page": "best-hearing-aids-varanasi.md (no address on page)"
+    },
+    {
+      "id": "meerut",
+      "address_single_line": "Basement shop No-8, Nirbhay arcade , Near RG degree college . WK road, Meerut, Uttar Pradesh – 250002",
+      "city": "Meerut", "state": "Uttar Pradesh", "pincode": "250002",
+      "sources": ["our-centre-location.md (Uttar Pradesh #2)"], "related_page": "best-hearing-aids-meerut.md (no address on page)"
+    },
+    {
+      "id": "agra",
+      "address_single_line": "4, Sheel Vihar, Opp. Vaishno Devi Mandir, Kendriya Hindi Snasthan Road, Khandari Xing, Agra, Uttar Pradesh – 282005",
+      "city": "Agra", "state": "Uttar Pradesh", "pincode": "282005",
+      "sources": ["our-centre-location.md (Uttar Pradesh #3)"]
+    },
+    {
+      "id": "noida",
+      "address_single_line": "Shop No. – LGF-05, Parsvnath Plaza, Sector-27, Noida, Uttar Pradesh – 201301",
+      "city": "Noida", "state": "Uttar Pradesh", "pincode": "201301",
+      "sources": ["our-centre-location.md (Uttar Pradesh #4)"], "related_pages": ["hearing-aid-in-noida.md", "hearing-aid-centre-noida.md (no address on either)"]
+    },
+    {
+      "id": "chandigarh",
+      "address_single_line": "Room No. 2, First Floor, SCO No.-52,53,54, CMC Hospital, Sector- 17C, Chandigarh- 160017",
+      "city": "Chandigarh", "state_as_listed": "Punjab (heading on site; Chandigarh is a Union Territory)", "pincode": "160017",
+      "sources": ["our-centre-location.md (Punjab #1)"], "related_page": "best-hearing-aids-chandigrah.md (slug misspelled; no address on page)"
+    },
+    {
+      "id": "ahmedabad",
+      "address_single_line": "1st Floor, Shree Narnarayan Place, Near Kothwala Plot Pritam Nagar, Paldi, Ahmedabad, Gujrat 380006",
+      "city": "Ahmedabad", "state": "Gujarat (spelled 'Gujrat' in address)", "pincode": "380006",
+      "sources": ["our-centre-location.md (Gujarat #1)"]
+    },
+    {
+      "id": "patna",
+      "address_lines": ["G01, Rekha Mansion Behind Domino’s Pizza Near Sri Sai Hospital", "Kankarbagh Patna 800020"],
+      "city": "Patna", "state": "Bihar", "pincode": "800020",
+      "sources": ["our-centre-location.md (Bihar)"], "related_page": "best-hearing-aids-patna.md (no address on page)"
+    }
+  ],
+  "locations_mentioned_without_address": [
+    {"name": "Model Town", "sources": ["blog/soundrich-hearing-dhamaka-festival-offer.md ('centres in Dwarka, Janakpuri, Model Town, and Indirapuram')", "blog/where-to-get-a-free-hearing-test-in-delhi-ncr.md ('Soundrich Hearing Pvt. Ltd. – Model Town')", "blog/why-do-i-keep-increasing-the-tv-volume-...md", "blog/best-hearing-aid-center-in-model-town-...md"], "note": "Possibly the same as the Derawal Nagar address (adjacent area) - not stated on site."},
+    {"name": "Indirapuram (Ghaziabad)", "sources": ["blog/soundrich-hearing-dhamaka-festival-offer.md", "blog/where-to-get-a-free-hearing-test-in-delhi-ncr.md ('Soundrich Hearing Pvt. Ltd. – indirapuram')", "blog/why-do-i-keep-increasing-the-tv-volume-...md"]},
+    {"name": "Mumbai", "sources": ["best-hearing-aids-mumbai.md", "blog/reclaim-the-symphony-of-sound-...-in-mumbai.md (meta: 'Soundrich Hearing clinics in Mumbai')", "blog/discover-soundrich-hearing-indias-premier-hearing-aid-clinics-and-audiologists-in-mumbai.md"], "note": "No Mumbai address anywhere on site; our-centre-location.md does not list Mumbai."},
+    {"name": "Greater Noida, Ghaziabad, Gurugram, Faridabad, 'Delhi', 'Noida'", "sources": ["hearing-aid-centre-*.md service-area pages"], "note": "Service-area landing pages with no address/map."},
+    {"name": "Areas targeted only by blog posts", "list": ["Uttam Nagar", "Janakpuri", "Tilak Nagar", "Rohini", "Palam", "Vikaspuri", "Mahavir Enclave", "Punjabi Bagh", "Rajouri Garden", "Connaught Place", "Karol Bagh", "Shahdara", "North Delhi", "West Delhi", "Indirapuram", "Ghaziabad", "Greater Noida", "Gurgaon", "Faridabad", "Noida", "Mumbai", "Patna", "Varanasi"]}
+  ],
+  "social_profiles": {
+    "facebook": "https://www.facebook.com/profile.php?id=100084298493654",
+    "instagram": "https://www.instagram.com/soundrichhearing/",
+    "linkedin": "https://www.linkedin.com/company/soundrichhearing/",
+    "google_maps_footer": "https://goo.gl/maps/ZxacbYGztADabjrr9",
+    "linkedin_article_linked_from_blog": "https://www.linkedin.com/pulse/oticon-vs-widex-hearing-aids-which-aid-best-2026-soundrichhearing-dhz7c/",
+    "sources": ["_global/header-footer.md (footer icons)", "'Follow us on Instagram' line on hearing-aid-dealer-in-delhi.md, audiologist-near-me.md, hearing-aid-in-noida.md and the 4 Dwarka service pages"]
+  },
+  "brands_carried": {
+    "core_five": ["Signia", "Phonak", "Oticon", "ReSound", "Widex"],
+    "core_five_sources": ["audiologist-in-dwarka.md ('Signia, Phonak, Oticon, ReSound and Widex')", "brand pages signia/phonak/oticon/resound/widex-hearing-aid.md", "best-hearing-aids-* city pages", "main menu 'Hearing Aids' submenu"],
+    "also_named": {
+      "Siemens": "as 'Signia (Siemens)' on audiologist-near-me.md and hearing-aid-dealer-in-delhi.md; 'Siemens, Starkey, Phonak, Oticon' on hearing-aid-dealer-in-delhi.md",
+      "Starkey": "hearing-aid-dealer-in-delhi.md; latest-hearing-aids-models.md (Starkey Evolv AI RIC, Starkey Picasso ITE)"
+    },
+    "home_page_brands_block": ["Signia – German technology, widest price range.", "Phonak – Swiss technology, powerful sound processing.", "Oticon – BrainHearing™ technology for natural listening."],
+    "about_us": "We are dealers of hearing aid products of companies such as Phonak, Oticon, Signia, widex, and so on.",
+    "models_listed_on_latest_hearing_aids_models_page": ["Phonak Audéo Infineo", "Phonak Infineo Sphereo", "Phonak Naída Lumity", "Oticon Intent MiniRITE", "Oticon Real MiniRITE", "Oticon Zircon MiniRITE", "Oticon Xceed UP BTE", "Oticon Jet BTE & MiniRITE", "Oticon Jet ITC & CIC", "Signia Styletto AX", "Resound Omnia RIE", "Resound Key BTE", "Starkey Evolv AI RIC", "Starkey Picasso ITE"],
+    "oticon_page_models": ["Oticon Opn S", "Oticon More", "Oticon Xceed"],
+    "authorization_claims": ["'Certified Phonak Partner' (latest-hearing-aids-models.md)", "'We are the authorized supplier of Widex hearing aids' (widex-hearing-aid.md)", "blog title: '...Authorized Dealer for Phonak, Signia, Oticon, ReSound and Widex'"]
+  },
+  "products_hearing_aid_types": {
+    "product_page": ["Behind The Ear (BTE)", "Completely In the Canal (CIC)", "Invisible In the Canal (IIC)", "In The Canal (ITC)", "Receiver In Canal (RIC)", "Bluetooth Enabled Hearing Aids", "Cochlear Implants"],
+    "dwarka_page_options": ["Behind-the-Ear (BTE) hearing aids", "Receiver-in-Canal (RIC) hearing aids", "In-the-Ear (ITE) solutions", "Custom hearing aids", "Rechargeable hearing aids", "Bluetooth-enabled hearing aids", "Advanced digital hearing aids"]
+  },
+  "services": {
+    "hearing_tests_services_page": ["Pure Tone Audiometry (PTA)", "Tympanometry (Impedance Audiometry)", "Oto-Acoustic Emissions (OAE)", "Brain Evoked Response Audiometry (BERA)", "Auditory Steady-State Response (ASSR)"],
+    "home_our_services_grid": ["Pure Tone Audiometry (PTA)", "Tympanometry (Impedance Audiometry)", "Oto Acoustic Emissions (OAE)", "Brain Evoked Response Audiometry (BERA)", "Auditory Steady State Response (ASSR)", "Hearing Aid Trials", "Hearing Aid Fittings", "Home Visit Facility"],
+    "dwarka_page_list": ["Professional hearing assessment", "Personalised hearing aid recommendations", "Hearing aid trial options", "Hearing aid fitting and adjustments", "Home visit facility", "Free telephonic counselling", "After-sales hearing aid support", "Hearing solutions from leading global brands", "EMI options for eligible hearing aid purchases"],
+    "service_area_pages_add": ["Hearing Evaluations", "Hearing Aid Fittings", "Hearing Aid Repairs and Maintenance", "Assistive Listening Devices (Bluetooth accessories, TV streamers)", "Tinnitus Management", "Hearing Aid Programming and Adjustments", "Custom Earplugs and Hearing Protection (Gurugram page)"],
+    "service_promises_home": ["free telephonic counselling", "home-visits for hearing test", "free 7-days introductory trial for the hearing aid before you choose to make the purchase", "lifelong after-sales service and support for hearing aids", "You will be greeted inside within a minute of your arrival."]
+  },
+  "pricing_statements": {
+    "home": {"overview": "At Soundrich Hearing, digital hearing aids start from ₹20,990 per ear with EMI, free hearing test and home trial.", "ranges": ["Basic Digital Hearing Aids: ₹20,990 – ₹60,000 (pair)", "Mid Range Hearing Aids: ₹65,000 – ₹2,00,000 (pair)", "Premium Hearing Aids: ₹3,00,000 – ₹7,99,990 (pair)"], "emi": ["Easy EMI from 6 to 24 months.", "Debit card and credit card EMI available."], "cta": "Free hearing test and free home trial available."},
+    "signia_page": {"from": "Signia Hearing Aid Price in India 2026 starts from ₹20,990 per ear.", "ranges": ["Basic Digital: ₹20,990 per ear | ₹41,990 per pair", "Mid Range: ₹65,000 – ₹1,50,000 (pair)", "Advanced: ₹1,80,000 – ₹3,00,000 (pair)", "Premium IX Series: ₹3,25,000 – ₹7,99,990 (pair)"], "emi": ["EMI from ₹1,800/month.", "6–24 months EMI available."]},
+    "phonak_page": {"from": "Phonak Hearing Aid Price in India 2026 starts from ₹29,750 per ear.", "ranges": ["Basic Digital: ₹29,750 per ear | ₹59,500 per pair", "Mid Range: ₹1,10,000 – ₹2,00,000 (pair)", "Advanced: ₹2,20,000 – ₹3,50,000 (pair)", "Premium: ₹3,80,000 – ₹6,50,000+ (pair)"], "emi": ["EMI from ₹2,500/month.", "Flexible EMI tenure available."]},
+    "oticon_page": {"ranges": ["Entry Level: ₹32,000 – ₹70,000 (pair)", "Mid Range: ₹85,000 – ₹1,90,000 (pair)", "Premium: ₹2,55,000 – ₹4,25,000 (pair)"], "emi": ["EMI starting from ₹2,000/month.", "Up to 24 months EMI available."]},
+    "dwarka_pages": "Soundrich Hearing currently lists digital hearing aids starting from ₹20,990 per ear, with higher-end models costing considerably more. EMI options are available. (audiologist-in-dwarka.md)",
+    "warranty": ["'Usually, it’s for 24 months. But in some high-end models, it goes up to 48 months.' (hearing-aid-dealer-in-delhi.md)", "'typically around 1-2 years' (hearing-aid-in-noida.md)", "'warranty ranging from 1 to 3 years' (blog/best-hearing-aid-machine-in-delhi-ncr.md)"],
+    "blog_price_statements": "Many blog posts quote different generic market ranges (see conflicts.pricing). They are not Soundrich price lists."
+  },
+  "stats_and_claims": [
+    {"claim": "99.9% client satisfaction", "source": "home.md"},
+    {"claim": "Client Satisfaction 99.99%", "source": "contact-us.md (counter widget, data-to-value)"},
+    {"claim": "Over 10,000+ Happy Clients", "source": "home.md"},
+    {"claim": "Happy Clients 10000+", "source": "contact-us.md (counter)"},
+    {"claim": "has served more than 10,000 clients and operates across multiple centre locations", "source": "hearing-test-in-dwarka.md"},
+    {"claim": "10,000+ Satisfied Patients / 10,000+ happy patients", "source": "blog/best-hearing-test-services-in-north-delhi.md, blog/best-hearing-aid-center-in-model-town-...md"},
+    {"claim": "10+ Centre Location / Centre Locations 10+", "source": "home.md, contact-us.md"},
+    {"claim": "Since 2005, We are the best hearing dealer in Delhi", "source": "hearing-aid-dealer-in-delhi.md"},
+    {"claim": "We have been providing high-quality hearing care to patients for over two decades.", "source": "hearing-aid-dealer-in-delhi.md"},
+    {"claim": "With over 40 years in hearing healthcare and more than 200,000 satisfied clients", "source": "blog/best-hearing-aid-centre-in-gurgaon-comprehensive-trusted-hearing-care-we-deliver.md"},
+    {"claim": "All our hearing aids are made in the USA to ensure they meet international quality standards.", "source": "hearing-aid-dealer-in-delhi.md"},
+    {"claim": "If you are dissatisfied with our services, we will refund your money. / money back guarantee", "source": "hearing-aid-dealer-in-delhi.md, hearing-aid-in-noida.md"},
+    {"claim": "We offer a 100% satisfaction guarantee on all hearing tool.", "source": "audiologist-near-me.md"},
+    {"claim": "our customer service is available 24/7", "source": "hearing-aid-dealer-in-delhi.md"},
+    {"claim": "free home delivery service; multiple locations in Delhi", "source": "oticon-hearing-aid.md"},
+    {"claim": "63 million Indians with hearing loss", "source": "hearing-aid-dealer-in-delhi.md"}
+  ],
+  "people": {
+    "staff_named": [{"name": "Mr. Gautam", "role": "Audiologist", "source": "home.md (customer review by Swarsudha, Dwarka)", "credentials": null}],
+    "note": "No audiologist/doctor profiles, qualifications (e.g. BASLP/MASLP, RCI numbers) or founder names are published anywhere on the site. The 'Dr.' names on about-us.md are testimonial authors (customers), not staff.",
+    "testimonials": [
+      {"name": "Swarsudha", "location": "Dwarka", "product": "Phonak", "rating": "★★★★★", "source": "home.md"},
+      {"name": "Param Puneet Singh", "location": "Dwarka", "product": "Hearing aid", "rating": "★★★★★", "source": "home.md"},
+      {"name": "Harshit Sultania", "location": "Dwarka", "product": "Signia", "rating": "★★★★★", "source": "home.md"},
+      {"name": "Dr. Sunita Gupta", "title": "MBBS", "source": "about-us.md"},
+      {"name": "Dr. Akshay Dhariwal", "title": "MBBS, MD", "source": "about-us.md"},
+      {"name": "Albert Tousif Israfil", "title": "Patient", "source": "about-us.md"}
+    ],
+    "case_studies_in_blog": ["Mrs. Prasad, 76 (Signia Styletto 1IX RIC, Dwarka)", "Mr. Sabharwal (Signia Styletto 3 IX)"]
+  },
+  "mission_vision": {
+    "vision": "“All our endeavors would remain oriented towards play our part in ushering a world where no person remains devoid of the joy of hearing.”",
+    "mission": "“We are passionate about providing hearing solutions that change people’s lives to thrive socially and emotionally. We do not only aim to market hearing aids; our goal is to help the hearing impaired to discover the wonderful world of sounds, voices, and music.”",
+    "values_line": "We are driven by the values of customer centricity and integrity. We will always have your best interests in our heart while dealing with you.",
+    "source": "about-us.md, footer, contact-us.md"
+  },
+  "logos_and_icons": {
+    "header_logo_rendered": "https://soundrichhearing.com/wp-content/uploads/elementor/thumbs/Asset-2-pvvckdplpc6nk2jzfxk1hha4ytlk7x3pvp86x680sg.png (alt 'Asset-2')",
+    "header_logo_original": "https://soundrichhearing.com/wp-content/uploads/2022/10/Asset-2.png",
+    "json_ld_logo_image": "https://soundrichhearing.com/wp-content/uploads/elementor/thumbs/Asset-2-pvvckdplpc6mj8orq4mf24hmy4ocnmi5r0yatiw9vk.png",
+    "footer_logo": "https://soundrichhearing.com/wp-content/uploads/2019/11/Sound-rich-logo.png",
+    "other_logo_files_in_media_library": ["https://soundrichhearing.com/wp-content/uploads/2019/11/logo9.png", "https://soundrichhearing.com/wp-content/uploads/2019/11/logo9_white.png", "https://soundrichhearing.com/wp-content/uploads/2019/11/logo2.png", "https://soundrichhearing.com/wp-content/uploads/2019/10/logo_white.png", "https://soundrichhearing.com/wp-content/uploads/2019/11/loading_logo.png"],
+    "favicon": "https://soundrichhearing.com/wp-content/uploads/2022/11/favicon-32x32-1.png (the same 32x32 file is declared for 32x32, 192x192, apple-touch-icon and msapplication-TileImage)",
+    "local_copies": "research/assets/brand/"
+  },
+  "conflicts": {
+    "hours": [
+      {"value": "Mon-Sat 10am - 7.30pm", "source": "_global/header-footer.md (site-wide header)"},
+      {"value": "Monday–Saturday, 10:00 AM–7:30 PM", "source": "audiologist-in-dwarka.md"},
+      {"value": "Monday–Sunday 10:00–18:00", "source": "home.md LocalBusiness JSON-LD openingHoursSpecification"}
+    ],
+    "phone_presentation": [
+      {"value": "Both +91 98112 24051 and 98112 24059 shown, but header tel: link dials only +91 98112 24051", "source": "_global/header-footer.md"},
+      {"value": "Only 9811224051 (tel:9811224051, wa.me/919811224051)", "source": "contact-us.md, our-centre-location.md, home.md meta description and JSON-LD"}
+    ],
+    "number_of_centres_and_which_ones": [
+      {"value": "10+ Centre Location", "source": "home.md, contact-us.md"},
+      {"value": "10 addresses: Uttam Nagar, Derawal Nagar, Varanasi, Meerut, Agra, Noida, Chandigarh, Ahmedabad, Patna in the accordion + Dwarka card below; no Janakpuri", "source": "our-centre-location.md"},
+      {"value": "Dwarka + Uttam Nagar only", "source": "contact-us.md"},
+      {"value": "Dwarka, Uttam Nagar, Janakpuri", "source": "footer (_global/header-footer.md)"},
+      {"value": "Dwarka + Janakpuri (no Uttam Nagar)", "source": "audiologist-in-dwarka.md, hearing-test-in-dwarka.md, hearing-aid-fitting-in-dwarka.md, digital-hearing-aids-in-dwarka.md, hearing-aid-dealer-in-delhi.md"},
+      {"value": "Dwarka, Janakpuri, Model Town, Indirapuram", "source": "blog/soundrich-hearing-dhamaka-festival-offer.md, blog/why-do-i-keep-increasing-the-tv-volume-...md"},
+      {"value": "Dwarka, Uttam Nagar, Janakpuri, Model Town, Indirapuram (+ 'additional centers ... across multiple cities')", "source": "blog/where-to-get-a-free-hearing-test-in-delhi-ncr.md"},
+      {"value": "'provides hearing care services through its Dwarka, Sector 11 centre' (single centre)", "source": "blog/how-to-choose-a-reliable-hearing-aid-centre-in-delhi.md"},
+      {"value": "Clinics in Mumbai claimed but no Mumbai address exists", "source": "best-hearing-aids-mumbai.md, blog/reclaim-the-symphony-of-sound-...-mumbai.md, blog/discover-soundrich-hearing-...-in-mumbai.md"}
+    ],
+    "registered_company_address": [
+      {"value": "Uttam Nagar (E-9, Flat No. – 101, Om Vihar Extn, Uttam Nagar, Delhi, 110059)", "source": "privacy-policy-for-soundrich-hearing.md (Terms 'Company' definition)"},
+      {"value": "Dwarka (Flat No. 63 ... Sector 11 Dwarka, 110075)", "source": "home.md LocalBusiness JSON-LD (the only structured NAP on the site)"}
+    ],
+    "client_satisfaction": [
+      {"value": "99.9%", "source": "home.md"},
+      {"value": "99.99%", "source": "contact-us.md counter"},
+      {"value": "100% satisfaction guarantee", "source": "audiologist-near-me.md"}
+    ],
+    "clients_served_and_experience": [
+      {"value": "10,000+ happy clients", "source": "home.md, contact-us.md, hearing-test-in-dwarka.md, 2 blog posts"},
+      {"value": "more than 200,000 satisfied clients; over 40 years in hearing healthcare", "source": "blog/best-hearing-aid-centre-in-gurgaon-comprehensive-trusted-hearing-care-we-deliver.md"},
+      {"value": "Since 2005", "source": "hearing-aid-dealer-in-delhi.md"},
+      {"value": "for over two decades", "source": "hearing-aid-dealer-in-delhi.md (same page as 'Since 2005')"}
+    ],
+    "brands": [
+      {"value": "Signia, Phonak, Oticon, ReSound, Widex", "source": "audiologist-in-dwarka.md, brand pages, city pages, main menu"},
+      {"value": "Phonak, Oticon, Signia, widex, and so on", "source": "about-us.md"},
+      {"value": "Siemens, Starkey, Phonak, Oticon, and more", "source": "hearing-aid-dealer-in-delhi.md"},
+      {"value": "Signia (Siemens), Oticon, Phonak, and Widex", "source": "hearing-aid-dealer-in-delhi.md, audiologist-near-me.md"},
+      {"value": "Signia, Phonak, Oticon (only three)", "source": "home.md 'Brands We Offer'"},
+      {"value": "includes Starkey Evolv AI RIC and Starkey Picasso ITE", "source": "latest-hearing-aids-models.md"}
+    ],
+    "country_of_manufacture": [
+      {"value": "All our hearing aids are made in the USA", "source": "hearing-aid-dealer-in-delhi.md"},
+      {"value": "Signia – German technology; Phonak – Swiss technology", "source": "home.md"}
+    ],
+    "entry_price_and_pair_maths": [
+      {"value": "Basic Digital Hearing Aids: ₹20,990 – ₹60,000 (pair) [₹20,990 is elsewhere stated as a per-ear price]", "source": "home.md"},
+      {"value": "digital hearing aids start from ₹20,990 per ear", "source": "home.md, audiologist-in-dwarka.md, signia-hearing-aid.md"},
+      {"value": "Basic Digital: ₹20,990 per ear | ₹41,990 per pair (2 x 20,990 = 41,980)", "source": "signia-hearing-aid.md"},
+      {"value": "Signia hearing aids range from around ₹25,000 to ₹4,00,000+ per pair; Basic ₹25,000–₹60,000 per pair", "source": "blog/how-much-do-signia-hearing-aids-cost-in-india.md"},
+      {"value": "Signia Entry Level ₹30,000 – ₹55,000", "source": "blog/signia-hearing-aid-price-in-india-everything-you-need-to-know-before-buying.md"},
+      {"value": "Essential Level Rs.40000-Rs.59000; Premium Rs. 2,05000 – Rs. 7,10000", "source": "blog/signia-hearing-aid-prices-in-india.md"},
+      {"value": "Phonak price ranges from INR 18,500 to INR 4,16,000", "source": "blog/unveiling-the-ultimate-guide-to-phonak-hearing-aids-in-india.md"},
+      {"value": "Phonak starts from ₹29,750 per ear", "source": "phonak-hearing-aid.md"},
+      {"value": "Prices from ₹13,990 / ₹14,000 to ₹3,00,000; invisible from ₹27,000", "source": "blog/best-hearing-aid-dealers-in-uttam-nagar-top-hearing-aid-centre-near-you.md"},
+      {"value": "Prices range from ₹15,000 for basic models to ₹2,50,000+", "source": "blog/advanced-hearing-aids-for-clearer-sound-better-living.md"},
+      {"value": "Entry-level from around ₹19,000 per device; premium up to ₹3,85,000 per unit", "source": "blog/best-hearing-aid-centre-in-gurgaon-...md"},
+      {"value": "Rs. 11,000 to Rs. 3.25 lakhs (up to Rs. 7 lakhs)", "source": "blog/affording-hearing-aids-financing-options-to-explore-for-buying-hearing-aids.md"},
+      {"value": "'as little as $100 ... upwards of $5,000' (USD)", "source": "hearing-aid-in-noida.md"},
+      {"value": "'a few hundred dollars to several thousand dollars' (USD)", "source": "hearing-aids.md"}
+    ],
+    "warranty": [
+      {"value": "24 months; up to 48 months on some high-end models", "source": "hearing-aid-dealer-in-delhi.md"},
+      {"value": "typically around 1-2 years", "source": "hearing-aid-in-noida.md"},
+      {"value": "1 to 3 years", "source": "blog/best-hearing-aid-machine-in-delhi-ncr.md"}
+    ],
+    "trial": [
+      {"value": "free 7-days introductory trial", "source": "home.md, audiologist-in-dwarka.md"},
+      {"value": "free home trial", "source": "home.md price block, latest-hearing-aids-models.md"},
+      {"value": "trial periods for select hearing aids", "source": "best-hearing-aids-varanasi.md"}
+    ],
+    "legal_pages": [
+      {"value": "/privacy-policy-for-soundrich-hearing/ actually contains Terms & Conditions and is linked in the footer as 'Terms of Service'", "source": "privacy-policy-for-soundrich-hearing.md, footer"},
+      {"value": "/terms-and-conditions/ contains a different Terms text (generator template)", "source": "terms-and-conditions.md"},
+      {"value": "/disclaimer/ and /disclaimer-for-soundrich-hearing/ are 100% duplicate text", "source": "disclaimer.md, disclaimer-for-soundrich-hearing.md"}
+    ],
+    "structured_data": [
+      {"value": "All other blog posts and all category/tag/author archives (not the WordPress pages) carry the same injected BlogPosting JSON-LD describing /best-hearing-aid-center-in-delhi-personalized-compassionate-advanced-hearing-care/ with empty publisher name/logo", "source": "492 of 531 scraped URLs (flagged per file as sitewide_injected_schema_note)"},
+      {"value": "Only the homepage has LocalBusiness schema (Dwarka NAP, Mon-Sun 10-18)", "source": "home.md"}
+    ]
+  }
+}

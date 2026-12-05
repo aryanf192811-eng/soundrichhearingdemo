@@ -1,0 +1,88 @@
+# Authoring pages
+
+Pages are **content fragments** in `src/pages/`; `node tools/build.mjs` wraps them in the shared layout and writes plain static HTML to the repo root (the root is the website).
+
+- The layout adds the head, header, breadcrumbs, FAQ, CTA band, footer, mobile bar and booking dialog.
+- Read `src/pages/index.html` (home) first: it is the reference for structure, classes and tone.
+
+## File → URL
+`src/pages/hearing-aids/brands/signia/index.html` → `/hearing-aids/brands/signia/`. Always use folder + `index.html` (trailing-slash URLs).
+
+## Meta header (required, first thing in the file, valid JSON)
+```html
+<!--meta
+{
+  "title": "≤60 chars, primary keyword first, ends with | Soundrich",
+  "description": "≤155 chars, specific, includes a number/benefit + action",
+  "crumb": "Short breadcrumb label",
+  "breadcrumb": [["Hearing Aids", "/hearing-aids/"]],
+  "type": "WebPage | MedicalWebPage | AboutPage | ContactPage | CollectionPage",
+  "faq": [{ "q": "Question?", "a": "40–60 word direct answer." }],
+  "schema": [ { "@type": "…", … } ],
+  "clinic": true,
+  "updated": "2026-12-05"
+}
+-->
+```
+- `breadcrumb` lists the **parent** pages only. Home and the current page are added automatically.
+- Use `MedicalWebPage` for health and medical topics (tests, hearing loss, devices). It adds `lastReviewed`.
+- `faq` is rendered as a visible accordion and as FAQPage schema, so the two always match. Place it with `{{faq}}` inside the content; otherwise it is appended before the CTA band.
+- `schema` holds extra JSON-LD nodes (e.g. `Service`, `ItemList`, `Product`/`Offer`, `Brand`). Organization, WebSite, WebPage and BreadcrumbList are added automatically.
+- Set `"clinic": true` only on pages about the clinic or its contact details (adds the MedicalClinic node).
+
+## Tokens
+| Token | Output |
+|---|---|
+| `{{phone}}` `{{tel}}` `{{email}}` `{{hours}}` | business facts from `src/data/site.json` |
+| `{{site.priceFrom}}`, `{{site.stats.clients}}`, `{{site.mainClinic.street}}` … | any value from site.json |
+| `{{wa}}` / `{{wa:Custom prefill text}}` | a WhatsApp link with a prefilled message (default mentions the page) |
+| `{{img key\|Alt text\|sizes=(min-width: 992px) 560px, 100vw}}` | a responsive AVIF/WebP `<picture>` with width/height. Add `eager` only for an above-the-fold LCP image. Keys are in `src/data/images.json` |
+| `{{icon name}}` | inline SVG: phone whatsapp mail clock pin check arrow star menu close calendar shield home ear chevron wallet user |
+| `{{faq}}` `{{updated}}` | FAQ accordion; "Updated <date>" byline |
+| `{{> booking-form}}` | the booking form (WhatsApp hand-off) |
+
+**Never hard-code** the phone number, email, hours, address or prices that live in site.json.
+
+## Building blocks (existing CSS classes only, no inline `style`)
+- **Inner-page hero:**
+  ```html
+  <section class="page-hero"><div class="container">
+    <p class="eyebrow">…</p><h1>…</h1><p class="lead">…</p>{{updated}}
+    <div class="btn-row">…</div>
+  </div></section>
+  ```
+  For an image on the right, use `.page-hero-split`.
+- **Sections:** `<section class="section [section--mist|section--cream|section--tight]"><div class="container [container--narrow]">`
+- **Heading block:** `.section-head` (or `.section-head--center`) containing `.eyebrow`, `h2.section-title` and `p.section-sub`.
+- **AEO answer:** a question-style `<h2>`, immediately followed by `<div class="answer"><p>40–60 word direct answer</p></div>`, then detail in `.prose`.
+- **Grids and layout:** `.grid-2/.grid-3/.grid-4`, `.split`, `.stack`.
+- **Cards:**
+  - `.card` (+ `.card--hover`); `a.card.media-card` with `.card-body`, `.card-tag`, `.link-arrow`
+  - `.icon-chip`, `.price-card` (+ `.is-featured`, `.price-tier`, `.price-amount`, `.price-unit`, `.price-flag`)
+  - `.brand-card`, `.brand-origin`, `.quote-card`, `.contact-card`
+- **Lists, tables and steps:** `.checklist` (li with `{{icon check}}`), `.steps` > `.step`, `.table-wrap > table.table` (with `<caption>`, `<thead>`, `th scope`), `.note`, `.info-list`.
+- **Buttons:** `.btn` plus `.btn--gold` (primary), `.btn--teal`, `.btn--wa`, `.btn--call`, `.btn--outline`, `.btn--ghost-light` (on dark), with size modifiers `.btn--lg` and `.btn--block`. Put groups in `.btn-row`.
+- **Utilities:** `.inline-cta`, `.mt-4/5/6/7`, `.text-center`, `.reveal` (never on above-the-fold content), `.rounded-img`.
+- **Booking links:** any link to `/book-appointment/` with `data-book` opens the booking dialog.
+
+## Content rules
+1. **Source of truth.**
+   - Facts (prices, services, brands, claims, reviews) come from `research/content/*.md` (scraped live site) and `research/content/_business-facts.json`.
+   - You may rewrite for clarity, structure and AEO. Do not invent prices, models, statistics, guarantees, staff names, credentials or clinic addresses.
+   - General, well-established audiology explanations are fine. Keep them accurate and conservative (YMYL).
+   - The live site contradicts itself in places, so prefer the values already in `site.json`. Never use the USD prices or the "made in the USA" claim.
+2. **One h1 per page.** Heading levels never skip. One clear search intent per page.
+3. **AEO pattern on every content page.** Use question H2s with direct answers, plus a real HTML table wherever there are numbers. Include an FAQ of 4–7 items that are **not duplicated** on other pages.
+4. **Lead capture.** Every page has a hero CTA (Call + WhatsApp or Book) and at least one mid-page CTA (`.inline-cta`). The CTA band is added automatically.
+5. **Internal links.** Link up to the hub, across to sibling pages and to `/hearing-aid-price/` and `/book-appointment/`. Only link to pages that exist; the build warns on missing pages.
+6. **Accessibility.**
+   - Every image has meaningful alt text (empty `alt` only for decoration).
+   - Use real `<a>` for navigation and real `<button>` for actions.
+   - Lists for groups of cards; `aria-labelledby` on sections that have a heading.
+7. **Writing style.** Indian English: ₹ with Indian digit grouping (₹2,00,000), "centre", "programme". Write in a warm, plain, reassuring voice for older patients and their families.
+
+## Check your work
+```
+node tools/build.mjs
+```
+Fix every warning for your pages: title/description length, h1 count, missing links, unknown tokens and images. When working in parallel, build to a scratch folder with `BUILD_OUT=<scratch dir>` so the live root pages aren't touched.

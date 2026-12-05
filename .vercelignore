@@ -1,0 +1,15 @@
+# Vercel ignores .htaccess, so keep private folders out of the deployment entirely
+src
+tools
+docs
+research
+design-system
+reports
+node_modules
+.claude
+.mcp.json
+CLAUDE.md
+README.md
+package.json
+package-lock.json
+.htmlvalidate.json
