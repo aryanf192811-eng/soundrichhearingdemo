@@ -118,6 +118,11 @@
     });
   });
 
+  /* ---------- Decorative looping animations start after first interaction or 4 s, so the first screen settles at once ---------- */
+  var startAnim = function () { d.documentElement.classList.add('anim'); };
+  ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) { w.addEventListener(ev, startAnim, { passive: true, once: true }); });
+  w.setTimeout(startAnim, 4000);
+
   /* ---------- Google Tag Manager: loaded only after first interaction ---------- */
   var GTM = body.getAttribute('data-gtm');
   if (GTM) {

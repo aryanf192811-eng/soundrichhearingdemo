@@ -383,7 +383,7 @@ const css = readdirSync(join(SRC, 'styles')).filter((f) => /^\d\d-.*\.css$/.test
 // Per-page CSS: keep only rules whose classes/ids occur in that page, then inline it.
 // No render-blocking request, and far less style work on low-end phones.
 // Classes added at runtime by main.js / the inline <head> script must be listed here.
-const DYNAMIC_CLASSES = ['js', 'no-js', 'open', 'revealed', 'scrolled'];
+const DYNAMIC_CLASSES = ['js', 'no-js', 'open', 'revealed', 'scrolled', 'anim'];
 function splitTop(str, sep) { // split on sep at paren depth 0
   const out = []; let depth = 0, start = 0;
   for (let i = 0; i < str.length; i++) {
