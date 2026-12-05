@@ -19,6 +19,15 @@ const RULES = [
   // brand comparisons (before single brands)
   [/signia.*-vs-.*phonak|phonak.*-vs-.*signia/, ['/hearing-aids/brands/phonak-vs-signia/']],
   [/oticon.*-vs-.*phonak|phonak.*-vs-.*oticon/, ['/hearing-aids/brands/oticon-vs-phonak/']],
+  // blog articles (before brands and conditions, so a topic post lands on its matching guide)
+  [/maintenance-checklist|taking-care-of-your-hearing-aid|long-lasting-hearing-aid|cold-weather|monsoon|humidity|clean(ing)?-(your-)?hearing-aid/, ['/blog/hearing-aid-care-cleaning/', '/services/hearing-aid-repair/']],
+  [/cochlear|implant/, ['/blog/hearing-aids-vs-cochlear-implants/', '/hearing-aids/']],
+  [/untreated/, ['/blog/untreated-hearing-loss-effects/', '/hearing-loss/']],
+  [/adjust-to-hearing-aid|get(ting)?-used-to|occlusion|own-voice/, ['/blog/getting-used-to-hearing-aids/', '/services/hearing-aid-fitting/']],
+  [/one-ear|single-sided|unilateral/, ['/blog/hearing-loss-in-one-ear/', '/hearing-loss/']],
+  [/how-do-hearing-aids-work|how-hearing-aids-work/, ['/blog/how-hearing-aids-work/', '/hearing-aids/']],
+  [/^(?!.*test).*online/, ['/blog/online-vs-clinic-hearing-aids/', '/hearing-aids/']],
+  [/mild-hearing-loss|with-a-mild/, ['/blog/mild-hearing-loss-hearing-aids/', '/hearing-loss/']],
   // brands (before price, so "signia-price" lands on the Signia page)
   [w('signia', 'siemens', 'styletto', 'pure-charge', 'insio', 'silk'), ['/hearing-aids/brands/signia/']],
   [w('phonak', 'audeo', 'lumity', 'infinio', 'naida', 'virto', 'terra'), ['/hearing-aids/brands/phonak/']],

@@ -73,6 +73,7 @@ const NAV = [
   ] },
   { label: 'About', href: '/about/', children: [
     ['About us', '/about/'],
+    ['Blog', '/blog/'],
     ['Contact', '/contact/'],
     ['Book appointment', '/book-appointment/'],
   ] },
@@ -82,7 +83,7 @@ const FOOTER_COLS = [
   ['Services', [['Hearing test', '/services/hearing-test/'], ['Hearing aid trial', '/services/hearing-aid-trial/'], ['Hearing aid fitting', '/services/hearing-aid-fitting/'], ['Home visit', '/services/home-visit/'], ['Hearing aid repair', '/services/hearing-aid-repair/'], ['All services', '/services/']]],
   ['Hearing Loss', [['Hearing loss guide', '/hearing-loss/'], ['Symptoms', '/hearing-loss/symptoms/'], ['Sudden hearing loss', '/hearing-loss/sudden-hearing-loss/'], ['Children', '/hearing-loss/children/'], ['Tinnitus', '/tinnitus/'], ['Online self-check', '/hearing-test-online/']]],
   ['Centres', [['All centres', '/clinics/'], ['Dwarka', '/clinics/dwarka/'], ['Uttam Nagar', '/clinics/uttam-nagar/'], ['Noida', '/clinics/noida/'], ['Varanasi', '/clinics/varanasi/'], ['Patna', '/clinics/patna/'], ['Ahmedabad', '/clinics/ahmedabad/']]],
-  ['Company', [['About us', '/about/'], ['Contact', '/contact/'], ['Book appointment', '/book-appointment/'], ['Privacy policy', '/privacy-policy/'], ['Terms of use', '/terms/']]],
+  ['Company', [['About us', '/about/'], ['Blog', '/blog/'], ['Contact', '/contact/'], ['Book appointment', '/book-appointment/'], ['Privacy policy', '/privacy-policy/'], ['Terms of use', '/terms/']]],
 ];
 
 // --------------------------------------------------------------------- icons
@@ -173,10 +174,16 @@ function expand(html, page) {
     .replace(/\{\{hours\}\}/g, site.hours.display)
     .replace(/\{\{test-duration\}\}/g, site.testDuration)
     .replace(/\{\{clinic-cards\}\}/g, () => clinicCards())
+    .replace(/\{\{blog-cards\}\}/g, () => blogCards())
     .replace(/\{\{year\}\}/g, String(new Date().getFullYear()))
     .replace(/\{\{faq\}\}/g, () => { page._faqPlaced = true; return renderFaq(page.faq); })
     .replace(/\{\{updated\}\}/g, () => `<p class="byline">${icon('calendar')} Updated <time datetime="${page.updated}">${fmtDate(page.updated)}</time> · Information from the Soundrich Hearing clinical team</p>`)
     .replace(/\{\{site\.([\w.]+)\}\}/g, (_, p) => { const v = get(site, p); if (v == null) warnings.push(`${page.path}: unknown {{site.${p}}}`); return esc(v ?? ''); });
+}
+// Blog index: one card per page with meta "article": true, newest first (meta "icon", "section", "cardText").
+function blogCards() {
+  const posts = pages.filter((p) => p.article).sort((a, b) => (b.published || b.updated).localeCompare(a.published || a.updated) || a.path.localeCompare(b.path));
+  return `<ul class="grid-3">${posts.map((p) => `<li><a class="card card--hover" href="${p.path}"><span class="icon-chip">${icon(p.icon || 'ear', 'i')}</span><p class="card-tag">${esc(p.section || 'Guide')}</p><h3>${esc(p.crumb)}</h3><p>${esc(p.cardText || p.description)}</p><span class="link-arrow">Read the guide ${icon('arrow', 'i')}</span></a></li>`).join('')}</ul>`;
 }
 // Key-facts strip: meta "facts": [[icon, value, label], ...] renders as glass tiles at the bottom
 // of the page hero (inside its first </section>), so every page shows them in the same place.
@@ -236,6 +243,12 @@ function schemaFor(page) {
   if (page.clinic === true) graph.push(...clinicNodes());
   else if (page.clinic) graph.push(...clinicNodes().filter((n) => n['@id'] === abs(`/clinics/${page.clinic}/#clinic`)));
   if (page.faq?.length) graph.push({ '@type': 'FAQPage', '@id': url + '#faq', mainEntity: page.faq.map((f) => ({ '@type': 'Question', name: stripTags(f.q), acceptedAnswer: { '@type': 'Answer', text: stripTags(f.a) } })) });
+  if (page.article) graph.push({
+    '@type': 'BlogPosting', '@id': url + '#article', headline: page.ogTitle || page.title, description: page.description,
+    datePublished: page.published || page.updated, dateModified: page.updated, inLanguage: site.lang,
+    author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID }, mainEntityOfPage: { '@id': url + '#webpage' },
+    image: abs('/assets/img/' + (page.ogImage || 'og-default.jpg')), ...(page.section ? { articleSection: page.section } : {}),
+  });
   for (const s of page.schema || []) graph.push(s);
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 }
@@ -625,6 +638,9 @@ ${[...group('/services/'), ...group('/hearing-test-online/')].map(line).join('\n
 
 ## Hearing loss and tinnitus
 ${[...group('/hearing-loss/'), ...group('/tinnitus/')].map(line).join('\n')}
+
+## Guides
+${group('/blog/').map(line).join('\n')}
 
 ## Centres
 ${group('/clinics/').map(line).join('\n')}

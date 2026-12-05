@@ -99,11 +99,6 @@
       "statusCode": 301
     },
     {
-      "source": "/blog/",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
       "source": "/contact-us/",
       "destination": "/clinics/",
       "statusCode": 301
@@ -235,7 +230,7 @@
     },
     {
       "source": "/a-9-point-hearing-aid-maintenance-checklist-to-ensure-their-longevity/",
-      "destination": "/services/hearing-aid-repair/",
+      "destination": "/blog/hearing-aid-care-cleaning/",
       "statusCode": 301
     },
     {
@@ -475,7 +470,7 @@
     },
     {
       "source": "/choosing-between-online-and-clinic-fitted-hearing-aids-the-complete-guide-for-smarter-hearing-care/",
-      "destination": "/clinics/",
+      "destination": "/blog/online-vs-clinic-hearing-aids/",
       "statusCode": 301
     },
     {
@@ -800,7 +795,7 @@
     },
     {
       "source": "/hearing-aids-vs-cochlear-implants-understanding-the-differences/",
-      "destination": "/hearing-aids/brands/",
+      "destination": "/blog/hearing-aids-vs-cochlear-implants/",
       "statusCode": 301
     },
     {
@@ -815,7 +810,7 @@
     },
     {
       "source": "/hearing-loss-in-one-ear-causes-symptoms-and-effective-treatments/",
-      "destination": "/hearing-loss/symptoms/",
+      "destination": "/blog/hearing-loss-in-one-ear/",
       "statusCode": 301
     },
     {
@@ -830,7 +825,7 @@
     },
     {
       "source": "/hear-the-difference-modern-solutions-for-better-living/",
-      "destination": "/hearing-aids/",
+      "destination": "/blog/",
       "statusCode": 301
     },
     {
@@ -860,27 +855,27 @@
     },
     {
       "source": "/how-do-hearing-aids-work/",
-      "destination": "/hearing-aids/",
+      "destination": "/blog/how-hearing-aids-work/",
       "statusCode": 301
     },
     {
       "source": "/how-do-hearing-aids-work-2/",
-      "destination": "/hearing-aids/",
+      "destination": "/blog/how-hearing-aids-work/",
       "statusCode": 301
     },
     {
       "source": "/how-do-hearing-aids-work-a-friendly-guide-from-an-audiologist/",
-      "destination": "/clinics/",
+      "destination": "/blog/how-hearing-aids-work/",
       "statusCode": 301
     },
     {
       "source": "/how-do-hearing-aids-work-for-the-deaf/",
-      "destination": "/hearing-loss/",
+      "destination": "/blog/how-hearing-aids-work/",
       "statusCode": 301
     },
     {
       "source": "/how-hearing-aids-change-the-sound-of-your-own-voice-complete-expert-guide-to-eliminating-the-occlusion-effect/",
-      "destination": "/hearing-aids/",
+      "destination": "/blog/getting-used-to-hearing-aids/",
       "statusCode": 301
     },
     {
@@ -890,7 +885,7 @@
     },
     {
       "source": "/how-long-does-it-take-to-adjust-to-hearing-aids-a-first-time-users-guide/",
-      "destination": "/hearing-aids/",
+      "destination": "/blog/getting-used-to-hearing-aids/",
       "statusCode": 301
     },
     {
@@ -930,7 +925,7 @@
     },
     {
       "source": "/how-to-protect-your-ears-during-winter-3-tips-to-ensure-continued-good-hearing-and-general-health/",
-      "destination": "/hearing-aids/",
+      "destination": "/blog/",
       "statusCode": 301
     },
     {
@@ -945,12 +940,12 @@
     },
     {
       "source": "/impact-of-untreated-hearing-loss-on-overall-health/",
-      "destination": "/hearing-loss/",
+      "destination": "/blog/untreated-hearing-loss-effects/",
       "statusCode": 301
     },
     {
       "source": "/impact-of-untreated-hearing-loss-on-overall-health-2/",
-      "destination": "/hearing-loss/",
+      "destination": "/blog/untreated-hearing-loss-effects/",
       "statusCode": 301
     },
     {
@@ -990,7 +985,7 @@
     },
     {
       "source": "/maintaining-optimal-performance-the-key-to-long-lasting-hearing-aids/",
-      "destination": "/hearing-aids/",
+      "destination": "/blog/hearing-aid-care-cleaning/",
       "statusCode": 301
     },
     {
@@ -1045,7 +1040,7 @@
     },
     {
       "source": "/protecting-hearing-aids-during-monsoon-smart-tips-to-keep-your-devices-safe-dry-and-performing-at-their-best/",
-      "destination": "/hearing-aids/",
+      "destination": "/blog/hearing-aid-care-cleaning/",
       "statusCode": 301
     },
     {
@@ -1220,7 +1215,7 @@
     },
     {
       "source": "/soundrich-hearing-rediscover-crystal-clear-sound-without-missing-lifes-little-moments/",
-      "destination": "/hearing-aids/",
+      "destination": "/blog/",
       "statusCode": 301
     },
     {
@@ -1490,7 +1485,7 @@
     },
     {
       "source": "/what-to-do-if-youre-struggling-to-hear-clearly-and-losing-focus/",
-      "destination": "/hearing-aids/",
+      "destination": "/blog/",
       "statusCode": 301
     },
     {
@@ -1535,7 +1530,7 @@
     },
     {
       "source": "/why-buy-hearing-aids-from-an-audiologist-instead-of-online/",
-      "destination": "/clinics/",
+      "destination": "/blog/online-vs-clinic-hearing-aids/",
       "statusCode": 301
     },
     {
@@ -1545,7 +1540,7 @@
     },
     {
       "source": "/why-choosing-an-audiologist-in-delhi-is-far-better-than-buying-hearing-aids-online/",
-      "destination": "/clinics/",
+      "destination": "/blog/online-vs-clinic-hearing-aids/",
       "statusCode": 301
     },
     {
@@ -1555,7 +1550,7 @@
     },
     {
       "source": "/why-expert-audiology-care-in-delhi-outperforms-online-hearing-aid-purchases/",
-      "destination": "/clinics/",
+      "destination": "/blog/online-vs-clinic-hearing-aids/",
       "statusCode": 301
     },
     {
@@ -1590,12 +1585,12 @@
     },
     {
       "source": "/why-you-may-need-hearing-aids-even-with-a-mild-hearing-loss-book-your-trial-with-soundrich-hearing-in-mumbai/",
-      "destination": "/hearing-loss/",
+      "destination": "/blog/mild-hearing-loss-hearing-aids/",
       "statusCode": 301
     },
     {
       "source": "/winter-wonderland-a-guide-to-taking-care-of-your-hearing-aids-in-cold-weather/",
-      "destination": "/hearing-aids/",
+      "destination": "/blog/hearing-aid-care-cleaning/",
       "statusCode": 301
     },
     {
@@ -1630,7 +1625,7 @@
     },
     {
       "source": "/category/hearingaid/",
-      "destination": "/hearing-aids/",
+      "destination": "/blog/",
       "statusCode": 301
     },
     {
@@ -1700,7 +1695,7 @@
     },
     {
       "source": "/category/uncategorized/",
-      "destination": "/hearing-aids/",
+      "destination": "/blog/",
       "statusCode": 301
     },
     {
@@ -1710,7 +1705,7 @@
     },
     {
       "source": "/blog/page/2/",
-      "destination": "/",
+      "destination": "/blog/",
       "statusCode": 301
     },
     {
@@ -1770,7 +1765,7 @@
     },
     {
       "source": "/tag/best-cell-phones-for-the-hearing-impaired/",
-      "destination": "/hearing-aids/",
+      "destination": "/blog/",
       "statusCode": 301
     },
     {
@@ -1945,7 +1940,7 @@
     },
     {
       "source": "/tag/general-hearing-health-tips/",
-      "destination": "/hearing-aids/",
+      "destination": "/blog/",
       "statusCode": 301
     },
     {
@@ -2195,12 +2190,12 @@
     },
     {
       "source": "/tag/hearing-care/",
-      "destination": "/hearing-aids/",
+      "destination": "/blog/",
       "statusCode": 301
     },
     {
       "source": "/tag/hearing-health/",
-      "destination": "/hearing-aids/",
+      "destination": "/blog/",
       "statusCode": 301
     },
     {
@@ -2235,12 +2230,12 @@
     },
     {
       "source": "/tag/how-do-hearing-aids-work/",
-      "destination": "/hearing-aids/",
+      "destination": "/blog/how-hearing-aids-work/",
       "statusCode": 301
     },
     {
       "source": "/tag/how-do-hearing-aids-work-for-the-deaf/",
-      "destination": "/hearing-loss/",
+      "destination": "/blog/how-hearing-aids-work/",
       "statusCode": 301
     },
     {
@@ -2270,7 +2265,7 @@
     },
     {
       "source": "/tag/orion-chargego/",
-      "destination": "/hearing-aids/",
+      "destination": "/blog/",
       "statusCode": 301
     },
     {
@@ -2555,7 +2550,7 @@
     },
     {
       "source": "/tag/soundrich-hearing/",
-      "destination": "/hearing-aids/",
+      "destination": "/blog/",
       "statusCode": 301
     },
     {
@@ -2700,7 +2695,7 @@
     },
     {
       "source": "/learn/",
-      "destination": "/",
+      "destination": "/blog/",
       "statusCode": 301
     },
     {

@@ -1,0 +1,48 @@
+<!--meta
+{
+  "title": "Hearing Care Blog: Guides from Audiologists | Soundrich",
+  "description": "Plain-language guides on hearing aids, hearing loss and hearing aid care from the Soundrich Hearing team: cleaning, getting used to aids, implants and more.",
+  "ogTitle": "Hearing care guides from the Soundrich Hearing team",
+  "crumb": "Blog",
+  "facts": [["ear", "8 guides", "Hearing aids and hearing loss"], ["check", "Plain language", "Short answers first"], ["calendar", "Updated", "Reviewed for 2026"], ["chat", "Questions?", "Ask us on WhatsApp"]],
+  "type": "CollectionPage",
+  "updated": "2026-12-05"
+}
+-->
+<section class="page-hero" aria-labelledby="hero-h">
+  <div class="container">
+    <p class="eyebrow">Hearing care guides</p>
+    <h1 id="hero-h">The Soundrich Hearing blog</h1>
+    <p class="lead">Short, practical guides to hearing aids and hearing loss. Each one starts with the answer, then the detail, so you can find what you need in a minute.</p>
+    {{updated}}
+    <div class="btn-row">
+      <a class="btn btn--gold btn--lg" href="{{tel}}" data-track="call">{{icon phone}} Call {{phone}}</a>
+      <a class="btn btn--wa btn--lg" href="{{wa:Hello Soundrich Hearing, I have a question about hearing aids.}}" data-track="whatsapp" target="_blank" rel="noopener">{{icon whatsapp}} Ask a question</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="posts-h">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Latest guides</p>
+      <h2 id="posts-h" class="section-title">Guides to hearing aids and hearing loss</h2>
+    </div>
+    {{blog-cards}}
+  </div>
+</section>
+
+<section class="section section--mist" aria-labelledby="hubs-h">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Main topics</p>
+      <h2 id="hubs-h" class="section-title">Looking for something specific?</h2>
+    </div>
+    <ul class="grid-4">
+      <li><a class="card card--hover" href="/hearing-aids/"><span class="icon-chip">{{icon ear}}</span><h3>Types of hearing aids</h3><p>Styles, technology and who each suits.</p><span class="link-arrow">Explore {{icon arrow}}</span></a></li>
+      <li><a class="card card--hover" href="/hearing-aid-price/"><span class="icon-chip">{{icon wallet}}</span><h3>Hearing aid prices</h3><p>2026 price ranges, EMI and schemes.</p><span class="link-arrow">See prices {{icon arrow}}</span></a></li>
+      <li><a class="card card--hover" href="/hearing-loss/"><span class="icon-chip">{{icon medical}}</span><h3>Hearing loss</h3><p>Causes, symptoms, degrees and treatment.</p><span class="link-arrow">Read the guide {{icon arrow}}</span></a></li>
+      <li><a class="card card--hover" href="/hearing-test-online/"><span class="icon-chip">{{icon check}}</span><h3>Online self-check</h3><p>Ten questions, two minutes, instant result.</p><span class="link-arrow">Start {{icon arrow}}</span></a></li>
+    </ul>
+  </div>
+</section>
