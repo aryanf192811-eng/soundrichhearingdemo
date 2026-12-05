@@ -167,10 +167,17 @@
     });
   });
 
-  /* ---------- Decorative looping animations start after first interaction or 4 s, so the first screen settles at once ---------- */
+  /* ---------- Jump links: lay out every section first (see .cv in 04-home.css) so they land in the right place ---------- */
+  var fullLayout = function () { d.documentElement.classList.remove('cv'); };
+  d.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="#"]');
+    if (a && a.hash && a.pathname === location.pathname) fullLayout();
+  }, true);
+  w.addEventListener('hashchange', fullLayout);
+
+  /* ---------- Decorative looping animations start on the first interaction, so loading the page never pays for them ---------- */
   var startAnim = function () { d.documentElement.classList.add('anim'); };
   ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) { w.addEventListener(ev, startAnim, { passive: true, once: true }); });
-  w.setTimeout(startAnim, 4000);
 
   /* ---------- Consent Mode v2 + Google Tag Manager ----------
      Everything starts denied; nothing is stored until the visitor accepts.
@@ -201,8 +208,14 @@
         var b = e.target.closest('[data-consent]');
         if (b) saveConsent(b.getAttribute('data-consent') === 'all');
       });
-      // Show the banner after the first screen has settled, so it never competes with the page itself
-      if (!choice) w.addEventListener('load', function () { w.setTimeout(function () { box.hidden = false; }, 1200); });
+      // Show the banner on the first interaction (tap, key, scroll), the moment tags could load, so it never competes with page load
+      if (!choice) {
+        var showBanner = function () {
+          ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) { w.removeEventListener(ev, showBanner, { passive: true }); });
+          w.requestAnimationFrame(function () { box.hidden = false; });
+        };
+        ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) { w.addEventListener(ev, showBanner, { passive: true }); });
+      }
     }
     d.addEventListener('click', function (e) {
       if (!e.target.closest('[data-consent-open]') || !box) return;

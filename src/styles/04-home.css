@@ -116,3 +116,12 @@ blockquote.test-text { margin: 0; }
 /* SVG ticks instead of text glyphs (consistent icon set) */
 .hero-badge-pill .i { width: 14px; height: 14px; fill: var(--gold); flex-shrink: 0; }
 .check-dot .i { width: 14px; height: 14px; fill: #fff; }
+
+/* Performance: below-the-fold home sections are laid out only when they near the viewport.
+   contain-intrinsic-size keeps the scrollbar stable (auto = remembers the real height once rendered).
+   html.cv is set by the inline head script only when the URL has no #fragment, and main.js removes it
+   before an in-page jump link scrolls: jump links need real section heights to land correctly. */
+.cv :is(.pain-points, .home-steps, .products, .testimonials, .why-us, .services, .brands, .locations, .home-guides, .faq) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}

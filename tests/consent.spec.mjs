@@ -25,6 +25,8 @@ test('with GTM ID: denied by default, ad personalisation never granted', async (
   expect(await consent()).toContain('"ad_storage":"denied"');
 
   const banner = page.locator('#consent');
+  await expect(banner).toBeHidden(); // nothing competes with page load
+  await page.mouse.wheel(0, 200); // the banner appears on the first interaction
   await expect(banner).toBeVisible({ timeout: 4000 });
   await banner.locator('[data-consent="accept"], [data-consent="all"], [data-consent="granted"]').first().click();
   await expect(banner).toBeHidden();

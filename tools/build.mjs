@@ -21,7 +21,8 @@ const site = JSON.parse(readFileSync(join(SRC, 'data/site.json'), 'utf8'));
 // Local testing only: SR_GTM_ID=GTM-TEST npm run build renders the consent banner without editing site.json
 if (process.env.SR_GTM_ID) site.gtmId = process.env.SR_GTM_ID;
 // the only inline script on the site; its hash is allowed in the Content-Security-Policy
-const INLINE_JS = "document.documentElement.className='js'";
+// 'cv' turns on content-visibility for long pages; left off when the URL has a #fragment so jump links land correctly
+const INLINE_JS = "document.documentElement.className=location.hash?'js':'js cv'";
 const images = JSON.parse(readFileSync(join(SRC, 'data/images.json'), 'utf8'));
 const SOURCES = JSON.parse(readFileSync(join(SRC, 'data/sources.json'), 'utf8'));
 // A page's "sources" keys -> source objects (unknown keys warn)
@@ -322,10 +323,10 @@ const cookieLink = () => (site.gtmId ? '<button type="button" class="link-btn" d
 
 function consentBanner() {
   if (!site.gtmId) return '';
-  return `<div class="consent" id="consent" role="region" aria-label="Cookie choices" hidden>
+  return `<section class="consent" id="consent" aria-label="Cookie choices" hidden>
 <p>We use cookies to measure calls, WhatsApp chats and bookings from our ads, so we can improve this website. No cookies are set for this unless you agree. <a href="/privacy-policy/#cookies">Privacy policy</a></p>
 <div class="consent-btns"><button type="button" class="btn btn--sm consent-no" data-consent="essential">Only essential</button><button type="button" class="btn btn--sm" data-consent="all">Accept</button></div>
-</div>`;
+</section>`;
 }
 
 function header(page) {

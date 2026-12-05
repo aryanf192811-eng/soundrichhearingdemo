@@ -75,6 +75,6 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
 /* Top-bar hours: demo's 50% white on teal-deeper is 3.6:1; 82% white (as the rest of the bar) passes 4.5:1 */
 .topbar-hours { color: rgba(255, 255, 255, 0.82); }
 
-/* Looping decorations wait for html.anim (set by main.js after first interaction or 4 s),
+/* Looping decorations wait for html.anim (set by main.js on the first interaction),
    so the first screen is visually complete straight away (better Speed Index). */
 html:not(.anim) :is(.hero-rings, .hero-rings *, .hero-float-card, .brand-ticker-inner, .wa-float) { animation-play-state: paused; }
