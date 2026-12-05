@@ -13,7 +13,7 @@
 .section--cream { background: #fdf9f4; }
 .section--white { background: #fff; }
 .section--tight { padding: clamp(40px, 5vw, 64px) 0; }
-:root { --measure: 880px; --box-r: var(--r-lg); }
+:root { --measure: 880px; --box-r: var(--r-lg); --body-ink: #4a5a62; --accent-line: linear-gradient(90deg, var(--teal) 0%, var(--teal-accent, #17c3d4) 60%, var(--gold) 100%); }
 /* One content measure: reading blocks in a full-width container sit in a centred 880px column,
    so a heading, its answer box, a table and its note always share the same edges.
    Grids, steps and split layouts keep the full container width. */
@@ -124,9 +124,12 @@
 /* ---------- Cards: the demo's liquid card (inline styles made reusable) ---------- */
 .card { background: var(--liquid-bg); border: 1px solid var(--liquid-border); border-radius: var(--box-r); box-shadow: var(--sh-premium); padding: 28px 24px; transition: transform .4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow .3s, border-color .3s; }
 .card--hover:hover, a.card:hover { transform: translateY(-5px); box-shadow: var(--sh-hover); border-color: var(--teal-mid); }
-a.card { display: block; color: inherit; }
+a.card { display: flex; flex-direction: column; color: inherit; }
+/* link cards: the arrow always sits on the bottom edge, so a row of cards lines up */
+a.card > .icon-chip, a.card > .card-tag, a.card > .link-arrow { align-self: flex-start; }
+a.card > .link-arrow { margin-top: auto; padding-top: 16px; }
 .card h3 { font-size: 1.1rem; color: var(--charcoal); margin-bottom: 10px; line-height: 1.4; }
-.card p { color: #666; font-size: .95rem; line-height: 1.6; }
+.card p { color: var(--body-ink); font-size: .95rem; line-height: 1.6; }
 .card .link-arrow { margin-top: 14px; }
 .icon-chip { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 12px; background: var(--teal-light); margin-bottom: 18px; transition: background .3s; }
 .icon-chip svg { width: 24px; height: 24px; fill: var(--teal); }
@@ -194,7 +197,7 @@ a.card { display: block; color: inherit; }
 .step { position: relative; padding: 28px 24px 24px; background: var(--liquid-bg); border: 1px solid var(--liquid-border); border-radius: var(--box-r); box-shadow: var(--sh-premium); }
 .step::before { counter-increment: step; content: counter(step); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--teal-text); color: #fff; font-weight: 800; margin-bottom: 16px; }
 .step h3 { font-size: 1.05rem; color: var(--charcoal); margin-bottom: 6px; }
-.step p { color: #666; font-size: .92rem; }
+.step p { color: var(--body-ink); font-size: .92rem; }
 
 .rounded-img img { width: 100%; border-radius: var(--box-r); border: 4px solid var(--teal); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1); }
 
@@ -417,3 +420,52 @@ address { font-style: normal; }
 .consent .btn.consent-no { background: #fff; color: var(--charcoal); border-color: var(--border); }
 @media (max-width: 767px) { .consent { bottom: calc(var(--bar-h) + 12px); } }
 .link-btn { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
+
+/* ---------- Design-system polish: a brand accent line on interactive cards ---------- */
+a.card, .step { position: relative; overflow: hidden; }
+a.card::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--accent-line); transform: scaleX(0); transform-origin: left; transition: transform .35s ease; }
+a.card:hover::after, a.card:focus-visible::after { transform: scaleX(1); }
+.step::after { content: ''; position: absolute; left: 24px; right: 24px; top: 0; height: 3px; border-radius: 0 0 3px 3px; background: var(--accent-line); opacity: .85; }
+
+/* ---------- Home: pathways, how it works, guides ---------- */
+.home-paths, .home-steps, .home-guides { padding: 88px 5%; }
+.home-paths { background: #fff; }
+.home-steps { background: linear-gradient(180deg, var(--mist-2, #eef7f9) 0%, #fff 100%); }
+.home-guides { background: #fff; }
+:is(.home-paths, .home-steps, .home-guides) .section-inner { max-width: 1200px; margin: 0 auto; }
+:is(.home-paths, .home-steps, .home-guides) .section-header { margin-bottom: 40px; }
+.path-card h3 { font-family: var(--f-head); font-size: 1.35rem; font-weight: 400; }
+.home-steps .answer { max-width: 760px; margin: 0 auto 40px; }
+.home-steps .step h3 { font-size: 1.1rem; }
+.pain-points .section-title { margin-bottom: 48px; }
+.pain-selfcheck { margin-top: 20px; }
+@media (max-width: 767px) { .home-paths, .home-steps, .home-guides { padding: 56px 20px; } }
+@media (max-width: 639px) {
+  /* phones: two compact columns instead of one tall stack */
+  .path-grid, .home-steps-list { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .path-card { padding: 18px 14px; }
+  .path-card .icon-chip { width: 40px; height: 40px; margin-bottom: 12px; }
+  .path-card h3 { font-size: 1.12rem; margin-bottom: 6px; }
+  .path-card p { font-size: .84rem; line-height: 1.5; }
+  .path-card .link-arrow { font-size: .84rem; }
+  .home-steps-list .step { padding: 18px 14px 16px; }
+  .home-steps-list .step::before { width: 32px; height: 32px; margin-bottom: 10px; font-size: .9rem; }
+  .home-steps-list .step h3 { font-size: .98rem; }
+  .home-steps-list .step p { font-size: .84rem; line-height: 1.5; }
+  .pain-points .pain-grid { grid-template-columns: 1fr 1fr !important; gap: 12px; }
+  .pain-points .pain-card { padding: 18px 14px; text-align: left; }
+  .pain-points .pain-card h3 { font-size: .98rem; }
+  .pain-points .pain-card p { font-size: .84rem; }
+  .answer--center, .answer--center p { text-align: left; }
+}
+@media (max-width: 639px) {
+  .why-us .why-cards-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .why-us .why-card { padding: 16px 12px; }
+  /* pricing stats: one compact row instead of a tall column */
+  .product-hero-row { padding: 16px; gap: 12px; }
+  .product-hero-stats { flex-direction: row; justify-content: space-between; width: 100%; }
+  .product-hero-stats .phi-divider { width: 1px; height: auto; align-self: stretch; }
+  .product-hero-stats .phi-stat { padding: 10px 4px; flex: 1; }
+  .product-hero-stats .phi-num { font-size: 1.7rem; }
+  .product-hero-stats .phi-label { font-size: .68rem; text-align: center; }
+}

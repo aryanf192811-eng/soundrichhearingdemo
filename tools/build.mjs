@@ -176,15 +176,15 @@ function expand(html, page) {
     .replace(/\{\{hours\}\}/g, site.hours.display)
     .replace(/\{\{test-duration\}\}/g, site.testDuration)
     .replace(/\{\{clinic-cards\}\}/g, () => clinicCards())
-    .replace(/\{\{blog-cards\}\}/g, () => blogCards())
+    .replace(/\{\{blog-cards(?:\s+(\d+))?\}\}/g, (_, n) => blogCards(n ? +n : Infinity))
     .replace(/\{\{year\}\}/g, String(new Date().getFullYear()))
     .replace(/\{\{faq\}\}/g, () => { page._faqPlaced = true; return renderFaq(page.faq); })
     .replace(/\{\{updated\}\}/g, () => `<p class="byline">${icon('calendar')} Updated <time datetime="${page.updated}">${fmtDate(page.updated)}</time> · Information from the Soundrich Hearing clinical team</p>`)
     .replace(/\{\{site\.([\w.]+)\}\}/g, (_, p) => { const v = get(site, p); if (v == null) warnings.push(`${page.path}: unknown {{site.${p}}}`); return esc(Array.isArray(v) ? v.slice(0, -1).join(', ') + ' and ' + v.at(-1) : v ?? ''); });
 }
 // Blog index: one card per page with meta "article": true, newest first (meta "icon", "section", "cardText").
-function blogCards() {
-  const posts = pages.filter((p) => p.article).sort((a, b) => (b.published || b.updated).localeCompare(a.published || a.updated) || a.path.localeCompare(b.path));
+function blogCards(limit = Infinity) {
+  const posts = pages.filter((p) => p.article).sort((a, b) => (b.published || b.updated).localeCompare(a.published || a.updated) || a.path.localeCompare(b.path)).slice(0, limit);
   return `<ul class="grid-3">${posts.map((p) => `<li><a class="card card--hover" href="${p.path}"><span class="icon-chip">${icon(p.icon || 'ear', 'i')}</span><p class="card-tag">${esc(p.section || 'Guide')}</p><h3>${esc(p.crumb)}</h3><p>${esc(p.cardText || p.description)}</p><span class="link-arrow">Read the guide ${icon('arrow', 'i')}</span></a></li>`).join('')}</ul>`;
 }
 // Key-facts strip: meta "facts": [[icon, value, label], ...] renders as glass tiles at the bottom

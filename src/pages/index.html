@@ -57,11 +57,34 @@
   </div>
 </section>
 
+<!-- Brand ticker (demo design, decorative): brand trust straight after the hero -->
+<div class="brand-ticker" aria-hidden="true">
+  <div class="brand-ticker-inner">
+    {{> brand-ticker-set}}{{> brand-ticker-set}}{{> brand-ticker-set}}
+  </div>
+</div>
+
+<!-- Pathways: route each visitor to the right page in one tap -->
+<section class="home-paths" aria-labelledby="paths-h">
+  <div class="section-inner">
+    <div class="section-header text-center reveal">
+      <span class="section-label">Start Here</span>
+      <h2 id="paths-h" class="section-title">Who are you looking for help for?</h2>
+    </div>
+    <ul class="grid-4 path-grid">
+      <li><a class="card card--hover path-card reveal" href="/hearing-test-online/"><span class="icon-chip">{{icon user}}</span><h3>For myself</h3><p>Missing words or turning the TV up? Take the 2-minute self-check, then a free test.</p><span class="link-arrow">Check my hearing {{icon arrow}}</span></a></li>
+      <li><a class="card card--hover path-card reveal reveal-d1" href="/hearing-aids/seniors/"><span class="icon-chip">{{icon home}}</span><h3>For my parent</h3><p>Easy rechargeable hearing aids, and free home visits in Delhi NCR.</p><span class="link-arrow">Help for seniors {{icon arrow}}</span></a></li>
+      <li><a class="card card--hover path-card reveal reveal-d2" href="/hearing-loss/children/"><span class="icon-chip">{{icon child}}</span><h3>For my child</h3><p>Newborn screening (OAE), BERA and child hearing tests.</p><span class="link-arrow">Children's hearing {{icon arrow}}</span></a></li>
+      <li><a class="card card--hover path-card reveal reveal-d3" href="/services/hearing-aid-repair/"><span class="icon-chip">{{icon wrench}}</span><h3>I already wear one</h3><p>Repair, cleaning, fine-tuning or an upgrade to a newer model.</p><span class="link-arrow">Repair and service {{icon arrow}}</span></a></li>
+    </ul>
+  </div>
+</section>
+
 <!-- Pain points (demo design) -->
 <section class="pain-points" aria-labelledby="signs-h">
   <div class="section-inner text-center">
     <div class="section-label reveal">— Recognise Any of These? —</div>
-    <h2 id="signs-h" class="title-sans reveal reveal-d1">Are You Facing These Hearing Problems?</h2>
+    <h2 id="signs-h" class="section-title reveal reveal-d1">Are you facing these hearing problems?</h2>
     <ul class="pain-grid">
       <li class="pain-card card reveal"><span class="icon-chip pain-icon">{{icon tv}}</span><h3>TV Volume Always Too High</h3><p>You keep raising the volume while others say it's already loud.</p></li>
       <li class="pain-card card reveal reveal-d1"><span class="icon-chip pain-icon">{{icon phone}}</span><h3>Difficulty Hearing on Phone Calls</h3><p>Conversations on calls feel muffled or you miss words constantly.</p></li>
@@ -72,97 +95,24 @@
       <p class="conversion-text">If yes, it's time to get your hearing checked.</p>
       <a href="/book-appointment/" class="btn-dark" data-book>Book Your Free Hearing Test: No Cost, No Obligation</a>
     </div>
+    <p class="pain-selfcheck reveal"><a class="link-arrow" href="/hearing-test-online/">Not sure yet? Take the free 2-minute self-check {{icon arrow}}</a></p>
   </div>
 </section>
 
-<!-- Brand ticker (demo design, decorative) -->
-<div class="brand-ticker" aria-hidden="true">
-  <div class="brand-ticker-inner">
-    {{> brand-ticker-set}}{{> brand-ticker-set}}{{> brand-ticker-set}}
-  </div>
-</div>
-
-<!-- Trust strip (demo design) -->
-<section class="trust-strip" aria-label="Soundrich Hearing in numbers">
-  <ul class="section-inner trust-grid-inner">
-    <li class="trust-card card reveal"><div class="tc-icon">{{icon check}}</div><div><p class="tc-num">{{site.stats.satisfaction}}</p><p class="tc-label">Client Satisfaction Rate</p></div></li>
-    <li class="trust-card card reveal reveal-d1"><div class="tc-icon">{{icon user}}</div><div><p class="tc-num">{{site.stats.clients}}</p><p class="tc-label">Happy Clients</p></div></li>
-    <li class="trust-card card reveal reveal-d2"><div class="tc-icon">{{icon pin}}</div><div><p class="tc-num">{{site.stats.centres}}</p><p class="tc-label">Centre Locations</p></div></li>
-  </ul>
-</section>
-
-<!-- About (demo design, live-site content) -->
-<section class="about-section" id="about" aria-labelledby="about-h">
-  <div class="about-grid">
-    <div class="about-content reveal">
-      <div class="section-label">About Soundrich</div>
-      <h2 id="about-h" class="title-sans">Soundrich Hearing – Your Trusted Hearing Partner</h2>
-      <p class="about-p">We believe that everyone should hear well to live well. We offer hearing aids from some of the best global brands, and our advice is given after careful medical considerations, not commercial ones.</p>
-      <p class="about-p">All our clinics follow high service standards and give personalised service: you will be greeted within a minute of your arrival.</p>
-      <ul class="about-list">
-        <li><span aria-hidden="true">✔</span> Free telephonic counselling</li>
-        <li><span aria-hidden="true">✔</span> Free 7-day introductory trial before you buy</li>
-        <li><span aria-hidden="true">✔</span> Lifelong after-sales service and support</li>
-      </ul>
-      <a href="/about/" class="btn-teal">Learn More About Us →</a>
-    </div>
-    <figure class="about-visual reveal reveal-d1">
-      {{img consultation|Couple discussing hearing aid options with a hearing care professional|sizes=(min-width: 992px) 560px, 92vw}}
-      <figcaption>Unhurried consultations, explained in plain language</figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- Why choose us (demo design) -->
-<section class="why-us" aria-labelledby="why-h">
-  <div class="section-inner">
-    <div class="why-us-grid">
-      <div class="why-left reveal">
-        <div class="section-label">Why Soundrich</div>
-        <h2 id="why-h" class="title-sans">Why Choose Soundrich Hearing?</h2>
-        <ul class="animated-check-list">
-          <li><span class="check-dot" aria-hidden="true">✔</span> {{site.stats.clients}} Happy Clients</li>
-          <li><span class="check-dot" aria-hidden="true">✔</span> Home Visits for Hearing Tests</li>
-          <li><span class="check-dot" aria-hidden="true">✔</span> Free Hearing Test</li>
-          <li><span class="check-dot" aria-hidden="true">✔</span> EMI from 6 to 24 Months</li>
-          <li><span class="check-dot" aria-hidden="true">✔</span> Latest Technology Hearing Aids</li>
-          <li><span class="check-dot" aria-hidden="true">✔</span> Expert Audiologist Support</li>
-        </ul>
-        <a href="/services/" class="link-arrow">Explore Our Services {{icon arrow}}</a>
-      </div>
-      <ul class="why-cards-grid reveal reveal-d1">
-        <li class="card why-card"><span class="icon-chip">{{icon clock}}</span><strong>Free 7-Day Trial</strong><span>Risk-free experience</span></li>
-        <li class="card why-card"><span class="icon-chip">{{icon home}}</span><strong>Home Visit Service</strong><span>Convenience first</span></li>
-        <li class="card why-card"><span class="icon-chip">{{icon wrench}}</span><strong>Lifelong After-Sales</strong><span>Dedicated support</span></li>
-        <li class="card why-card"><span class="icon-chip">{{icon user}}</span><strong>Expert Audiologists</strong><span>Personalised care</span></li>
-        <li class="card why-card"><span class="icon-chip">{{icon globe}}</span><strong>6 Global Brands</strong><span>Premium selection</span></li>
-        <li class="card why-card"><span class="icon-chip">{{icon wallet}}</span><strong>Easy EMI (6–24 mo)</strong><span>Flexible payments</span></li>
-      </ul>
-    </div>
-    <div class="why-banner reveal reveal-d2">
-      {{img ear-examination|Audiologist examining a patient's ear before a hearing test|sizes=(min-width: 1200px) 1140px, 100vw}}
-      <p class="why-banner-text">Expert care. Trusted by {{site.stats.clients}} clients.</p>
-    </div>
-  </div>
-</section>
-
-<!-- Services (demo unified cards, now real links) -->
-<section class="services" id="services" aria-labelledby="services-h">
+<!-- How it works: the whole journey on one screen, with the risk removed at every step -->
+<section class="home-steps" aria-labelledby="how-h">
   <div class="section-inner">
     <div class="section-header text-center reveal">
-      <span class="section-label">Clinical Services</span>
-      <h2 id="services-h" class="section-title">Comprehensive Audiology Solutions</h2>
-      <p class="section-sub">From detailed hearing tests to hearing aid trials and home visits, our audiologists provide complete end-to-end care.</p>
+      <span class="section-label">How It Works</span>
+      <h2 id="how-h" class="section-title">How does it work at Soundrich Hearing?</h2>
     </div>
-    <ul class="services-grid">
-      <li><a class="unified-card reveal" href="/services/hearing-test/#pta">{{img consultation|Patient couple at a hearing consultation|sizes=(min-width: 992px) 360px, (min-width: 640px) 50vw, 100vw,class=uc-img}}<div class="uc-body"><hr class="uc-divider"><h3 class="uc-title">Pure Tone Audiometry (PTA)</h3><div class="uc-sub">Diagnostic Evaluation</div><p class="uc-bs">The basic hearing test that identifies the degree and type of hearing loss, using air and bone conduction.</p></div></a></li>
-      <li><a class="unified-card reveal reveal-d1" href="/services/hearing-test/#tympanometry">{{img tympanometry|Tympanometry middle-ear test being performed|sizes=(min-width: 992px) 360px, (min-width: 640px) 50vw, 100vw,class=uc-img}}<div class="uc-body"><hr class="uc-divider"><h3 class="uc-title">Tympanometry</h3><div class="uc-sub">Middle Ear Analysis</div><p class="uc-bs">A middle-ear test for ear heaviness or blockage, to check for fluid, infection or eardrum issues.</p></div></a></li>
-      <li><a class="unified-card reveal reveal-d2" href="/services/hearing-test/#oae">{{img oae-test|Newborn baby during an OAE hearing screening|sizes=(min-width: 992px) 360px, (min-width: 640px) 50vw, 100vw,class=uc-img}}<div class="uc-body"><hr class="uc-divider"><h3 class="uc-title">Oto Acoustic Emissions (OAE)</h3><div class="uc-sub">Newborn Screening</div><p class="uc-bs">A painless pass/fail test of the inner ear's outer hair cells, used for newborn hearing screening.</p></div></a></li>
-      <li><a class="unified-card reveal" href="/services/hearing-test/#bera">{{img bera-test|Infant with electrodes during a BERA hearing test|sizes=(min-width: 992px) 360px, (min-width: 640px) 50vw, 100vw,class=uc-img}}<div class="uc-body"><hr class="uc-divider"><h3 class="uc-title">BERA / ABR Test</h3><div class="uc-sub">Objective Test for Children</div><p class="uc-bs">Evaluates hearing in children and anyone unable to respond to a standard audiometry test.</p></div></a></li>
-      <li><a class="unified-card reveal reveal-d1" href="/services/hearing-aid-trial/">{{img hearing-aid-styles|Range of hearing aid styles from invisible to behind-the-ear|sizes=(min-width: 992px) 360px, (min-width: 640px) 50vw, 100vw,class=uc-img}}<div class="uc-body"><hr class="uc-divider"><h3 class="uc-title">Hearing Aid Trials</h3><div class="uc-sub">Try Before You Buy</div><p class="uc-bs">A free 7-day introductory trial so you can hear the difference in daily life before deciding.</p></div></a></li>
-      <li><a class="unified-card reveal reveal-d2" href="/services/home-visit/">{{img hearing-aid-fitting|Audiologist fitting a hearing aid for an older patient|sizes=(min-width: 992px) 360px, (min-width: 640px) 50vw, 100vw,class=uc-img}}<div class="uc-body"><hr class="uc-divider"><h3 class="uc-title">Home Visit Facility</h3><div class="uc-sub">Convenient Care</div><p class="uc-bs">Hearing tests and hearing aid trials at home, ideal for senior citizens.</p></div></a></li>
-    </ul>
-    <p class="text-center mt-6"><a class="link-arrow" href="/services/">See All Services {{icon arrow}}</a></p>
+    <div class="answer answer--center reveal"><p>Book a free 20–30 minute hearing test at a centre or at home. Your audiologist explains the results in plain language and, if a hearing aid will help, recommends one you can try free for 7 days. If you decide to buy, you get fitting, follow-up adjustments and lifelong after-sales support, with EMI from 6 to 24 months.</p></div>
+    <ol class="steps home-steps-list">
+      <li class="step reveal"><h3>Free hearing test</h3><p>20–30 minutes, at a centre or at home.</p></li>
+      <li class="step reveal reveal-d1"><h3>Clear results</h3><p>Explained in plain language. No obligation.</p></li>
+      <li class="step reveal reveal-d2"><h3>Free 7-day trial</h3><p>Try the recommended hearing aid in daily life.</p></li>
+      <li class="step reveal reveal-d3"><h3>Fitting and care</h3><p>Fine-tuning, service and EMI from 6 to 24 months.</p></li>
+    </ol>
   </div>
 </section>
 
@@ -181,7 +131,7 @@
         <div class="product-hero-badge">{{icon shield}}<span>Free 7-Day Home Trial</span></div>
       </div>
       <ul class="product-hero-stats">
-        <li class="phi-stat"><span class="phi-num">{{site.stats.clients}}</span><span class="phi-label">Happy Clients</span></li>
+        <li class="phi-stat"><span class="phi-num">Free</span><span class="phi-label">Hearing Test</span></li>
         <li class="phi-divider" aria-hidden="true"></li>
         <li class="phi-stat"><span class="phi-num">6</span><span class="phi-label">Global Brands</span></li>
         <li class="phi-divider" aria-hidden="true"></li>
@@ -214,31 +164,12 @@
   </div>
 </section>
 
-<!-- Brands (demo brand boxes, now linked) -->
-<section class="brands" aria-labelledby="brands-h">
-  <div class="section-inner">
-    <div class="section-header text-center reveal">
-      <span class="section-label">Brands We Offer</span>
-      <h2 id="brands-h" class="section-title">World's Best Hearing Aid Brands</h2>
-    </div>
-    <ul class="brands-grid reveal reveal-d1">
-      <li><a class="brand-box" href="/hearing-aids/brands/signia/"><div class="brand-logo-wrap">{{img brand-signia|Signia|sizes=120px}}</div><h3 class="brand-name">Signia</h3><span class="brand-country">Germany</span><p class="brand-info">German technology with the widest price range, from basic digital to premium rechargeable models.</p></a></li>
-      <li><a class="brand-box" href="/hearing-aids/brands/phonak/"><div class="brand-logo-wrap">{{img brand-phonak|Phonak|sizes=120px}}</div><h3 class="brand-name">Phonak</h3><span class="brand-country">Switzerland</span><p class="brand-info">Swiss technology with powerful sound processing and strong Bluetooth connectivity.</p></a></li>
-      <li><a class="brand-box" href="/hearing-aids/brands/oticon/"><div class="brand-logo-wrap">{{img brand-oticon|Oticon|sizes=120px}}</div><h3 class="brand-name">Oticon</h3><span class="brand-country">Denmark</span><p class="brand-info">BrainHearing™ technology focused on how the brain processes sound, for natural listening.</p></a></li>
-      <li><a class="brand-box" href="/hearing-aids/brands/resound/"><div class="brand-logo-wrap">{{img brand-resound|ReSound|sizes=120px}}</div><h3 class="brand-name">ReSound</h3><span class="brand-country">Denmark</span><p class="brand-info">Pioneers in direct audio streaming, with an organic hearing philosophy.</p></a></li>
-      <li><a class="brand-box" href="/hearing-aids/brands/widex/"><div class="brand-logo-wrap">{{img brand-widex|Widex|sizes=120px}}</div><h3 class="brand-name">Widex</h3><span class="brand-country">Denmark</span><p class="brand-info">Known for natural sound quality and solutions that help manage tinnitus.</p></a></li>
-      <li><a class="brand-box" href="/hearing-aids/brands/starkey/"><div class="brand-logo-wrap">{{img brand-starkey|Starkey|sizes=120px}}</div><h3 class="brand-name">Starkey</h3><span class="brand-country">USA</span><p class="brand-info">Evolv AI hearing aids with Bluetooth streaming, and custom-fit Picasso in-ear styles.</p></a></li>
-    </ul>
-    <p class="text-center mt-6"><a class="link-arrow" href="/hearing-aids/brands/">Compare all hearing aid brands {{icon arrow}}</a> &nbsp; <a class="link-arrow" href="/hearing-aids/">Types of hearing aids {{icon arrow}}</a></p>
-  </div>
-</section>
-
 <!-- Testimonials (demo design, genuine reviews from the live site) -->
 <section class="testimonials" aria-labelledby="stories-h">
   <div class="section-inner">
     <div class="section-header reveal">
       <span class="section-label">Patient Stories</span>
-      <h2 id="stories-h" class="section-title">Don't Just Take Our Word For It</h2>
+      <h2 id="stories-h" class="section-title">What do our patients say?</h2>
     </div>
     <ul class="test-grid">
       <li class="test-card reveal">
@@ -260,6 +191,79 @@
         <div class="test-profile"><span class="test-avatar" aria-hidden="true">HS</span><div class="test-meta"><p class="test-name">Harshit Sultania</p><p class="test-role">Dwarka · Signia</p></div></div>
       </li>
     </ul>
+    <p class="text-center mt-6"><a class="link-arrow" href="{{site.googleMapsProfile}}" target="_blank" rel="noopener">Read more reviews on Google {{icon arrow}}</a></p>
+  </div>
+</section>
+
+<!-- Why choose us (demo design) -->
+<section class="why-us" aria-labelledby="why-h">
+  <div class="section-inner">
+    <div class="why-us-grid">
+      <div class="why-left reveal">
+        <div class="section-label">Why Soundrich</div>
+        <h2 id="why-h" class="section-title">Why choose Soundrich Hearing?</h2>
+        <ul class="animated-check-list">
+          <li><span class="check-dot" aria-hidden="true">✔</span> Advice based on your hearing, not on sales</li>
+          <li><span class="check-dot" aria-hidden="true">✔</span> Home Visits for Hearing Tests</li>
+          <li><span class="check-dot" aria-hidden="true">✔</span> Free Hearing Test</li>
+          <li><span class="check-dot" aria-hidden="true">✔</span> EMI from 6 to 24 Months</li>
+          <li><span class="check-dot" aria-hidden="true">✔</span> Latest Technology Hearing Aids</li>
+          <li><span class="check-dot" aria-hidden="true">✔</span> Expert Audiologist Support</li>
+        </ul>
+        <a href="/about/" class="link-arrow">About Soundrich Hearing {{icon arrow}}</a>
+      </div>
+      <ul class="why-cards-grid reveal reveal-d1">
+        <li class="card why-card"><span class="icon-chip">{{icon clock}}</span><strong>Free 7-Day Trial</strong><span>Risk-free experience</span></li>
+        <li class="card why-card"><span class="icon-chip">{{icon home}}</span><strong>Home Visit Service</strong><span>Convenience first</span></li>
+        <li class="card why-card"><span class="icon-chip">{{icon wrench}}</span><strong>Lifelong After-Sales</strong><span>Dedicated support</span></li>
+        <li class="card why-card"><span class="icon-chip">{{icon user}}</span><strong>Expert Audiologists</strong><span>Personalised care</span></li>
+        <li class="card why-card"><span class="icon-chip">{{icon globe}}</span><strong>6 Global Brands</strong><span>Premium selection</span></li>
+        <li class="card why-card"><span class="icon-chip">{{icon wallet}}</span><strong>Easy EMI (6–24 mo)</strong><span>Flexible payments</span></li>
+      </ul>
+    </div>
+    <div class="why-banner reveal reveal-d2">
+      {{img ear-examination|Audiologist examining a patient's ear before a hearing test|sizes=(min-width: 1200px) 1140px, 100vw}}
+      <p class="why-banner-text">Unhurried care, explained in plain language.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Services (demo unified cards, now real links) -->
+<section class="services" id="services" aria-labelledby="services-h">
+  <div class="section-inner">
+    <div class="section-header text-center reveal">
+      <span class="section-label">Our Services</span>
+      <h2 id="services-h" class="section-title">What can we help you with?</h2>
+      <p class="section-sub">From detailed hearing tests to hearing aid trials and home visits, our audiologists provide complete end-to-end care.</p>
+    </div>
+    <ul class="services-grid">
+      <li><a class="unified-card reveal" href="/services/hearing-test/#pta">{{img consultation|Patient couple at a hearing consultation|sizes=(min-width: 992px) 360px, (min-width: 640px) 50vw, 100vw,class=uc-img}}<div class="uc-body"><hr class="uc-divider"><h3 class="uc-title">Hearing test</h3><div class="uc-sub">Pure tone audiometry (PTA)</div><p class="uc-bs">The basic hearing test that identifies the degree and type of hearing loss, using air and bone conduction.</p></div></a></li>
+      <li><a class="unified-card reveal reveal-d1" href="/services/hearing-test/#tympanometry">{{img tympanometry|Tympanometry middle-ear test being performed|sizes=(min-width: 992px) 360px, (min-width: 640px) 50vw, 100vw,class=uc-img}}<div class="uc-body"><hr class="uc-divider"><h3 class="uc-title">Blocked or heavy ear</h3><div class="uc-sub">Tympanometry</div><p class="uc-bs">A middle-ear test for ear heaviness or blockage, to check for fluid, infection or eardrum issues.</p></div></a></li>
+      <li><a class="unified-card reveal reveal-d2" href="/services/hearing-test/#oae">{{img oae-test|Newborn baby during an OAE hearing screening|sizes=(min-width: 992px) 360px, (min-width: 640px) 50vw, 100vw,class=uc-img}}<div class="uc-body"><hr class="uc-divider"><h3 class="uc-title">Newborn hearing screening</h3><div class="uc-sub">OAE test</div><p class="uc-bs">A painless pass/fail test of the inner ear's outer hair cells, used for newborn hearing screening.</p></div></a></li>
+      <li><a class="unified-card reveal" href="/services/hearing-test/#bera">{{img bera-test|Infant with electrodes during a BERA hearing test|sizes=(min-width: 992px) 360px, (min-width: 640px) 50vw, 100vw,class=uc-img}}<div class="uc-body"><hr class="uc-divider"><h3 class="uc-title">Hearing test for children</h3><div class="uc-sub">BERA / ABR test</div><p class="uc-bs">Evaluates hearing in children and anyone unable to respond to a standard audiometry test.</p></div></a></li>
+      <li><a class="unified-card reveal reveal-d1" href="/services/hearing-aid-trial/">{{img hearing-aid-styles|Range of hearing aid styles from invisible to behind-the-ear|sizes=(min-width: 992px) 360px, (min-width: 640px) 50vw, 100vw,class=uc-img}}<div class="uc-body"><hr class="uc-divider"><h3 class="uc-title">Free hearing aid trial</h3><div class="uc-sub">Try before you buy</div><p class="uc-bs">A free 7-day introductory trial so you can hear the difference in daily life before deciding.</p></div></a></li>
+      <li><a class="unified-card reveal reveal-d2" href="/services/home-visit/">{{img hearing-aid-fitting|Audiologist fitting a hearing aid for an older patient|sizes=(min-width: 992px) 360px, (min-width: 640px) 50vw, 100vw,class=uc-img}}<div class="uc-body"><hr class="uc-divider"><h3 class="uc-title">Home visits</h3><div class="uc-sub">Free in Delhi NCR</div><p class="uc-bs">Hearing tests and hearing aid trials at home, ideal for senior citizens.</p></div></a></li>
+    </ul>
+    <p class="text-center mt-6"><a class="link-arrow" href="/services/">See All Services {{icon arrow}}</a></p>
+  </div>
+</section>
+
+<!-- Brands (demo brand boxes, now linked) -->
+<section class="brands" aria-labelledby="brands-h">
+  <div class="section-inner">
+    <div class="section-header text-center reveal">
+      <span class="section-label">Brands We Offer</span>
+      <h2 id="brands-h" class="section-title">Which hearing aid brands do we fit?</h2>
+    </div>
+    <ul class="brands-grid reveal reveal-d1">
+      <li><a class="brand-box" href="/hearing-aids/brands/signia/"><div class="brand-logo-wrap">{{img brand-signia|Signia|sizes=120px}}</div><h3 class="brand-name">Signia</h3><span class="brand-country">Germany</span><p class="brand-info">German technology with the widest price range, from basic digital to premium rechargeable models.</p></a></li>
+      <li><a class="brand-box" href="/hearing-aids/brands/phonak/"><div class="brand-logo-wrap">{{img brand-phonak|Phonak|sizes=120px}}</div><h3 class="brand-name">Phonak</h3><span class="brand-country">Switzerland</span><p class="brand-info">Swiss technology with powerful sound processing and strong Bluetooth connectivity.</p></a></li>
+      <li><a class="brand-box" href="/hearing-aids/brands/oticon/"><div class="brand-logo-wrap">{{img brand-oticon|Oticon|sizes=120px}}</div><h3 class="brand-name">Oticon</h3><span class="brand-country">Denmark</span><p class="brand-info">BrainHearing™ technology focused on how the brain processes sound, for natural listening.</p></a></li>
+      <li><a class="brand-box" href="/hearing-aids/brands/resound/"><div class="brand-logo-wrap">{{img brand-resound|ReSound|sizes=120px}}</div><h3 class="brand-name">ReSound</h3><span class="brand-country">Denmark</span><p class="brand-info">Pioneers in direct audio streaming, with an organic hearing philosophy.</p></a></li>
+      <li><a class="brand-box" href="/hearing-aids/brands/widex/"><div class="brand-logo-wrap">{{img brand-widex|Widex|sizes=120px}}</div><h3 class="brand-name">Widex</h3><span class="brand-country">Denmark</span><p class="brand-info">Known for natural sound quality and solutions that help manage tinnitus.</p></a></li>
+      <li><a class="brand-box" href="/hearing-aids/brands/starkey/"><div class="brand-logo-wrap">{{img brand-starkey|Starkey|sizes=120px}}</div><h3 class="brand-name">Starkey</h3><span class="brand-country">USA</span><p class="brand-info">Evolv AI hearing aids with Bluetooth streaming, and custom-fit Picasso in-ear styles.</p></a></li>
+    </ul>
+    <p class="text-center mt-6"><a class="link-arrow" href="/hearing-aids/brands/">Compare all hearing aid brands {{icon arrow}}</a> &nbsp; <a class="link-arrow" href="/hearing-aids/">Types of hearing aids {{icon arrow}}</a></p>
   </div>
 </section>
 
@@ -268,11 +272,23 @@
   <div class="section-inner">
     <div class="section-header reveal">
       <span class="section-label">Find Us</span>
-      <h2 id="clinics-h" class="section-title">Our Hearing Centres</h2>
+      <h2 id="clinics-h" class="section-title">Where are our hearing centres?</h2>
       <p class="section-sub">Two main centres in Delhi, at Dwarka and Uttam Nagar, plus tie-up centres in Noida, Varanasi, Ahmedabad and Patna. Every centre is open {{hours}}. Home visits are available.</p>
     </div>
     {{clinic-cards}}
     <p class="text-center mt-6"><a class="link-arrow" href="/contact/">Contact a Centre {{icon arrow}}</a></p>
+  </div>
+</section>
+
+<!-- Guides: fresh, expert content and internal links into the blog -->
+<section class="home-guides" aria-labelledby="guides-h">
+  <div class="section-inner">
+    <div class="section-header text-center reveal">
+      <span class="section-label">Hearing Care Guides</span>
+      <h2 id="guides-h" class="section-title">Learn before you decide</h2>
+    </div>
+    {{blog-cards 3}}
+    <p class="text-center mt-6"><a class="link-arrow" href="/blog/">All hearing care guides {{icon arrow}}</a></p>
   </div>
 </section>
 
