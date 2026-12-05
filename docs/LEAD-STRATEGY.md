@@ -45,12 +45,12 @@ Someone in Model Town searching "hearing aid near me" sees three things:
 
 An outsider can only buy #2. We should win all three.
 
-1. **A verified Google Business Profile for every real centre**, including tie-up centres, at their real staffed address with signage. Only real premises qualify: a fake or virtual address gets the profile suspended. This is the single biggest lever for "near me" in each area.
+1. **Verified Google Business Profiles for Dwarka and Uttam Nagar**, fully filled in: categories, hours, photos, services, the website link with UTM tags (so profile leads are counted), the booking link and weekly posts. Only real premises qualify, and a fake or virtual address gets the profile suspended. **Tie-up centres get no profile of their own** (owner's decision, 2026-12-06). Their leads come in through our website, ads and phone number, and the owner passes each one on personally. That keeps every lead, and the commission, with Soundrich.
 2. **A campaign per centre with a radius around it** (for example 6–8 km), plus a +20–40% bid adjustment on the inner 3 km. Keywords: `hearing aid <area>`, `hearing aid near <area>`, `hearing test <area>`, plus the generic near-me terms. The ad text names the area and the centre ("Hearing aid centre near Model Town").
 3. **Location assets** linked to each centre's profile, so the ad shows the address and distance. An aggregator can't show a local address.
 4. **An area page per locality we serve**, with real local facts: nearest centre, home-visit coverage, directions. We have six; add more only where we serve with a centre or home visits. Thin copy-paste "doorway" pages get demoted, so each must have unique, useful content.
 5. **Speed to lead.** Most clinic leads are won by whoever calls first. Target: **callback within 5 minutes** during open hours, a WhatsApp auto-reply outside them, and missed calls returned the same hour. This is hear.com's real advantage; match it.
-6. **Route the lead to the nearest centre.** The booking form now asks for **area or pincode** (built, below). Staff send the lead to the nearest centre or tie-up centre the same hour.
+6. **Route the lead to the nearest centre.** The booking form asks for **area or pincode**. The lead sheet suggests the region from it (Delhi, Noida, Gurugram, Ghaziabad, Faridabad, the tie-up cities, or "outside NCR"). The owner then picks "Centre assigned", including a tie-up centre, and hands the lead over the same hour.
 
 ## 4. People who come to Delhi from other states
 
@@ -61,7 +61,7 @@ Many patients from UP, Bihar, Uttarakhand, Haryana, Punjab, Rajasthan, J&K and M
   - Use only keywords that **contain "delhi"** (or Dwarka/Uttam Nagar), so we pay only for people planning a Delhi visit.
   - Ad text: "Visiting Delhi? Plan your hearing test and fitting in one trip". **Needs owner confirmation** that a test, trial and fitting can be done in one visit or on consecutive days.
 - **Landing page `/lp/visit-delhi/`:** how to reach us (Dwarka is next to IGI Airport and on the Blue Line metro), what happens in one visit, what to bring, WhatsApp to plan the date. Build it once the owner confirms the one-visit process.
-- **Tie-up cities (Varanasi, Patna, Ahmedabad):** catch these leads **at home** with small local campaigns, once each centre has a verified profile and a confirmed phone route. Hindi ads and Hindi landing pages for UP and Bihar.
+- **Tie-up cities (Varanasi, Patna, Ahmedabad, Noida):** catch these leads **at home** with small local campaigns. They use our number, website and landing pages; there are no separate profiles. The owner passes each lead to the tie-up centre. Use Hindi ads and Hindi landing pages for UP and Bihar.
 
 ## 5. Premium customers first: the value-based system
 
@@ -74,17 +74,35 @@ Ad click (gclid) → website form (Lead ID + gclid saved to the clinic's Google 
    → Google Ads bids on "Maximise conversion value" and learns which searches, areas, times and devices buy premium
 ```
 
-**Built today (live on the site):**
-- **New form fields:** "Your area or pincode" and "Hearing aid budget" (Basic / Mid-range / Premium, using our published price bands). Both are optional and appear in the WhatsApp message.
-- **`lead_tier`** (budget band only) goes to GA4/GTM with `generate_lead`. No name, phone, area or health details are sent to analytics.
-- **Lead sheet hook:**
-  - When the owner connects a Google Sheet, every form lead is saved there **before** WhatsApp opens, so leads are never lost. Each row gets a **Lead ID**, also shown in the WhatsApp message so the chat and the row can be matched, plus the click IDs and UTM tags.
-  - `tools/lead-sheet.gs` is the sheet script. It optionally emails the clinic for each lead (marking PREMIUM), and `exportAdsConversions()` builds the Google Ads offline-conversion upload.
-- **Setup (owner's Google account, 10 minutes):**
-  1. Create a Google Sheet.
-  2. Go to Extensions → Apps Script, paste `tools/lead-sheet.gs` and set `NOTIFY` to the clinic email.
-  3. Deploy → New deployment → Web app: execute as *Me*, access *Anyone*. Copy the `/exec` URL.
-  4. Put the URL in `src/data/site.json` → `leadWebhook`, then build and push. The security policy and page attribute switch on automatically.
+### The lead engine (built)
+
+**On the website (`assets/js/main.js`):**
+- **Booking form:** asks for area or pincode and a budget band (Basic / Mid-range / Premium, from our published prices). The full lead is saved to the clinic sheet **before** WhatsApp opens, so it is never lost. A **Lead ID** goes in both the WhatsApp message and the sheet row.
+- **WhatsApp and call taps from ad visitors:** a row is saved with a Lead ID, the time and the ad click ID only (no number, no health details). The WhatsApp message carries the same Lead ID, so when that chat leads to a sale, the sale can be credited to the exact ad click. Most leads come by WhatsApp and phone, not the form, so this covers the biggest channel. Organic visitors' taps are not logged.
+- **Analytics:** `generate_lead` carries `lead_tier` plus a starting **value** per band: Basic ₹1,000, Not sure ₹1,500, Mid ₹2,500, Premium ₹6,000. Google Ads can then bid for premium leads from day 1, before any sale is uploaded. These are bidding weights, not prices; tune them in `main.js` once the sheet shows real results.
+
+**In the lead sheet (`tools/lead-sheet.gs`):**
+
+| Step | What happens |
+|---|---|
+| Score | Budget (Premium 40, Mid 25, Not sure 15, Basic 10), plus need (trial, fitting or price 20; test 10), plus form 20 or tap 10, plus home visit 5, plus came from an ad 5 |
+| Priority | **HOT** (70+), **WARM** (45+) or **NORMAL**, colour-coded. Newest lead on top. |
+| Region | Suggested from the pincode or place name: Delhi, Noida, Gurugram, Ghaziabad, Faridabad, Varanasi, Patna, Ahmedabad, or "outside NCR (travelling?)" |
+| Duplicates | The same mobile within 7 days is marked Duplicate, pointing to the first Lead ID |
+| Alert | An email for each form lead, with "HOT lead" in the subject when it is HOT |
+| Speed check | Every 10 minutes (Mon–Sat 10–6): any form lead still "New" after 10 minutes triggers a reminder email |
+| Timings | Changing Status stamps "First contact" and "Minutes to contact". Booked, Visited or Sold stamps "Booked at". Entering a sale value stamps "Sale date" and sets Sold. |
+| Google Ads | Every Monday at 9 the "Ads upload" tab is rebuilt. "Appointment booked (offline)" comes from Booked at, and "Hearing aid sale (offline)" from the sale value. Upload it in Google Ads → Goals → Uploads. |
+| Protection | Only accepts the website's own format, 120 rows per 10 minutes at most, formula-safe text |
+
+**The staff routine (this is what beats hear.com):**
+1. Phone open, email alerts on. **Call HOT leads first, within 5 minutes.**
+2. After every call, set **Status**. The sheet times your speed.
+3. For tie-up areas, pick **Centre assigned** and pass the lead on the same hour.
+4. When someone buys, type the **Sale value**.
+5. Monday: download the "Ads upload" tab as CSV and upload it to Google Ads (5 minutes).
+
+**Setup:** the sheet is created in the clinic's Google account; Claude does this in the browser with the owner signed in. Paste the script, run `setup()`, deploy as a web app (execute as *Me*, access *Anyone*), then put the `/exec` URL in `src/data/site.json` → `leadWebhook`, build and push. The security policy and the privacy-policy wording switch on automatically.
 - **Policy notes:**
   - Use **gclid-only offline import**. Google's customer-data rules list purchases of medical devices as sensitive, so **don't** use Enhanced Conversions with hashed phone or email for these sales, and never use Customer Match.
   - Keep health details (the "Need" column) inside the clinic's sheet only.
@@ -102,7 +120,7 @@ Ad click (gclid) → website form (Lead ID + gclid saved to the clinic's Google 
 | 1–2 | Search: centre radius campaigns (Dwarka, Uttam Nagar) + Delhi NCR generic + brand ad groups; call assets; 5-minute callback rule | ★ assign a person to answer leads during open hours |
 | 3–4 | Area ad groups and pages for the top 5 localities by search-terms data; "Coming to Delhi" campaign | ★ confirm the one-visit process for travellers |
 | 5–8 | First sale-value uploads → switch to Maximise conversion value; household-income and location bid adjustments | ★ staff fill "Sale value" for every sale |
-| 8+ | Tie-up centre profiles + local campaigns; Performance Max with Google audience signals only (no customer lists) | ★ tie-up centres' real addresses, phones, signage |
+| 8+ | Tie-up city campaigns (leads come to us and are passed on); Performance Max with Google audience signals only (no customer lists) | ★ hand tie-up leads over the same hour |
 
 ## 7. What we will not do (protects the account)
 - No ad text implying a condition ("Are you…", "Can't hear?"), no cure or guarantee claims, no "best / No. 1" without proof.

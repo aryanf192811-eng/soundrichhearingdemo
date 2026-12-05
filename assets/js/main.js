@@ -34,15 +34,40 @@
     });
   }
 
+  /* ---------- Clinic lead sheet (only when site.json leadWebhook is set) ---------- */
+  // Lead ID: lets the clinic match a WhatsApp chat or call to its sheet row, and a later sale to the ad click
+  function newLeadId() { return 'SR-' + Date.now().toString(36).toUpperCase().slice(-5) + Math.random().toString(36).slice(2, 4).toUpperCase(); }
+  function sendLead(lead) {
+    lead.ts = new Date().toISOString();
+    lead.page = location.pathname;
+    ATTR_KEYS.forEach(function (k) { if (attr[k]) lead[k] = attr[k]; });
+    try {
+      var payload = JSON.stringify(lead);
+      if (!(navigator.sendBeacon && navigator.sendBeacon(LEAD_HOOK, new Blob([payload], { type: 'text/plain' }))))
+        fetch(LEAD_HOOK, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: payload });
+    } catch (err) { /* best-effort: the WhatsApp message or call still reaches the clinic */ }
+  }
+  var LEAD_VALUE = { unsure: 1500, basic: 1000, mid: 2500, premium: 6000 };
+  var fromAd = function () { return !!(attr.gclid || attr.gbraid || attr.wbraid || attr.fbclid || attr.utm_source); };
+
   /* ---------- Conversion tracking (call / WhatsApp / email clicks) ---------- */
   d.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
-    var href = a.getAttribute('href');
-    if (href.indexOf('tel:') === 0) track('call_click', { link_location: a.closest('header,footer,.action-bar,.cta-band') ? a.closest('header,footer,.action-bar,.cta-band').className.split(' ')[0] : 'content' });
-    else if (href.indexOf('https://wa.me/') === 0) track('whatsapp_click', { link_location: a.closest('header,footer,.action-bar,.cta-band') ? a.closest('header,footer,.action-bar,.cta-band').className.split(' ')[0] : 'content' });
+    var href = a.getAttribute('href'), where = a.closest('header,footer,.action-bar,.cta-band');
+    where = where ? where.className.split(' ')[0] : 'content';
+    var isCall = href.indexOf('tel:') === 0, isWa = href.indexOf('https://wa.me/') === 0;
+    // Ad visitors' WhatsApp/call taps get a Lead ID in the clinic sheet (time + ad click ID only: no name, number or health
+    // details), so a sale from that chat or call can be credited to the ad. (The booking form logs its own, fuller row.)
+    if (LEAD_HOOK && fromAd() && (isCall || isWa)) {
+      var id = newLeadId();
+      if (isWa) try { var u = new URL(a.href); u.searchParams.set('text', (u.searchParams.get('text') || '').replace(/ \[Lead ID: [\w-]+\]$/, '') + ' [Lead ID: ' + id + ']'); a.href = u.toString(); } catch (err) {}
+      sendLead({ id: id, type: isWa ? 'whatsapp' : 'call', where: where });
+    }
+    if (isCall) track('call_click', { link_location: where });
+    else if (isWa) track('whatsapp_click', { link_location: where });
     else if (href.indexOf('mailto:') === 0) track('email_click');
-  });
+  }, true);
 
   /* ---------- Header (demo markup): sticky shadow, hamburger + mobile menu ---------- */
   var navbar = d.querySelector('.navbar');
@@ -151,8 +176,7 @@
       var area = f.area ? tidy(f.area.value, 60) : '';
       var tier = f.budget ? f.budget.value : 'unsure';
       var budgetLabel = f.budget && tier !== 'unsure' ? f.budget.options[f.budget.selectedIndex].text : '';
-      // Lead ID: lets the clinic match this WhatsApp chat to the row in its lead sheet (and a later sale to the ad click)
-      var leadId = LEAD_HOOK ? 'SR-' + Date.now().toString(36).toUpperCase().slice(-5) + Math.random().toString(36).slice(2, 4).toUpperCase() : '';
+      var leadId = LEAD_HOOK ? newLeadId() : '';
       var msg = 'Hello Soundrich Hearing, I would like to book an appointment.\n' +
         'Name: ' + tidy(f.name.value, 60) + '\n' +
         'Mobile: ' + mobile(f.phone.value).replace(/(\d{5})(\d{5})/, '$1 $2') + '\n' +
@@ -166,19 +190,14 @@
       var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
       // The lead is saved to the clinic's own sheet first, so it is never lost if WhatsApp is not sent.
       // This goes only to the clinic's endpoint (never to analytics); click IDs let a sale be credited to the ad.
-      if (LEAD_HOOK) {
-        var lead = { id: leadId, ts: new Date().toISOString(), name: tidy(f.name.value, 60), phone: mobile(f.phone.value), area: area,
-          visit: f.where.value, when: f.when ? f.when.value : '', need: f.need.value, budget: tier, note: note, page: location.pathname };
-        ATTR_KEYS.forEach(function (k) { if (attr[k]) lead[k] = attr[k]; });
-        try {
-          var payload = JSON.stringify(lead);
-          if (!(navigator.sendBeacon && navigator.sendBeacon(LEAD_HOOK, new Blob([payload], { type: 'text/plain' }))))
-            fetch(LEAD_HOOK, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: payload });
-        } catch (err) { /* the WhatsApp message still carries every detail */ }
-      }
+      if (LEAD_HOOK) sendLead({ id: leadId, type: 'form', name: tidy(f.name.value, 60), phone: mobile(f.phone.value), area: area,
+        visit: f.where.value, when: f.when ? f.when.value : '', need: f.need.value, budget: tier, note: note });
       // privacy: never send the name, number, area or the stated health need to analytics.
       // The chosen centre and the budget band are not health data: they show where demand is and which leads are premium.
-      track('generate_lead', { lead_type: 'booking_form', centre: String(f.where.value || '').toLowerCase().replace(/[^a-z ]/g, '').trim().replace(/ +/g, '_'), lead_tier: tier });
+      // value: a starting bid weight per budget band (INR) so Google Ads favours premium leads before real sale values are
+      // uploaded; tune it once the sheet shows what each band actually buys.
+      track('generate_lead', { lead_type: 'booking_form', centre: String(f.where.value || '').toLowerCase().replace(/[^a-z ]/g, '').trim().replace(/ +/g, '_'),
+        lead_tier: tier, value: LEAD_VALUE[tier] || LEAD_VALUE.unsure, currency: 'INR' });
       // open without the 'noopener' feature (it makes open() return null), then cut the opener link
       var win = w.open(url, '_blank');
       if (win) win.opener = null; else location.href = url;

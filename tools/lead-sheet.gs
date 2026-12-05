@@ -1,53 +1,199 @@
 /**
- * Soundrich Hearing: lead sheet (Google Apps Script). Paste into Extensions → Apps Script of a Google Sheet
- * owned by the clinic. Setup steps: docs/LEAD-STRATEGY.md §5.
+ * Soundrich Hearing: lead sheet (Google Apps Script). Lives in Extensions → Apps Script of the clinic's Google Sheet.
+ * Setup and daily use: docs/LEAD-STRATEGY.md §5. After pasting, run setup() once from the editor.
  *
- * Every booking-form submission on the website lands here as a row, even if the visitor never presses Send in WhatsApp.
- * Staff fill in Status / Centre assigned / Sale value. exportAdsConversions() then builds the
- * Google Ads offline-conversion sheet (click ID + time + value only: no name, phone or health details leave this file).
+ * What it does
+ *  - doPost: every website lead lands here as a row before WhatsApp opens: booking-form leads (full details) and,
+ *    for visitors who came from an ad, WhatsApp/call taps (Lead ID + time + ad click ID only).
+ *  - Scores each lead (budget band, what they need, lead type), marks HOT / WARM / NORMAL, suggests the region
+ *    from the pincode or area, and flags repeat enquiries from the same mobile.
+ *  - Emails the clinic for each form lead (HOT in the subject) and again if a form lead is still "New" after 10 minutes
+ *    in opening hours: speed to call is what wins the lead.
+ *  - Stamps "First contact" and "Booked at" when staff change Status, and "Sale date" when they enter a sale value.
+ *  - exportAdsConversions (weekly): builds the Google Ads offline-conversion upload (ad click ID, time, value only:
+ *    no name, phone or health details leave this sheet).
  */
-const LEADS = 'Leads';
-const NOTIFY = ''; // optional: clinic email that gets an alert for every lead, e.g. 'info@soundrichhearing.com'
-const HEAD = ['Lead ID', 'Received', 'Name', 'Mobile', 'Area / pincode', 'Visit', 'Best time', 'Need', 'Budget', 'Note', 'Page',
-  'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'gclid', 'gbraid', 'wbraid', 'fbclid',
-  'Status', 'Centre assigned', 'Sale value (INR)', 'Sale date'];
+const NOTIFY = ''; // clinic email for lead alerts, e.g. 'info@soundrichhearing.com'. Empty = no emails.
+const REMIND_AFTER_MIN = 10; // remind if a form lead is still "New" after this many minutes (opening hours only)
+const TZ = 'Asia/Calcutta';
+const LEADS = 'Leads', UPLOAD = 'Ads upload';
+const HEAD = ['Lead ID', 'Received', 'Priority', 'Score', 'Type', 'Region (suggested)', 'Name', 'Mobile', 'Area / pincode', 'Visit',
+  'Best time', 'Need', 'Budget', 'Note', 'Page', 'From', 'Status', 'Centre assigned', 'First contact', 'Minutes to contact',
+  'Booked at', 'Sale value (INR)', 'Sale date', 'Staff notes',
+  'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'gclid', 'gbraid', 'wbraid', 'fbclid', 'Reminded'];
+const STATUSES = ['New', 'Tapped WhatsApp/Call', 'Called - no answer', 'Contacted', 'Booked', 'Visited', 'Sold', 'Not interested', 'Wrong number', 'Duplicate', 'Spam'];
+const C = Object.fromEntries(HEAD.map((h, i) => [h, i + 1])); // column numbers
 
+/* ---------------- Receive a lead from the website ---------------- */
 function doPost(e) {
+  let d;
+  try { d = JSON.parse(e.postData.contents); } catch (err) { return out_('bad'); }
+  // only accept what the website sends: protects the sheet from junk posted to the public URL
+  if (!/^SR-[A-Z0-9]{7}$/.test(String(d.id)) || ['form', 'whatsapp', 'call'].indexOf(d.type) < 0) return out_('bad');
+  if (d.type === 'form' && !/^[6-9]\d{9}$/.test(String(d.phone))) return out_('bad');
+  const cache = CacheService.getScriptCache();
+  const n = Number(cache.get('rate') || 0);
+  if (n > 120) return out_('busy'); // more than 120 leads in 10 minutes is an attack, not demand
+  cache.put('rate', String(n + 1), 600);
+  if (cache.get(d.id)) return out_('ok'); // the same lead sent twice
+  cache.put(d.id, '1', 3600);
+
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    const d = JSON.parse(e.postData.contents);
-    const clean = (v, n) => String(v || '').replace(/^[=+\-@]/, "'$&").slice(0, n || 200); // no spreadsheet formulas from the web
-    const sh = sheet_();
-    sh.appendRow([clean(d.id, 20), new Date(), clean(d.name, 60), clean(d.phone, 15), clean(d.area, 60), clean(d.visit), clean(d.when),
-      clean(d.need), clean(d.budget, 10), clean(d.note, 300), clean(d.page), clean(d.utm_source), clean(d.utm_medium), clean(d.utm_campaign),
-      clean(d.utm_term), clean(d.gclid), clean(d.gbraid), clean(d.wbraid), clean(d.fbclid), 'New', '', '', '']);
-    if (NOTIFY) MailApp.sendEmail(NOTIFY, 'New website lead ' + clean(d.id, 20) + (d.budget === 'premium' ? ' (PREMIUM)' : ''),
-      [d.name, d.phone, d.area, d.visit, d.need, 'Budget: ' + d.budget, d.note].filter(Boolean).join('\n'));
+    const sh = sheet_(), now = new Date();
+    const s = score_(d), region = region_(d.area), dup = d.type === 'form' ? findRecent_(sh, d.phone) : '';
+    const from = d.gclid || d.gbraid || d.wbraid ? 'Google Ads' : d.fbclid ? 'Meta Ads' : d.utm_source ? cl_(d.utm_source, 40) : 'Website';
+    const status = dup ? 'Duplicate' : d.type === 'form' ? 'New' : 'Tapped WhatsApp/Call';
+    const row = HEAD.map(() => '');
+    const set = (h, v) => { row[C[h] - 1] = v; };
+    set('Lead ID', cl_(d.id, 12)); set('Received', now); set('Priority', s.label); set('Score', s.score);
+    set('Type', d.type === 'form' ? 'Booking form' : d.type === 'whatsapp' ? 'WhatsApp tap' : 'Call tap');
+    set('Region (suggested)', region); set('Name', cl_(d.name, 60)); set('Mobile', d.phone ? "'" + cl_(d.phone, 10) : '');
+    set('Area / pincode', cl_(d.area, 60)); set('Visit', cl_(d.visit, 40)); set('Best time', cl_(d.when, 40));
+    set('Need', cl_(d.need, 60)); set('Budget', cl_(d.budget, 10)); set('Note', cl_(d.note, 300)); set('Page', cl_(d.page || d.where, 120));
+    set('From', from); set('Status', status); set('Staff notes', dup ? 'Same mobile as ' + dup : '');
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'gclid', 'gbraid', 'wbraid', 'fbclid'].forEach((k) => set(k, cl_(d[k], 200)));
+    sh.insertRowAfter(1); // newest lead on top
+    sh.getRange(2, 1, 1, HEAD.length).setValues([row]);
+    if (NOTIFY && d.type === 'form' && !dup) {
+      MailApp.sendEmail(NOTIFY, (s.label === 'HOT' ? 'HOT lead ' : 'New lead ') + d.id + ': call within 5 minutes',
+        ['Priority: ' + s.label + ' (' + s.score + ')', 'Name: ' + d.name, 'Mobile: ' + d.phone, 'Area: ' + (d.area || '-') + (region ? ' (' + region + ')' : ''),
+          'Visit: ' + d.visit, 'Need: ' + d.need, 'Budget: ' + (d.budget || '-'), 'Best time: ' + (d.when || '-'), 'Note: ' + (d.note || '-'), 'From: ' + from,
+          '', SpreadsheetApp.getActive().getUrl()].join('\n'));
+    }
   } finally { lock.releaseLock(); }
-  return ContentService.createTextOutput('ok');
+  return out_('ok');
+}
+
+function out_(t) { return ContentService.createTextOutput(t); }
+// plain text only, length-capped, and never a spreadsheet formula
+function cl_(v, n) { return String(v == null ? '' : v).replace(/[\u0000-\u001f]/g, ' ').trim().replace(/^[=+\-@]/, "'$&").slice(0, n || 200); }
+
+/* Priority: who to call first. Budget says how much the sale may be worth; need says how close they are to buying. */
+function score_(d) {
+  let s = { premium: 40, mid: 25, unsure: 15, basic: 10 }[d.budget] || 0;
+  const need = String(d.need || '');
+  s += /trial|fitting/i.test(need) ? 20 : /price|quote/i.test(need) ? 20 : /hearing test/i.test(need) ? 10 : /child/i.test(need) ? 10 : /service/i.test(need) ? 0 : 5;
+  s += d.type === 'form' ? 20 : 10;
+  if (/home visit/i.test(d.visit || '')) s += 5; // usually an older parent: family decides, often higher budgets
+  if (d.gclid || d.gbraid || d.wbraid || d.fbclid) s += 5;
+  return { score: s, label: s >= 70 ? 'HOT' : s >= 45 ? 'WARM' : 'NORMAL' };
+}
+
+/* Region from the pincode (or place name) the visitor typed. A suggestion only: staff choose the centre. */
+function region_(area) {
+  const a = String(area || ''), pin = (a.match(/\b(\d{6})\b/) || [])[1];
+  if (pin) {
+    const p3 = pin.slice(0, 3), p4 = pin.slice(0, 4);
+    if (p3 === '110') return 'Delhi';
+    if (p4 === '1220' || p4 === '1221') return 'Gurugram';
+    if (p4 === '2013') return 'Noida / Greater Noida';
+    if (p4 === '2010' || p4 === '2011') return 'Ghaziabad';
+    if (p4 === '1210' || p4 === '1211') return 'Faridabad';
+    if (p3 === '221') return 'Varanasi';
+    if (p3 === '800' || p3 === '801') return 'Patna';
+    if (p3 === '380' || p3 === '382') return 'Ahmedabad';
+    return 'Outside NCR (travelling?)';
+  }
+  const names = [[/dwarka|uttam nagar|janakpuri|palam|najafgarh|vikaspuri|delhi/i, 'Delhi'], [/gurgaon|gurugram/i, 'Gurugram'],
+    [/noida/i, 'Noida / Greater Noida'], [/ghaziabad|indirapuram/i, 'Ghaziabad'], [/faridabad/i, 'Faridabad'],
+    [/varanasi|banaras/i, 'Varanasi'], [/patna/i, 'Patna'], [/ahmedabad/i, 'Ahmedabad']];
+  for (const [re, name] of names) if (re.test(a)) return name;
+  return a ? '?' : '';
+}
+
+/* Same mobile in the last 7 days → the Lead ID of that row */
+function findRecent_(sh, phone) {
+  const last = Math.min(sh.getLastRow(), 500);
+  if (last < 2) return '';
+  const rows = sh.getRange(2, 1, last - 1, C['Mobile']).getValues(), week = Date.now() - 7 * 864e5;
+  for (const r of rows) if (String(r[C['Mobile'] - 1]).replace(/\D/g, '').slice(-10) === phone && new Date(r[C['Received'] - 1]).getTime() > week) return r[0];
+  return '';
+}
+
+/* ---------------- Staff edits: stamp times automatically ---------------- */
+function onEdit(e) {
+  const r = e.range, sh = r.getSheet();
+  if (sh.getName() !== LEADS || r.getRow() < 2 || r.getNumRows() > 1) return;
+  const row = r.getRow(), get = (h) => sh.getRange(row, C[h]), now = new Date();
+  if (r.getColumn() === C['Status']) {
+    const v = String(e.value || '');
+    if (v && v !== 'New' && v !== 'Tapped WhatsApp/Call' && !get('First contact').getValue()) {
+      get('First contact').setValue(now);
+      const mins = Math.round((now - new Date(get('Received').getValue())) / 60000);
+      get('Minutes to contact').setValue(mins);
+    }
+    if (/Booked|Visited|Sold/.test(v) && !get('Booked at').getValue()) get('Booked at').setValue(now);
+  }
+  if (r.getColumn() === C['Sale value (INR)'] && Number(e.value) > 0) {
+    if (!get('Sale date').getValue()) get('Sale date').setValue(now);
+    if (get('Status').getValue() !== 'Sold') get('Status').setValue('Sold');
+    if (!get('Booked at').getValue()) get('Booked at').setValue(now);
+  }
+}
+
+/* ---------------- Every 10 minutes: chase form leads nobody has called ---------------- */
+function remindUncalled() {
+  if (!NOTIFY) return;
+  const now = new Date(), day = Number(Utilities.formatDate(now, TZ, 'u')), hr = Number(Utilities.formatDate(now, TZ, 'H'));
+  if (day === 7 || hr < 10 || hr >= 18) return; // Mon–Sat 10:00–18:00 IST
+  const sh = sheet_(), last = Math.min(sh.getLastRow(), 300);
+  if (last < 2) return;
+  const rows = sh.getRange(2, 1, last - 1, HEAD.length).getValues(), late = [];
+  rows.forEach((r, i) => {
+    const age = (now - new Date(r[C['Received'] - 1])) / 60000;
+    if (r[C['Status'] - 1] === 'New' && !r[C['Reminded'] - 1] && age >= REMIND_AFTER_MIN && age < 24 * 60) {
+      late.push(r[C['Priority'] - 1] + ' ' + r[0] + ': ' + r[C['Name'] - 1] + ' ' + String(r[C['Mobile'] - 1]).replace(/^'/, '') + ' (' + Math.round(age) + ' min waiting)');
+      sh.getRange(i + 2, C['Reminded']).setValue(now);
+    }
+  });
+  if (late.length) MailApp.sendEmail(NOTIFY, late.length + ' lead(s) not called yet', late.join('\n') + '\n\nSet Status after calling.\n' + SpreadsheetApp.getActive().getUrl());
+}
+
+/* ---------------- Weekly: Google Ads offline conversions ---------------- */
+// In Google Ads create two "Import → Other data sources or CRMs → Track conversions from clicks" actions named exactly
+// "Appointment booked (offline)" and "Hearing aid sale (offline)". Download the "Ads upload" tab as CSV and upload it in
+// Goals → Uploads (or schedule it from this sheet). Google accepts clicks up to 90 days old.
+function exportAdsConversions() {
+  const sh = sheet_(), last = sh.getLastRow();
+  const out = [['Parameters:TimeZone=' + TZ, '', '', '', ''], ['Google Click ID', 'Conversion Name', 'Conversion Time', 'Conversion Value', 'Conversion Currency']];
+  if (last >= 2) sh.getRange(2, 1, last - 1, HEAD.length).getValues().forEach((r) => {
+    const gclid = r[C['gclid'] - 1];
+    if (!gclid) return;
+    const fmt = (t) => Utilities.formatDate(new Date(t), TZ, 'yyyy-MM-dd HH:mm:ss');
+    if (r[C['Booked at'] - 1]) out.push([gclid, 'Appointment booked (offline)', fmt(r[C['Booked at'] - 1]), '', 'INR']);
+    const value = Number(r[C['Sale value (INR)'] - 1]);
+    if (value > 0) out.push([gclid, 'Hearing aid sale (offline)', fmt(r[C['Sale date'] - 1] || r[C['Received'] - 1]), value, 'INR']);
+  });
+  const ss = SpreadsheetApp.getActive(), tab = ss.getSheetByName(UPLOAD) || ss.insertSheet(UPLOAD);
+  tab.clear();
+  tab.getRange(1, 1, out.length, 5).setNumberFormat('@').setValues(out);
+}
+
+/* ---------------- One-time setup: run from the editor ---------------- */
+function setup() {
+  const sh = sheet_();
+  sh.getRange(1, 1, 1, HEAD.length).setValues([HEAD]).setFontWeight('bold').setBackground('#0f5257').setFontColor('#ffffff');
+  sh.setFrozenRows(1); sh.setFrozenColumns(3);
+  const body = (h) => sh.getRange(2, C[h], sh.getMaxRows() - 1, 1);
+  body('Status').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(STATUSES, true).build());
+  body('Centre assigned').setDataValidation(SpreadsheetApp.newDataValidation()
+    .requireValueInList(['Dwarka', 'Uttam Nagar', 'Home visit', 'Noida (tie-up)', 'Varanasi (tie-up)', 'Ahmedabad (tie-up)', 'Patna (tie-up)', 'Other'], true).build());
+  body('Received').setNumberFormat('dd MMM yyyy, HH:mm'); body('First contact').setNumberFormat('dd MMM, HH:mm');
+  body('Booked at').setNumberFormat('dd MMM, HH:mm'); body('Sale date').setNumberFormat('dd MMM yyyy'); body('Reminded').setNumberFormat('dd MMM, HH:mm');
+  body('Sale value (INR)').setNumberFormat('₹#,##0');
+  const pr = body('Priority'), rule = (t, bg) => SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo(t).setBackground(bg).setRanges([pr]).build();
+  sh.setConditionalFormatRules([rule('HOT', '#f8c9c4'), rule('WARM', '#fde9b8'), rule('NORMAL', '#e6f2f1')]);
+  sh.hideColumns(C['utm_source'], 9); // click IDs and Reminded: needed by the script, not by staff
+  ScriptApp.getProjectTriggers().forEach((t) => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('remindUncalled').timeBased().everyMinutes(10).create();
+  ScriptApp.newTrigger('exportAdsConversions').timeBased().onWeekDay(ScriptApp.WeekDay.MONDAY).atHour(9).create();
 }
 
 function sheet_() {
   const ss = SpreadsheetApp.getActive();
   let sh = ss.getSheetByName(LEADS);
-  if (!sh) { sh = ss.insertSheet(LEADS); sh.appendRow(HEAD); sh.setFrozenRows(1); }
+  if (!sh) { sh = ss.insertSheet(LEADS, 0); sh.getRange(1, 1, 1, HEAD.length).setValues([HEAD]); sh.setFrozenRows(1); }
   return sh;
-}
-
-/** Run from the editor (or a weekly trigger): writes sales from Google Ads clicks to the "Ads upload" tab.
- *  Download that tab as CSV and upload in Google Ads → Goals → Conversions → Uploads. */
-function exportAdsConversions() {
-  const rows = sheet_().getDataRange().getValues();
-  const h = rows.shift(), col = (n) => h.indexOf(n);
-  const out = [['Parameters:TimeZone=Asia/Calcutta'], ['Google Click ID', 'Conversion Name', 'Conversion Time', 'Conversion Value', 'Conversion Currency']];
-  rows.forEach((r) => {
-    const gclid = r[col('gclid')], value = Number(r[col('Sale value (INR)')]), when = r[col('Sale date')] || r[col('Received')];
-    if (!gclid || !(value > 0)) return;
-    out.push([gclid, 'Hearing aid sale', Utilities.formatDate(new Date(when), 'Asia/Calcutta', 'yyyy-MM-dd HH:mm:ss'), value, 'INR']);
-  });
-  const ss = SpreadsheetApp.getActive();
-  const tab = ss.getSheetByName('Ads upload') || ss.insertSheet('Ads upload');
-  tab.clear();
-  out.forEach((r) => tab.appendRow(r));
 }

@@ -32,6 +32,39 @@ test.describe('booking form', () => {
     const text = new URL(await lastOpened(page)).searchParams.get('text');
     expect(text).toContain('[Lead ID: ' + lead.id + ']');
     expect(text).not.toContain('TESTCLICK123'); // click IDs never go into WhatsApp
+    expect(lead.type).toBe('form');
+    // the lead value for bidding follows the budget band
+    expect(await dataLayer(page)).toMatch(/"lead_tier":"mid","value":2500,"currency":"INR"/);
+  });
+
+  test('ad visitors tapping WhatsApp get a Lead ID row (click ID only, no PII); organic visitors are not logged', async ({ page }) => {
+    const HOOK = 'https://script.google.com/macros/s/TEST123/exec';
+    await prepare(page);
+    await page.route('http://localhost:8080/hearing-aids/**', async (route) => {
+      const res = await route.fetch();
+      const html = (await res.text()).replace('<body data-wa=', `<body data-lead="${HOOK}" data-wa=`);
+      const csp = res.headers()['content-security-policy'] || '';
+      await route.fulfill({ response: res, body: html, headers: { ...res.headers(), 'content-security-policy': csp.replace("connect-src 'self'", "connect-src 'self' https://script.google.com") } });
+    });
+    const sent = [];
+    await page.route(HOOK, (route) => { sent.push(route.request().postData()); route.fulfill({ status: 200, body: 'ok' }); });
+    await page.goto('/hearing-aids/');
+    const wa = page.locator('main a[href^="https://wa.me/"]').first();
+    await wa.evaluate((a) => a.addEventListener('click', (e) => e.preventDefault()));
+    await wa.click();
+    await page.waitForTimeout(500);
+    expect(sent).toHaveLength(0); // no ad click: nothing logged
+    await page.goto('/hearing-aids/?gclid=ADCLICK9');
+    const wa2 = page.locator('main a[href^="https://wa.me/"]').first();
+    await wa2.evaluate((a) => a.addEventListener('click', (e) => e.preventDefault()));
+    await wa2.click();
+    await expect.poll(() => sent.length, { timeout: 5000 }).toBe(1);
+    const lead = JSON.parse(sent[0]);
+    expect(lead).toMatchObject({ type: 'whatsapp', gclid: 'ADCLICK9', page: '/hearing-aids/' });
+    expect(Object.keys(lead)).not.toContain('phone');
+    const text = new URL(await wa2.getAttribute('href')).searchParams.get('text');
+    expect(text).toContain('[Lead ID: ' + lead.id + ']');
+    expect(text).not.toContain('ADCLICK9');
   });
 
   test('rejects empty, bad names and bad numbers', async ({ page }) => {

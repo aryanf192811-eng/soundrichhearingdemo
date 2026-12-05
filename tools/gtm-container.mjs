@@ -4,12 +4,12 @@ import { writeFileSync } from 'node:fs';
 const GA4 = 'G-Z4EGN154RW';
 const T = (key, value) => ({ type: 'TEMPLATE', key, value });
 const dlv = (id, name) => ({ variableId: String(id), name: 'DLV - ' + name, type: 'v', parameter: [{ type: 'INTEGER', key: 'dataLayerVersion', value: '2' }, { type: 'BOOLEAN', key: 'setDefaultValue', value: 'false' }, T('name', name)] });
-const params = ['page_path', 'link_location', 'lead_type', 'centre', 'lead_tier'];
+const params = ['page_path', 'link_location', 'lead_type', 'centre', 'lead_tier', 'value', 'currency'];
 const variable = params.map((p, i) => dlv(10 + i, p));
 const events = [
   ['call_click', ['page_path', 'link_location']],
   ['whatsapp_click', ['page_path', 'link_location']],
-  ['generate_lead', ['page_path', 'lead_type', 'centre', 'lead_tier']],
+  ['generate_lead', ['page_path', 'lead_type', 'centre', 'lead_tier', 'value', 'currency']],
   ['email_click', ['page_path']],
   ['quiz_complete', ['page_path']],
 ];
