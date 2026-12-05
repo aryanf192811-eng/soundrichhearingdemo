@@ -68,6 +68,23 @@
   - The script refuses to ping until the key file is live on soundrichhearing.com.
 - **Search Console and Bing verification:** prefer DNS for Google and "import from GSC" for Bing. If meta tags are needed, set `verification.google` or `verification.bing` in `site.json`; they are rendered on the home page only.
 
+## Quality and security (Dec 2026 audit fixes)
+- **`npm test`:** 113 Playwright + axe tests. Run `npm run build` first; the tests start the server themselves if it isn't running.
+  - Every page returns 200 with no console errors or CSP violations. The production CSP from `vercel.json` is applied locally.
+  - Call and WhatsApp links are well formed.
+  - Booking-form validation and the WhatsApp message it builds.
+  - Quiz scoring and the WhatsApp handoff.
+  - Analytics events carry no personal or health data.
+  - The mobile menu, FAQ keyboard access and the skip link.
+  - axe checks on 18 templates.
+  - Consent: run `SR_GTM_ID=GTM-TEST123 npm run build && npx playwright test consent`, then rebuild normally.
+- **Headers:**
+  - a Content-Security-Policy with a hash-pinned inline script. GTM hosts are added only when `gtmId` is set.
+  - `X-Robots-Tag: noindex` on `*.vercel.app`, so the preview never competes with the real domain.
+  - HSTS, nosniff, frame and referrer policies, and Permissions-Policy.
+- **Privacy:** `quiz_complete` and `generate_lead` send no score, answers, name, number or health need. UTM labels are sanitised before they go into WhatsApp messages.
+- **Trust claims:** only verifiable facts are shown: 6 centres in 5 cities, 6 brands, free home visits and a 20–30 minute test. The 10,000+ clients and 99.9% satisfaction figures stay off the site until the owner confirms them.
+
 ## Scores (Lighthouse mobile, local, `--throttling.cpuSlowdownMultiplier=2`)
 - **All indexable pages checked:** 100 / 100 / 100 / 100. That covers the blog hub and articles, new keyword pages, brand pages and home.
 - **`/lp/` pages:** Performance, Accessibility and Best Practices 100. SEO is 69 by design, because `noindex` fails Lighthouse's "is crawlable" audit.
@@ -86,7 +103,7 @@
 - GTM container ID, Google Ads conversion IDs and labels, GA4 ID, and optionally the Meta Pixel ID.
 - Domain access: DNS for Vercel and Search Console verification.
 - BERA and ASSR fees: publish them or not.
-- Confirm 10,000+ clients, 99.9% satisfaction and 10+ locations.
+- Confirm 10,000+ clients and 99.9% satisfaction (hidden until confirmed).
 - Audiologist names, qualifications and RCI numbers, for a visible "Reviewed by" line and `reviewedBy` schema.
 - Tie-up centres: their own phone numbers, or the main number?
 - Google Business Profile, Justdial and Practo links, to add to `sameAs` once verified.
@@ -107,4 +124,4 @@
 2. Once the IDs arrive: set `gtmId`, configure the GA4 and Ads conversion tags in GTM on the dataLayer events above, and test in GTM preview.
 3. Add the "Reviewed by" audiologist line and schema when credentials arrive.
 4. More keyword pages from `research/competitor-seo-analysis.md` §3: PTA, BERA, OAE, tympanometry, speech therapy and an FAQ page. Also more brand comparisons, such as Signia vs Oticon and ReSound vs Phonak.
-5. A Playwright and axe test suite (`npm test` has no tests yet).
+5. Owner items from the audit: written permission for each testimonial, audiologist names and RCI numbers, SPF/DKIM/DMARC on the domain's email, and a professional security review if patient data is ever stored on a server.

@@ -1,0 +1,165 @@
+/* ==========================================================================
+   05 — "Alive" layer: colourful icon chips, deeper boxing, app-like phones.
+   Loaded last. Theme unchanged (teal / gold / charcoal); colour comes from
+   a small accent family used only on icon chips and accents, never on text.
+   ========================================================================== */
+
+:root {
+  /* accent family: [light, dark] gradient stops */
+  --tone-teal-a: #2fd0de; --tone-teal-b: #0a7f8c;
+  --tone-gold-a: #f6d27a; --tone-gold-b: #c8921f;
+  --tone-coral-a: #ff9b8a; --tone-coral-b: #e2574a;
+  --tone-blue-a: #6fb6ff; --tone-blue-b: #1f6fd1;
+  --tone-violet-a: #b49cff; --tone-violet-b: #6b4fd8;
+  --tone-green-a: #5fdcb0; --tone-green-b: #12956b;
+  --card-border: rgba(14, 140, 153, 0.14);
+  --card-shadow: 0 1px 2px rgba(6, 78, 90, 0.05), 0 12px 28px -14px rgba(6, 78, 90, 0.28);
+  --card-shadow-hover: 0 2px 4px rgba(6, 78, 90, 0.06), 0 22px 40px -16px rgba(6, 78, 90, 0.34);
+  --gutter: 18px;
+}
+
+/* ---------- Colourful icon chips (duotone: gradient tile + white glyph + glow) ---------- */
+.icon-chip, .svc-icon {
+  --a: var(--tone-teal-a); --b: var(--tone-teal-b);
+  background: linear-gradient(140deg, var(--a), var(--b)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -2px 6px rgba(0, 0, 0, 0.12), 0 8px 18px -8px var(--b);
+  position: relative;
+  isolation: isolate;
+}
+/* a soft light spot gives the flat tile a second tone */
+.icon-chip::before, .svc-icon::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: -1;
+  background: radial-gradient(120% 90% at 20% 10%, rgba(255, 255, 255, 0.42), transparent 55%);
+}
+.icon-chip svg, .svc-icon svg, .card:hover .icon-chip svg, .svc-card:hover .svc-icon svg { fill: #fff !important; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.18)); }
+.card:hover .icon-chip, .svc-card:hover .svc-icon { transform: translateY(-2px) rotate(-4deg); }
+.icon-chip, .svc-icon { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* rotate tones by the position of the card that holds the chip (li.card, a.card in li, or div.card) */
+:nth-child(6n+1) > :is(.icon-chip, .svc-icon), li:nth-child(6n+1) > a > :is(.icon-chip, .svc-icon) { --a: var(--tone-teal-a); --b: var(--tone-teal-b); }
+:nth-child(6n+2) > :is(.icon-chip, .svc-icon), li:nth-child(6n+2) > a > :is(.icon-chip, .svc-icon) { --a: var(--tone-gold-a); --b: var(--tone-gold-b); }
+:nth-child(6n+3) > :is(.icon-chip, .svc-icon), li:nth-child(6n+3) > a > :is(.icon-chip, .svc-icon) { --a: var(--tone-coral-a); --b: var(--tone-coral-b); }
+:nth-child(6n+4) > :is(.icon-chip, .svc-icon), li:nth-child(6n+4) > a > :is(.icon-chip, .svc-icon) { --a: var(--tone-blue-a); --b: var(--tone-blue-b); }
+:nth-child(6n+5) > :is(.icon-chip, .svc-icon), li:nth-child(6n+5) > a > :is(.icon-chip, .svc-icon) { --a: var(--tone-violet-a); --b: var(--tone-violet-b); }
+:nth-child(6n) > :is(.icon-chip, .svc-icon), li:nth-child(6n) > a > :is(.icon-chip, .svc-icon) { --a: var(--tone-green-a); --b: var(--tone-green-b); }
+
+/* footer contact icons: small tinted tiles */
+.fci-icon { background: linear-gradient(140deg, rgba(47, 208, 222, 0.28), rgba(10, 127, 140, 0.32)) !important; border: 1px solid rgba(255, 255, 255, 0.08); }
+.fci-icon svg { fill: #7fe3ec !important; }
+
+/* ---------- Boxing: one card language everywhere ---------- */
+.card, .svc-card, .pcv2, .test-card, .clinic-card, .faq-item {
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+}
+.card:hover, .svc-card:hover, .clinic-card:hover { box-shadow: var(--card-shadow-hover); border-color: rgba(14, 140, 153, 0.26); }
+/* a hairline highlight on top of every card: reads as glass, not as a flat box */
+.card, .svc-card { background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 40%); }
+.answer { box-shadow: 0 10px 26px -18px rgba(6, 78, 90, 0.45); }
+.table-wrap { border: 1px solid var(--card-border); box-shadow: var(--card-shadow); border-radius: var(--box-r); }
+
+/* press feedback (touch): quick scale, no hover dependency */
+@media (hover: none) {
+  a.card:active, .svc-card:active, .btn:active, .btn-gold:active, .btn-ghost-white:active, .action-bar a:active { transform: scale(0.97); transition-duration: 0.08s; }
+}
+a, button, summary { -webkit-tap-highlight-color: rgba(14, 140, 153, 0.12); }
+
+/* ==========================================================================
+   Phones (≤767px): full-width content, relaxed 2×2 grids, app feel
+   ========================================================================== */
+@media (max-width: 767px) {
+  /* the demo stacks 30px of .section-inner padding on top of section padding:
+     on a 360px phone that left 124px-wide cards. One gutter instead. */
+  .section-inner { padding-left: 0 !important; padding-right: 0 !important; }
+  .container { padding-left: var(--gutter); padding-right: var(--gutter); }
+  .home-paths, .home-steps, .home-guides, .pain-points, .why-us, .services, .pricing, .testimonials, .brands, .locations, .faq, .cta-band {
+    padding-left: var(--gutter) !important; padding-right: var(--gutter) !important;
+  }
+  :root { --sec-pad: 52px; }
+
+  /* section rhythm: tighter heads, readable sizes */
+  .section-title { font-size: clamp(1.6rem, 6.6vw, 2rem); line-height: 1.18; }
+  .section-header, .section-head { margin-bottom: 26px !important; }
+  .answer { padding: 18px 18px 18px 20px; }
+  .answer p { font-size: 0.98rem; line-height: 1.6; }
+
+  /* 2×2 grids: wider tiles, even padding, readable copy */
+  .path-grid, .home-steps-list, .pain-points .pain-grid, .why-us .why-cards-grid { gap: 12px !important; }
+  .path-card, .pain-points .pain-card, .home-steps-list .step, .why-us .why-card { padding: 18px 16px !important; border-radius: 20px; }
+  .path-card h3 { font-size: 1.16rem; }
+  .path-card p, .pain-points .pain-card p, .home-steps-list .step p { font-size: 0.88rem !important; line-height: 1.5; }
+  .pain-points .pain-card h3, .home-steps-list .step h3 { font-size: 1rem !important; line-height: 1.3; }
+  .icon-chip { width: 44px !important; height: 44px !important; border-radius: 14px; margin-bottom: 12px !important; }
+  .icon-chip svg { width: 22px; height: 22px; }
+
+  /* swipe rows (app pattern): prices and reviews scroll sideways with a peek of the next card */
+  .pricing-grid, .test-grid, #services .services-grid, #locations .locations-grid {
+    display: flex !important; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+    margin-inline: calc(var(--gutter) * -1); padding: 6px var(--gutter) 20px;
+    scrollbar-width: none;
+  }
+  .pricing-grid::-webkit-scrollbar, .test-grid::-webkit-scrollbar, #services .services-grid::-webkit-scrollbar, #locations .locations-grid::-webkit-scrollbar { display: none; }
+  .pricing-grid > *, .test-grid > *, #services .services-grid > *, #locations .locations-grid > * { flex: 0 0 84%; scroll-snap-align: start; }
+  /* brands: 2×2 tiles instead of six tall cards */
+  .brands-grid { grid-template-columns: 1fr 1fr !important; gap: 12px !important; }
+  .brands-grid > * { padding: 14px 12px !important; }
+  .brands-grid p { font-size: 0.82rem; line-height: 1.45; }
+  .swipe-hint { display: flex; }
+
+  /* inner pages: short card grids pair up, long ones stay single */
+  .grid-4 { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid-4 > li > .card, .grid-4 > .card { padding: 18px 16px; }
+  .grid-3, .grid-2 { gap: 14px; }
+  .card { padding: 22px 18px; }
+
+  /* bottom action bar: frosted, safe-area aware, larger targets */
+  .action-bar {
+    background: rgba(255, 255, 255, 0.92); backdrop-filter: saturate(1.6) blur(14px); -webkit-backdrop-filter: saturate(1.6) blur(14px);
+    border-top: 1px solid var(--card-border); box-shadow: 0 -10px 30px -18px rgba(6, 78, 90, 0.45);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  body { padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom)); }
+
+  /* ---------- Footer: compact, left-aligned, accordion groups ---------- */
+  footer .footer-grid { grid-template-columns: 1fr !important; gap: 0 !important; text-align: left; padding-bottom: 8px; }
+  footer .footer-col { text-align: left; align-items: flex-start; }
+  footer .footer-brand { padding-bottom: 22px; margin-bottom: 6px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+  footer .footer-brand p { font-size: 0.88rem; }
+  footer .footer-social { justify-content: flex-start; }
+  .footer-acc { border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+  .footer-acc > summary { width: 100%; display: flex; align-items: center; justify-content: space-between; min-height: 52px; cursor: pointer; list-style: none; }
+  .footer-acc > summary::-webkit-details-marker { display: none; }
+  .footer-acc > summary .footer-h { margin: 0 !important; font-size: 0.8rem; }
+  .footer-acc > summary::after {
+    content: ''; width: 9px; height: 9px; margin-right: 6px; border-right: 2px solid rgba(255, 255, 255, 0.6); border-bottom: 2px solid rgba(255, 255, 255, 0.6);
+    transform: rotate(45deg) translateY(-3px); transition: transform 0.25s;
+  }
+  .footer-acc[open] > summary::after { transform: rotate(-135deg) translate(-2px, -1px); }
+  .footer-acc ul { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 14px; padding: 0 0 16px; }
+  .footer-acc ul a { display: block; padding: 8px 0; font-size: 0.9rem; }
+  footer .footer-contact-col { padding-top: 22px; }
+  footer .fci { justify-content: flex-start; text-align: left; }
+  footer .footer-clinics-btn { width: 100%; justify-content: center; padding: 12px 16px; font-size: 0.85rem; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 10px; text-align: left; }
+}
+
+/* desktop: accordion groups are always open and behave like plain headings */
+@media (min-width: 768px) {
+  .footer-acc > summary { list-style: none; pointer-events: none; }
+  .footer-acc > summary::-webkit-details-marker { display: none; }
+  .swipe-hint { display: none; }
+}
+
+/* very small phones (≤359px): keep 2×2 but trim padding */
+@media (max-width: 359px) {
+  :root { --gutter: 14px; }
+  .path-card, .pain-points .pain-card, .home-steps-list .step, .why-us .why-card { padding: 16px 12px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card:hover .icon-chip, .svc-card:hover .svc-icon { transform: none; }
+}
+
+.swipe-hint { display: none; align-items: center; justify-content: center; gap: 6px; margin-top: 2px; font-size: 0.8rem; font-weight: 600; color: var(--teal-text); }
+.swipe-hint svg { width: 14px; height: 14px; fill: currentColor; }

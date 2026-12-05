@@ -63,6 +63,16 @@
     if (e.key === 'Escape' && menu && menu.classList.contains('open')) { setMenu(false); toggle.focus(); }
   });
 
+  /* ---------- Footer link groups: accordions on phones, always open on larger screens ---------- */
+  var phone = w.matchMedia('(max-width: 767px)');
+  var accs = d.querySelectorAll('.footer-acc');
+  function syncFooter() { for (var i = 0; i < accs.length; i++) accs[i].open = !phone.matches; }
+  if (accs.length) {
+    syncFooter();
+    if (phone.addEventListener) phone.addEventListener('change', syncFooter);
+    for (var j = 0; j < accs.length; j++) accs[j].addEventListener('toggle', function (e) { if (!phone.matches && !e.target.open) e.target.open = true; });
+  }
+
   /* ---------- Reveal on scroll (demo classes) ---------- */
   var reveals = d.querySelectorAll('.reveal');
   if ('IntersectionObserver' in w && !w.matchMedia('(prefers-reduced-motion: reduce)').matches) {

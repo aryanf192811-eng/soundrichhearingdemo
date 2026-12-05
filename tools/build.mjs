@@ -374,8 +374,8 @@ function footer(page) {
 <p>${site.name} provides hearing tests, hearing aid trials and fittings, home visits and lifelong after-sales support, with hearing aids from ${site.brands.join(', ')}.</p>
 <div class="footer-social">${soc.map(([n, u, d]) => `<a href="${u}" class="soc-btn" target="_blank" rel="noopener" aria-label="${n}">${svgRaw(d)}</a>`).join('')}</div>
 </div>
-${FOOTER_COLS.map(([h, links]) => `<div class="footer-col"><h2 class="footer-h">${h}</h2><ul>${links.map(([l, u]) => `<li><a href="${u}">${l}</a></li>`).join('')}</ul></div>`).join('')}
-<div class="footer-col">
+${FOOTER_COLS.map(([h, links]) => `<details class="footer-col footer-acc" open><summary><h2 class="footer-h">${h}</h2></summary><ul>${links.map(([l, u]) => `<li><a href="${u}">${l}</a></li>`).join('')}</ul></details>`).join('')}
+<div class="footer-col footer-contact-col">
 <h2 class="footer-h">Contact</h2>
 <div class="footer-contact-items">
 <div class="fci"><div class="fci-icon">${icon('pin', '')}</div><div class="fci-body"><span class="fci-val">${site.mainClinic.street}, ${site.mainClinic.locality}, ${site.mainClinic.city} – ${site.mainClinic.postalCode}</span></div></div>

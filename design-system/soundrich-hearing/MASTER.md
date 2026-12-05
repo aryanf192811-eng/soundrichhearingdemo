@@ -96,6 +96,17 @@ Global source of truth for every page in `/site`. Page-specific overrides live i
 - One CSS file (target <40 KB gzipped... ideally <20 KB) and one deferred JS file (<10 KB). Inline critical CSS only if measurements show a need.
 - Self-host fonts; no Google Fonts request chain.
 
+## 9. Alive layer and phones (`src/styles/05-alive.css`, Dec 2026)
+- **Icon chips:** gradient tile, white glyph and a soft glow. Tones rotate by card position: teal, gold, coral, blue, violet, green. Colour appears only on chips and accents, never on text.
+- **Cards:** one border token (`--card-border`) and two shadow tokens (`--card-shadow`, `--card-shadow-hover`) for every card, table, FAQ and answer box. On touch screens, cards press down to 0.97 scale.
+- **Phones (767px and below):**
+  - one gutter of 18px. The demo's extra `.section-inner` padding is removed.
+  - 2×2 grids for short tiles: paths, signs, steps, why-us, brands and `.grid-4`.
+  - swipe rows with scroll-snap and a peek of the next card, plus a `.swipe-hint`, for long photo cards: prices, reviews, services and centres.
+  - footer link groups are `<details class="footer-acc">` accordions. They stay open on larger screens, and the links stay in the HTML for crawlers.
+  - a frosted bottom action bar that respects the safe-area inset.
+- **Sources:** health pages list `"sources"` keys from `src/data/sources.json`. The build renders a Sources list and adds schema `citation`.
+
 ## Anti-patterns (rejected)
 
 Emoji icons · fake or stock-photo testimonials · `javascript:void(0)` links · hash-only navigation for content that deserves its own URL · facts that disagree between pages (hours, phone, prices) · white text on gold · blur on every card · content that exists only inside JS strings.
