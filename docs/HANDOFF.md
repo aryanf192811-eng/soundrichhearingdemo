@@ -7,7 +7,7 @@
 - **Local:** `npm run build`, then `npm run serve`, then http://localhost:8080.
 - **The repo root is the website.** Generated pages sit at the root; sources are in `src/`. The layout is in `CLAUDE.md` and the page-writing rules are in `docs/AUTHORING.md`.
 
-## Built: 54 pages
+## Built: 59 pages
 - **Home**, about, contact, book appointment, privacy, terms, 404.
 - **Hearing aids:**
   - types hub
@@ -33,6 +33,10 @@
   - tinnitus
 - **Clinics:** hub, Dwarka, Uttam Nagar, and the tie-up centres.
 - **Blog:** the hub (cards generated from pages with `"article": true`, plus BlogPosting schema) and eight guides that consolidate the old WordPress posts: care and cleaning, hearing aids vs cochlear implants, untreated hearing loss, getting used to hearing aids, hearing loss in one ear, how hearing aids work, online vs clinic, and mild hearing loss. Old posts 301 to the matching guide, or else to `/blog/`.
+- **Added Dec 2026 (round 2):**
+  - BERA test, OAE newborn screening, a FAQ hub (questions grouped with `{{faq 0-3}}` slices) and Signia vs Oticon.
+  - The first Hindi page, `/hi/hearing-aid-price/`. Pages take `"lang": "hi-IN"` and `"alternates": {"en-IN": "/path/"}`; the build adds the reverse hreflang to the English page plus x-default.
+- **Home page (restructured Dec 2026):** hero → brand ticker → "who is it for" pathways → signs + self-check → how it works → prices → reviews → why us → services → brands → centres → latest guides (`{{blog-cards 3}}`) → FAQ. The reasoning is in `docs/GROWTH-PLAN.md` §3.
 - **Campaign landing pages (`/lp/`):** `hearing-aids`, `free-hearing-test`, `home-visit`.
   - Any page under `/lp/` automatically gets `noindex`, the minimal header (logo plus Call), no breadcrumbs and a slim footer.
   - They are left out of the sitemap and `llms.txt`, and `robots.txt` disallows `/lp/` (AdsBot ignores that rule).
@@ -86,6 +90,9 @@
 - Audiologist names, qualifications and RCI numbers, for a visible "Reviewed by" line and `reviewedBy` schema.
 - Tie-up centres: their own phone numbers, or the main number?
 - Google Business Profile, Justdial and Practo links, to add to `sameAs` once verified.
+
+## Strategy
+`docs/GROWTH-PLAN.md` holds the prioritised growth plan (P0–P2), the reasoning behind the home page structure and the monthly KPIs.
 
 ## For the owner
 `docs/OFF-SITE-CHECKLIST.md` is a plain-language list of what only the owner can do:
