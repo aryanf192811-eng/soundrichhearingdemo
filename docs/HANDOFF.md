@@ -117,7 +117,10 @@
 - **Google Business Profiles:** Dwarka (4.9★, 184 reviews) and Uttam Nagar (4.9★, 45) exist, managed by another account (so…@gmail.com). The owner adds us as Manager. Site links them via `gbpUrl` (maps cid).
 
 - **Google Ads plan and policy rules:** see `docs/GOOGLE-ADS-PLAYBOOK.md` (health-policy limits, safe keywords and copy, campaign structure, day-1 checklist).
-- **Lead strategy (hear.com, local areas, outstation, premium):** `docs/LEAD-STRATEGY.md`. Booking form now asks area/pincode and budget band; `generate_lead` carries `lead_tier` (re-import `tools/gtm-container.json` into GTM, Merge). Optional lead sheet: set `leadWebhook` in site.json after deploying `tools/lead-sheet.gs` (privacy text switches automatically).
+- **Lead strategy (hear.com, local areas, outstation, premium):** `docs/LEAD-STRATEGY.md` (§5 is the lead engine and the staff routine).
+- **Accounts (owner, 2026-12-06):** the clinic's **main Google account** owns everything. The employee account is being removed from GTM/GA4 (transfer, same IDs). Never set up anything new under the employee account.
+- **Lead sheet: LIVE.** "Soundrich Hearing - Website Leads" (Google Sheet in the main account) with the Apps Script project "Soundrich Lead Engine" (code = `tools/lead-sheet.gs`), deployed as a web app; its `/exec` URL is `site.leadWebhook`. To change the script: edit `tools/lead-sheet.gs`, paste it into the Apps Script editor, then Deploy → Manage deployments → Edit → New version (keeps the URL). Run `setup()` after changing columns. Triggers: `remindUncalled` every 10 min, `exportAdsConversions` Mondays 9:00. Tests stub the sheet (`tests/helpers.mjs`), so test runs never write to it.
+- **GTM container needs re-import** (Merge, then Publish): adds `lead_tier`, `value` and `currency` to `generate_lead`.
 
 ## Still open (ask the owner)
 - Google Ads budget and billing; optionally the Meta Pixel ID.
