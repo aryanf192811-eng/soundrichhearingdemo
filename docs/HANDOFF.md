@@ -83,7 +83,7 @@
   - `X-Robots-Tag: noindex` on `*.vercel.app`, so the preview never competes with the real domain.
   - HSTS, nosniff, frame and referrer policies, and Permissions-Policy.
 - **Privacy:** `quiz_complete` and `generate_lead` send no score, answers, name, number or health need. UTM labels are sanitised before they go into WhatsApp messages.
-- **Trust claims:** only verifiable facts are shown: 6 centres in 5 cities, 6 brands, free home visits and a 20–30 minute test. The 10,000+ clients and 99.9% satisfaction figures stay off the site until the owner confirms them.
+- **Trust claims:** only verifiable facts are shown: 6 centres in 5 cities, 6 brands, free home visits and a 20–30 minute test. The owner confirmed 10,000+ clients and 99.9% satisfaction on 2026-12-05.
 
 ## Scores (Lighthouse mobile, local, `--throttling.cpuSlowdownMultiplier=2`)
 - **All indexable pages checked:** 100 / 100 / 100 / 100. That covers the blog hub and articles, new keyword pages, brand pages and home.
@@ -103,7 +103,7 @@
 - GTM container ID, Google Ads conversion IDs and labels, GA4 ID, and optionally the Meta Pixel ID.
 - Domain access: DNS for Vercel and Search Console verification.
 - BERA and ASSR fees: publish them or not.
-- Confirm 10,000+ clients and 99.9% satisfaction (hidden until confirmed).
+- 10,000+ clients and 99.9% satisfaction: confirmed 2026-12-05 and shown. "10+ locations" is still unconfirmed, so the site shows 6 centres.
 - Audiologist names, qualifications and RCI numbers, for a visible "Reviewed by" line and `reviewedBy` schema.
 - Tie-up centres: their own phone numbers, or the main number?
 - Google Business Profile, Justdial and Practo links, to add to `sameAs` once verified.

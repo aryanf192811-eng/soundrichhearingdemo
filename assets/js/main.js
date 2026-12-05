@@ -23,7 +23,7 @@
     var src = attr.utm_source || (attr.gclid || attr.gbraid || attr.wbraid ? 'google-ads' : attr.fbclid ? 'meta-ads' : '');
     if (!src) return '';
     // only short, plain campaign labels go into the WhatsApp text; click IDs (gclid etc.) never do
-    var clean = function (v) { return String(v || '').replace(/[^\w.-]/g, '').slice(0, 40); };
+    var clean = function (v) { return String(v || '').trim().replace(/\s+/g, '-').replace(/[^\w.-]/g, '').slice(0, 40); };
     return ' [Ref: ' + [clean(src), clean(attr.utm_medium), clean(attr.utm_campaign)].filter(Boolean).join('/') + ']';
   }
   // Append the ref tag to every WhatsApp prefill on the page
@@ -156,7 +156,8 @@
         '\n(Page: ' + d.title + ')' + refTag();
       var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
       // privacy: never send the name, number or the stated health need to analytics
-      track('generate_lead', { lead_type: 'booking_form' });
+      // the chosen centre is not health data and helps compare Dwarka, Uttam Nagar and home-visit demand
+      track('generate_lead', { lead_type: 'booking_form', centre: String(f.where.value || '').toLowerCase().replace(/[^a-z ]/g, '').trim().replace(/ +/g, '_') });
       // open without the 'noopener' feature (it makes open() return null), then cut the opener link
       var win = w.open(url, '_blank');
       if (win) win.opener = null; else location.href = url;

@@ -46,6 +46,7 @@ test.describe('booking form', () => {
 
     const dl = await dataLayer(page);
     expect(dl).toContain('generate_lead');
+    expect(dl).toContain('"centre":"dwarka_centre"');
     expect(dl).not.toMatch(/Asha|98765|hearing test|Free hearing/i);
     expect(errors).toEqual([]);
   });

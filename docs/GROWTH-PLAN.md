@@ -122,6 +122,79 @@ The order follows how a worried family decides:
 - **AI visibility:** ask ChatGPT, Gemini and Perplexity ten fixed questions each month, such as "best hearing aid clinic in Dwarka" and "hearing aid price in Delhi", and record whether Soundrich is mentioned or cited.
 - **Speed:** PageSpeed Insights on the five key pages after each release, to keep them at 100.
 
+## 5. Competitive playbook: winning more leads than hear.com, Hearzap–Amplifon and the dealer networks (Dec 2026)
+
+### 5.1 What the competitors do, and where they are weak
+| Competitor | How they get leads | Weak spot we can use |
+|---|---|---|
+| **hear.com (India)** | Ads, then a form and an expert callback, then a partner clinic and a trial. They are a middleman. | They have no centres of their own, and some public reviews complain about follow-up after purchase. Our audiologists answer directly on WhatsApp and the patient stays with one centre. |
+| **Hearzap + Amplifon India** (deal completed Aug 2026, about 420 centres; integration runs about 12 months) | Brand reach and store locators. | Amplifon patients face a rebrand and changing staff, and Amplifon's pages are thin (audit §1.3). We can be the steady, local option, and service hearing aids bought anywhere. |
+| **Ear Solutions, HearCure** | Thousands of programmatic local pages. | The pages are thin and repetitive. A few genuinely useful local pages can beat them, and their speed and schema are weaker than ours. |
+
+### 5.2 The levers, ranked by leads gained per rupee
+1. **Reply speed on WhatsApp (largest lever, costs almost nothing).**
+   - Vendor-published clinic case studies report lead-to-appointment conversion rising from about 31% to 54% when the first reply fell from 6 hours to 5 minutes.
+   - Rule: **first reply within 5 minutes** during clinic hours, plus an instant auto-reply after hours that offers the next free slot.
+   - Use quick replies for price, test booking, home visits and EMI.
+   - Track response time weekly.
+2. **Google Business Profile and reviews** for Dwarka and Uttam Nagar (see §2 P0). Aim for 4–8 new reviews per centre per month. Reply to every review.
+3. **Paid search plus Click-to-WhatsApp ads.**
+   - Google Search with call assets for high intent: "hearing aid price", "hearing test near me".
+   - Meta Click-to-WhatsApp ads aimed at families (35–55-year-olds whose parents need help). The site already passes the campaign label into WhatsApp.
+   - Benchmarks (directional): hearing-care search ads convert about 5.6% (LocaliQ). Vendors quote Indian healthcare Click-to-WhatsApp leads at roughly ₹50–200; check this against our own numbers.
+4. **Offers that answer the main objection, price.** We already show the free test, the 7-day trial, EMI from 6 to 24 months and prices from ₹20,990. **Owner to decide:**
+   - exchange credit for an old hearing aid
+   - a senior citizen or ex-defence discount
+   - free batteries or maintenance for the first year
+   - festival offers (Diwali and Holi)
+   
+   Each offer gets a landing page under `/lp/` and one line on the price page.
+5. **Trust that chains can't copy:**
+   - named audiologists with RCI numbers on every medical page (competitors sign as "Team")
+   - the confirmed **10,000+ clients and 99.9% satisfaction**
+   - real clinic and team photos
+   - 30–60 second audiologist videos
+6. **Local reach without doorway pages:** 6–8 service-area pages around the main centres. Candidates: Janakpuri, Vikaspuri, Najafgarh, Palam, Rajouri Garden, Dwarka sectors and Bindapur. Each page carries:
+   - the nearest centre and directions
+   - home-visit coverage for that area
+   - parking and metro access
+   - a local review or patient story
+   
+   **Owner to confirm the home-visit areas first.**
+7. **"Bought elsewhere" service page:** cleaning, tuning and repair for hearing aids bought from any brand or store, plus a free check of the current fitting. This catches patients unsettled by chain changes, and every serviced patient is a future upgrade.
+8. **Hindi cluster** (§2 P1 item 7), then **model-series price pages** once the owner confirms the prices.
+
+### 5.3 What we build next on the website (no extra cost)
+| # | Build | Needs from the owner |
+|---|---|---|
+| 1 | "Best time to call" choice in the booking form and on WhatsApp, so calls happen when the family is free | Nothing |
+| 2 | "Bought elsewhere? We service all brands" page, linked from repair, the brand pages and the home page | Confirm all-brand servicing and any fee |
+| 3 | 6–8 service-area pages | The home-visit areas |
+| 4 | Offer landing pages | The offers and their terms |
+| 5 | Google rating and review count shown on the site (static, updated monthly, no third-party script) | The Google Business Profile link |
+| 6 | Audiologist profiles, "Reviewed by" lines and Person schema | Names, qualifications, RCI numbers and photos |
+| 7 | More Hindi pages | Nothing (Search Console data helps) |
+
+### 5.4 Analytics without health data (why nothing is lost)
+- **The clinic still gets everything:** each WhatsApp message carries the name, number, need, centre and campaign.
+- **Google Analytics and Ads still count and attribute every lead:** `call_click`, `whatsapp_click`, `generate_lead` (with the chosen centre) and `quiz_complete`, by page, campaign and keyword.
+- **What is withheld:** only the person's health details (quiz score, stated need) and personal data.
+  - GA4's terms forbid sending personal data.
+  - Google Ads' healthcare policy forbids audiences built on health conditions.
+  - India's DPDP Act treats this as personal data that needs consent.
+  
+  Sending it would risk the ad account, not improve it.
+
+### 5.5 Sources (Dec 2026 research)
+- hear.com India consultation page: https://www.hear.com/in/hearing-aids-consultation/request
+- hear.com process: https://www.hear.com/about-us/how-it-works/
+- hear.com India reviews (Trustpilot): https://uk.trustpilot.com/review/in.hear.com
+- Hearzap acquires Amplifon India: https://www.tribuneindia.com/news/business/hearzap-acquires-amplifon-india-what-the-deal-means-for-hearing-care
+- Amplifon India offers: https://www.amplifon.com/in/amplifon-services-offers/amplifon-offers
+- LocaliQ healthcare search benchmarks: https://localiq.com/blog/healthcare-search-advertising-benchmarks/
+- Clinic WhatsApp response-time case study (vendor): https://www.quickreply.ai/case-study/aayna-clinic-customer-communication
+- Click-to-WhatsApp ads in India (vendor guide): https://codingclave.com/blog/click-to-whatsapp-ads-india-2026
+
 ---
 
 ## Sources (research, Dec 2026)
