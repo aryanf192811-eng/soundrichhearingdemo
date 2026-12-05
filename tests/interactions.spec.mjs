@@ -30,6 +30,7 @@ test.describe('booking form', () => {
     const form = page.locator('[data-book-form]').first();
     await form.locator('input[name="name"]').fill('  Asha   Verma ');
     await form.locator('input[name="phone"]').fill('+91 98765-43210');
+    await form.locator('select[name="when"]').selectOption({ index: 3 });
     await form.locator('textarea').fill('Saturday morning\u0007 please');
     await form.locator('button[type="submit"]').click();
 
@@ -39,6 +40,7 @@ test.describe('booking form', () => {
     const text = url.searchParams.get('text');
     expect(text).toContain('Name: Asha Verma');
     expect(text).toContain('Mobile: 98765 43210');
+    expect(text).toContain('Best time to call: Evening (4 PM to 6 PM)');
     expect(text).toContain('Note: Saturday morning please');
     expect(text).toContain('[Ref: google/cpc/testb]');
     expect(text).not.toMatch(/[<>\u0007]/);

@@ -34,8 +34,18 @@
     </div>
   </div>
   <div class="cf-field">
+    <label for="bf-when-{{formId}}">Best Time to Call You</label>
+    <select id="bf-when-{{formId}}" name="when">
+      <option value="Any time (10 AM to 6 PM)">Any time (10 AM – 6 PM)</option>
+      <option value="Morning (10 AM to 1 PM)">Morning (10 AM – 1 PM)</option>
+      <option value="Afternoon (1 PM to 4 PM)">Afternoon (1 PM – 4 PM)</option>
+      <option value="Evening (4 PM to 6 PM)">Evening (4 PM – 6 PM)</option>
+      <option value="WhatsApp only, please do not call">WhatsApp only, please don't call</option>
+    </select>
+  </div>
+  <div class="cf-field">
     <label for="bf-msg-{{formId}}">Additional Notes <span class="cf-opt">(optional)</span></label>
-    <textarea id="bf-msg-{{formId}}" name="message" rows="3" maxlength="300" placeholder="Preferred day or time, or a question for our audiologist"></textarea>
+    <textarea id="bf-msg-{{formId}}" name="message" rows="3" maxlength="300" placeholder="Preferred day, or a question for our audiologist"></textarea>
   </div>
   <div class="cf-trust-row">
     <span>{{icon shield}} 100% Confidential</span>

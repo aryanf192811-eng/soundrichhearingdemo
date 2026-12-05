@@ -151,6 +151,7 @@
         'Name: ' + tidy(f.name.value, 60) + '\n' +
         'Mobile: ' + mobile(f.phone.value).replace(/(\d{5})(\d{5})/, '$1 $2') + '\n' +
         'Visit: ' + f.where.value + '\n' +
+        (f.when ? 'Best time to call: ' + f.when.value + '\n' : '') +
         'Need: ' + f.need.value +
         (note ? '\nNote: ' + note : '') +
         '\n(Page: ' + d.title + ')' + refTag();
