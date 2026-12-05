@@ -393,7 +393,9 @@ function layout(page, body) {
 <title>${esc(page.title)}</title>
 <meta name="description" content="${esc(page.description)}">
 <link rel="canonical" href="${url}">
-<meta name="robots" content="${page.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}">
+${page.path === '/' && site.verification?.google ? `<meta name="google-site-verification" content="${esc(site.verification.google)}">
+` : ''}${page.path === '/' && site.verification?.bing ? `<meta name="msvalidate.01" content="${esc(site.verification.bing)}">
+` : ''}<meta name="robots" content="${page.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}">
 <meta name="theme-color" content="#064e5a">
 <meta property="og:type" content="${page.path === '/' ? 'website' : 'article'}">
 <meta property="og:locale" content="en_IN">
@@ -638,6 +640,9 @@ ${indexable.map((p) => `  <url><loc>${abs(p.path)}</loc><lastmod>${p.updated}</l
 
 // robots.txt: search engines and AI answer engines explicitly welcome
 const bots = ['Googlebot', 'Bingbot', 'Google-Extended', 'OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'PerplexityBot', 'Perplexity-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'Applebot', 'Applebot-Extended', 'DuckDuckBot', 'Amazonbot', 'meta-externalagent'];
+// IndexNow (Bing, Yandex, Seznam, Naver): the key file must sit at the site root; tools/indexnow.mjs pings the URLs
+if (/^[a-f0-9]{32}$/.test(site.indexNowKey || '')) emit(`${site.indexNowKey}.txt`, site.indexNowKey);
+
 emit('robots.txt', `${bots.map((b) => `User-agent: ${b}\nAllow: /\n`).join('\n')}
 User-agent: *
 Allow: /
