@@ -111,7 +111,7 @@
 - **GTM:** `GTM-TR8BGJ85` (account "Soundrich Hearing"), live in `site.gtmId`. The container is code: `node tools/gtm-container.mjs` writes `tools/gtm-container.json`; import it in GTM (Admin → Import Container → Merge) and publish.
 - **GA4:** property "soundrichhearing.com", measurement ID `G-Z4EGN154RW`, India time and INR, data retention 14 months, data sharing with Google off.
 - **Events sent to GA4:** `call_click`, `whatsapp_click`, `generate_lead`, `email_click`, `quiz_complete` (no names, numbers or health data).
-- **To do (after GA4 shows the events, about 24 h):** Admin → Events → star `whatsapp_click`, `call_click`, `generate_lead` as key events.
+- **Key events (done 2026-12-05, via the Admin API):** `whatsapp_click`, `call_click`, `generate_lead`, counted once per event. They show under Admin → Events → Key events once traffic arrives.
 - **Tags load on first interaction only** (no idle fallback), so Lighthouse stays 100.
 - **Google Ads:** account 577-371-6621 started but the setup wizard stops at campaign + payment; the owner chooses budget and enters billing. Then add Ads conversion tags (AW- ID + labels) to `tools/gtm-container.mjs` and link GA4 ↔ Ads.
 - **Google Business Profiles:** Dwarka (4.9★, 184 reviews) and Uttam Nagar (4.9★, 45) exist, managed by another account (so…@gmail.com). The owner adds us as Manager. Site links them via `gbpUrl` (maps cid).
