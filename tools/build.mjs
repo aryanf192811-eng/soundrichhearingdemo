@@ -40,6 +40,7 @@ const NAV = [
     ['Rechargeable and Bluetooth', '/hearing-aids/rechargeable-bluetooth/'],
     ['Hearing aids for seniors', '/hearing-aids/seniors/'],
     ['Phonak vs Signia', '/hearing-aids/brands/phonak-vs-signia/'],
+    ['Signia vs Oticon', '/hearing-aids/brands/signia-vs-oticon/'],
     ['Oticon vs Phonak', '/hearing-aids/brands/oticon-vs-phonak/'],
   ] },
   { label: 'Hearing Loss', href: '/hearing-loss/', children: [
@@ -59,10 +60,13 @@ const NAV = [
     ['Hearing aid fitting', '/services/hearing-aid-fitting/'],
     ['Home visit', '/services/home-visit/'],
     ['Hearing aid repair', '/services/hearing-aid-repair/'],
+    ['BERA test', '/services/bera-test/'],
+    ['OAE newborn screening', '/services/oae-test/'],
   ] },
   { label: 'Price', href: '/hearing-aid-price/', children: [
     ['Hearing aid price list', '/hearing-aid-price/'],
     ['Hearing aids on EMI', '/hearing-aid-price/emi/'],
+    ['कीमत हिंदी में', '/hi/hearing-aid-price/'],
   ] },
   { label: 'Centres', href: '/clinics/', children: [
     ['All centres', '/clinics/'],
@@ -75,6 +79,7 @@ const NAV = [
   ] },
   { label: 'About', href: '/about/', children: [
     ['About us', '/about/'],
+    ['FAQs', '/faq/'],
     ['Blog', '/blog/'],
     ['Contact', '/contact/'],
     ['Book appointment', '/book-appointment/'],
@@ -82,10 +87,10 @@ const NAV = [
 ];
 const FOOTER_COLS = [
   ['Hearing Aids', [['Types of hearing aids', '/hearing-aids/'], ['Hearing aid price', '/hearing-aid-price/'], ['Hearing aid brands', '/hearing-aids/brands/'], ['Signia', '/hearing-aids/brands/signia/'], ['Phonak', '/hearing-aids/brands/phonak/'], ['Oticon', '/hearing-aids/brands/oticon/']]],
-  ['Services', [['Hearing test', '/services/hearing-test/'], ['Hearing aid trial', '/services/hearing-aid-trial/'], ['Hearing aid fitting', '/services/hearing-aid-fitting/'], ['Home visit', '/services/home-visit/'], ['Hearing aid repair', '/services/hearing-aid-repair/'], ['All services', '/services/']]],
+  ['Services', [['Hearing test', '/services/hearing-test/'], ['Hearing aid trial', '/services/hearing-aid-trial/'], ['Hearing aid fitting', '/services/hearing-aid-fitting/'], ['Home visit', '/services/home-visit/'], ['Hearing aid repair', '/services/hearing-aid-repair/'], ['BERA test', '/services/bera-test/'], ['OAE newborn screening', '/services/oae-test/'], ['All services', '/services/']]],
   ['Hearing Loss', [['Hearing loss guide', '/hearing-loss/'], ['Symptoms', '/hearing-loss/symptoms/'], ['Sudden hearing loss', '/hearing-loss/sudden-hearing-loss/'], ['Children', '/hearing-loss/children/'], ['Tinnitus', '/tinnitus/'], ['Online self-check', '/hearing-test-online/']]],
   ['Centres', [['All centres', '/clinics/'], ['Dwarka', '/clinics/dwarka/'], ['Uttam Nagar', '/clinics/uttam-nagar/'], ['Noida', '/clinics/noida/'], ['Varanasi', '/clinics/varanasi/'], ['Patna', '/clinics/patna/'], ['Ahmedabad', '/clinics/ahmedabad/']]],
-  ['Company', [['About us', '/about/'], ['Blog', '/blog/'], ['Contact', '/contact/'], ['Book appointment', '/book-appointment/'], ['Privacy policy', '/privacy-policy/'], ['Terms of use', '/terms/']]],
+  ['Company', [['About us', '/about/'], ['FAQs', '/faq/'], ['Blog', '/blog/'], ['Contact', '/contact/'], ['Book appointment', '/book-appointment/'], ['Privacy policy', '/privacy-policy/'], ['Terms of use', '/terms/']]],
 ];
 
 // --------------------------------------------------------------------- icons
@@ -178,8 +183,11 @@ function expand(html, page) {
     .replace(/\{\{clinic-cards\}\}/g, () => clinicCards())
     .replace(/\{\{blog-cards(?:\s+(\d+))?\}\}/g, (_, n) => blogCards(n ? +n : Infinity))
     .replace(/\{\{year\}\}/g, String(new Date().getFullYear()))
-    .replace(/\{\{faq\}\}/g, () => { page._faqPlaced = true; return renderFaq(page.faq); })
-    .replace(/\{\{updated\}\}/g, () => `<p class="byline">${icon('calendar')} Updated <time datetime="${page.updated}">${fmtDate(page.updated)}</time> · Information from the Soundrich Hearing clinical team</p>`)
+    // {{faq}} renders every question; {{faq 0-5}} renders a slice, for pages that group questions under several headings
+    .replace(/\{\{faq(?:\s+(\d+)-(\d+))?\}\}/g, (_, a, b) => { page._faqPlaced = true; return renderFaq(a ? page.faq.slice(+a, +b) : page.faq); })
+    .replace(/\{\{updated\}\}/g, () => page.lang === 'hi-IN'
+      ? `<p class="byline">${icon('calendar')} अपडेट: <time datetime="${page.updated}">${new Date(page.updated + 'T00:00:00').toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</time> · Soundrich Hearing क्लिनिकल टीम की जानकारी</p>`
+      : `<p class="byline">${icon('calendar')} Updated <time datetime="${page.updated}">${fmtDate(page.updated)}</time> · Information from the Soundrich Hearing clinical team</p>`)
     .replace(/\{\{site\.([\w.]+)\}\}/g, (_, p) => { const v = get(site, p); if (v == null) warnings.push(`${page.path}: unknown {{site.${p}}}`); return esc(Array.isArray(v) ? v.slice(0, -1).join(', ') + ' and ' + v.at(-1) : v ?? ''); });
 }
 // Blog index: one card per page with meta "article": true, newest first (meta "icon", "section", "cardText").
@@ -234,7 +242,7 @@ function schemaFor(page) {
     { '@type': 'WebSite', '@id': abs('/#website'), url: abs('/'), name: site.name, inLanguage: site.lang, publisher: { '@id': ORG_ID } },
     {
       '@type': page.type || 'WebPage', '@id': url + '#webpage', url, name: page.title, description: page.description,
-      isPartOf: { '@id': abs('/#website') }, about: { '@id': ORG_ID }, inLanguage: site.lang,
+      isPartOf: { '@id': abs('/#website') }, about: { '@id': ORG_ID }, inLanguage: page.lang || site.lang,
       dateModified: page.updated, ...(page.published ? { datePublished: page.published } : {}),
       primaryImageOfPage: { '@type': 'ImageObject', url: abs('/assets/img/' + (page.ogImage || 'og-default.jpg')) },
       ...(crumbs.length > 1 ? { breadcrumb: { '@id': url + '#breadcrumb' } } : {}),
@@ -382,23 +390,34 @@ function floatAndBar(page) {
 </nav>`;
 }
 
+// Language versions: a page lists "alternates": {"en-IN": "/path/"}; the build adds the reverse link
+// to the other page, and every page in a set links to all versions plus x-default (the English page).
+function hreflangLinks(page) {
+  if (!page.alternates) return '';
+  const set = { [page.lang || site.lang]: page.path, ...page.alternates };
+  const xDefault = set[site.lang] || page.path;
+  return Object.entries(set).map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${abs(p)}">
+`).join('') + `<link rel="alternate" hreflang="x-default" href="${abs(xDefault)}">
+`;
+}
+
 function layout(page, body) {
   const url = abs(page.path);
   const ogImg = abs('/assets/img/' + (page.ogImage || 'og-default.jpg'));
   return `<!DOCTYPE html>
-<html lang="${site.lang}" class="no-js">
+<html lang="${page.lang || site.lang}" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(page.title)}</title>
 <meta name="description" content="${esc(page.description)}">
 <link rel="canonical" href="${url}">
-${page.path === '/' && site.verification?.google ? `<meta name="google-site-verification" content="${esc(site.verification.google)}">
+${hreflangLinks(page)}${page.path === '/' && site.verification?.google ? `<meta name="google-site-verification" content="${esc(site.verification.google)}">
 ` : ''}${page.path === '/' && site.verification?.bing ? `<meta name="msvalidate.01" content="${esc(site.verification.bing)}">
 ` : ''}<meta name="robots" content="${page.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}">
 <meta name="theme-color" content="#064e5a">
 <meta property="og:type" content="${page.path === '/' ? 'website' : 'article'}">
-<meta property="og:locale" content="en_IN">
+<meta property="og:locale" content="${(page.lang || site.lang) === 'hi-IN' ? 'hi_IN' : 'en_IN'}">
 <meta property="og:site_name" content="${site.name}">
 <meta property="og:title" content="${esc(page.ogTitle || page.title)}">
 <meta property="og:description" content="${esc(page.description)}">
@@ -577,6 +596,13 @@ function versionAssets(html) {
 }
 
 const paths = new Set(pages.map((p) => p.path));
+for (const page of pages) {
+  for (const [l, target] of Object.entries(page.alternates || {})) {
+    const other = pages.find((p) => p.path === target);
+    if (!other) { warnings.push(`${page.path}: alternate ${l} -> ${target} is not a page`); continue; }
+    other.alternates = { ...(other.alternates || {}), [page.lang || site.lang]: page.path };
+  }
+}
 for (const page of pages) {
   const body = labelTables(expand(withFacts(page), page));
   let html = layout(page, body);

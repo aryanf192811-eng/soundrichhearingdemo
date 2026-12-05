@@ -11,6 +11,7 @@ const RULES = [
   [/^\/(about|about-us)\/$/, ['/about/']],
   [/^\/(contact-us|our-centre-location)\/$/, ['/clinics/', '/contact/']],
   [/^\/(terms-and-conditions|privacy-policy-for-soundrich-hearing|disclaimer|disclaimer-for-soundrich-hearing)\/$/, ['/terms/']],
+  [/^\/(faq|faqs)\/$/, ['/faq/']],
   [/^\/(blog|learn)\/$|^\/(blog\/)?page\/\d+\/$/, ['/blog/', '/']],
   [/^\/(product|latest-hearing-aids-models)\/$/, ['/hearing-aids/brands/']],
   [/^\/author\//, ['/about/']],
@@ -28,6 +29,10 @@ const RULES = [
   [/how-do-hearing-aids-work|how-hearing-aids-work/, ['/blog/how-hearing-aids-work/', '/hearing-aids/']],
   [/^(?!.*test).*online/, ['/blog/online-vs-clinic-hearing-aids/', '/hearing-aids/']],
   [/mild-hearing-loss|with-a-mild/, ['/blog/mild-hearing-loss-hearing-aids/', '/hearing-loss/']],
+  [w('bera', 'abr', 'brainstem'), ['/services/bera-test/', '/services/hearing-test/']],
+  [w('oae', 'otoacoustic', 'newborn-hearing', 'newborn-screening'), ['/services/oae-test/', '/services/hearing-test/']],
+  [/signia.*-vs-.*oticon|oticon.*-vs-.*signia/, ['/hearing-aids/brands/signia-vs-oticon/']],
+  [/kaan-ki-machine|ear-machine-price|kan-ki-machine/, ['/hi/hearing-aid-price/', '/hearing-aid-price/']],
   // brands (before price, so "signia-price" lands on the Signia page)
   [w('signia', 'siemens', 'styletto', 'pure-charge', 'insio', 'silk'), ['/hearing-aids/brands/signia/']],
   [w('phonak', 'audeo', 'lumity', 'infinio', 'naida', 'virto', 'terra'), ['/hearing-aids/brands/phonak/']],

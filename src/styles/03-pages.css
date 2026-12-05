@@ -469,3 +469,7 @@ a.card:hover::after, a.card:focus-visible::after { transform: scaleX(1); }
   .product-hero-stats .phi-num { font-size: 1.7rem; }
   .product-hero-stats .phi-label { font-size: .68rem; text-align: center; }
 }
+.page-hero .hero-lang { margin-top: 14px; font-size: .92rem; }
+.page-hero .hero-lang a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; gap: 6px; }
+.page-hero .hero-lang svg { width: 16px; height: 16px; fill: currentColor; }
+.page-hero-split .hero-portrait { max-width: 280px; margin: 0 auto; }
