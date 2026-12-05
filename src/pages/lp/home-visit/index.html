@@ -1,0 +1,76 @@
+<!--meta
+{
+  "title": "Free Home Hearing Test for Parents | Soundrich Hearing",
+  "description": "Free home visits in Delhi NCR for hearing tests and hearing aid trials, ideal for senior parents. Hearing aids from ₹20,990 per ear. Call or WhatsApp.",
+  "ogTitle": "A free hearing test at home for your parents",
+  "crumb": "Home hearing test",
+  "facts": [["home", "Free", "Home visit in Delhi NCR"], ["clock", "7 days", "Free hearing aid trial"], ["battery", "Rechargeable", "Easy for seniors"], ["calendar", "EMI", "6 to 24 months"]],
+  "type": "WebPage",
+  "updated": "2026-12-05",
+  "faq": [
+    { "q": "Is the home visit really free?", "a": "Yes. Home visits for hearing tests are free of charge in supported locations across Delhi NCR. Share the address on a call or WhatsApp and the team confirms availability and a time." },
+    { "q": "What happens during the home visit?", "a": "The audiologist talks with your parent about their hearing, checks the ears, runs a hearing test and explains the results to you both. If a hearing aid is suitable, a free 7-day trial can be arranged." },
+    { "q": "My parent does not want a hearing aid. Is the visit still useful?", "a": "Yes. A hearing test is a routine health check, not a commitment. Knowing the results helps the whole family decide calmly, and there is no obligation to buy anything." }
+  ]
+}
+-->
+<section class="page-hero" aria-labelledby="hero-h">
+  <div class="container page-hero-split">
+    <div>
+      <p class="eyebrow">Home visits in Delhi NCR</p>
+      <h1 id="hero-h">A free hearing test at home for your parents</h1>
+      <p class="lead">No travel, no waiting room. Our audiologist visits your home, tests hearing and explains the results to the whole family. If a hearing aid helps, your parent can try it free for 7 days.</p>
+      <div class="btn-row">
+        <a class="btn btn--gold btn--lg" href="{{tel}}" data-track="call">{{icon phone}} Call {{phone}}</a>
+        <a class="btn btn--wa btn--lg" href="{{wa:Hello Soundrich Hearing, I'd like a free home hearing test for my parent.}}" data-track="whatsapp" target="_blank" rel="noopener">{{icon whatsapp}} WhatsApp us</a>
+      </div>
+      <p class="byline">{{icon clock}} Open {{hours}}</p>
+    </div>
+    <div class="card form-card">
+      <div class="consult-header">
+        <h2 id="form-h" class="consult-title">Request a home visit</h2>
+        <p class="consult-sub">Choose "Home visit" below. Your details open in WhatsApp; press send to confirm.</p>
+      </div>
+      {{> booking-form}}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="why-h">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Made for seniors</p>
+      <h2 id="why-h" class="section-title">Hearing care that comes to your door</h2>
+    </div>
+    <ul class="grid-4">
+      <li class="card"><span class="icon-chip">{{icon home}}</span><h3>At home</h3><p>Free in supported Delhi NCR locations.</p></li>
+      <li class="card"><span class="icon-chip">{{icon user}}</span><h3>Family included</h3><p>Results explained to everyone together.</p></li>
+      <li class="card"><span class="icon-chip">{{icon battery}}</span><h3>Easy to use</h3><p>Rechargeable models, no tiny batteries.</p></li>
+      <li class="card"><span class="icon-chip">{{icon wallet}}</span><h3>From ₹20,990</h3><p>Per ear, with EMI from 6 to 24 months.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--mist" aria-labelledby="steps-h">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">How it works</p>
+      <h2 id="steps-h" class="section-title">Three simple steps</h2>
+    </div>
+    <ol class="steps">
+      <li class="step"><h3>Book</h3><p>Call or WhatsApp with the address.</p></li>
+      <li class="step"><h3>Test at home</h3><p>The audiologist tests and explains.</p></li>
+      <li class="step"><h3>Try free</h3><p>A 7-day trial if a hearing aid suits.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="faq-h">
+  <div class="container container--narrow">
+    <div class="section-head">
+      <p class="eyebrow">Questions</p>
+      <h2 id="faq-h" class="section-title">Before you book</h2>
+    </div>
+    {{faq}}
+  </div>
+</section>

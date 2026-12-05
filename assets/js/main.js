@@ -150,9 +150,45 @@
   ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) { w.addEventListener(ev, startAnim, { passive: true, once: true }); });
   w.setTimeout(startAnim, 4000);
 
-  /* ---------- Google Tag Manager: loaded only after first interaction ---------- */
+  /* ---------- Consent Mode v2 + Google Tag Manager ----------
+     Everything starts denied; nothing is stored until the visitor accepts.
+     ad_personalization stays denied even after "Accept": this is a health site, and Google's
+     healthcare policy does not allow remarketing on health conditions. */
   var GTM = body.getAttribute('data-gtm');
   if (GTM) {
+    var gtag = function () { w.dataLayer.push(arguments); };
+    w.gtag = w.gtag || gtag;
+    var CKEY = 'sr_consent', choice = null, box = d.getElementById('consent');
+    try { choice = JSON.parse(localStorage.getItem(CKEY) || 'null'); } catch (e) { /* storage blocked: stay denied */ }
+    var consentState = function (all) {
+      var v = all ? 'granted' : 'denied';
+      return { ad_storage: v, ad_user_data: v, ad_personalization: 'denied', analytics_storage: v };
+    };
+    var def = consentState(false); def.wait_for_update = 500;
+    gtag('consent', 'default', def);
+    gtag('set', 'ads_data_redaction', true);
+    if (choice) gtag('consent', 'update', consentState(choice.v === 'all'));
+    var saveConsent = function (all) {
+      try { localStorage.setItem(CKEY, JSON.stringify({ v: all ? 'all' : 'essential', t: Date.now() })); } catch (e) {}
+      gtag('consent', 'update', consentState(all));
+      track('consent_update', { consent_choice: all ? 'all' : 'essential' });
+      if (box) box.hidden = true;
+    };
+    if (box) {
+      box.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-consent]');
+        if (b) saveConsent(b.getAttribute('data-consent') === 'all');
+      });
+      // Show the banner after the first screen has settled, so it never competes with the page itself
+      if (!choice) w.addEventListener('load', function () { w.setTimeout(function () { box.hidden = false; }, 1200); });
+    }
+    d.addEventListener('click', function (e) {
+      if (!e.target.closest('[data-consent-open]') || !box) return;
+      box.hidden = false;
+      var first = box.querySelector('button'); if (first) first.focus();
+    });
+
+    /* GTM itself loads on the first interaction, or after the page has been idle for a while */
     var loaded = false;
     var load = function () {
       if (loaded) return; loaded = true;
@@ -163,5 +199,6 @@
       d.head.appendChild(s);
     };
     ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) { w.addEventListener(ev, load, { passive: true, once: true }); });
+    w.addEventListener('load', function () { w.setTimeout(function () { (w.requestIdleCallback || w.setTimeout)(load); }, 8000); });
   }
 })();

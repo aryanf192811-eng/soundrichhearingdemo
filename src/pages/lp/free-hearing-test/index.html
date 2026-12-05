@@ -1,0 +1,76 @@
+<!--meta
+{
+  "title": "Free Hearing Test in Delhi | Soundrich Hearing",
+  "description": "Book a free hearing test in Dwarka or Uttam Nagar, Delhi. 20–30 minutes with an audiologist, results explained in plain language. Call or WhatsApp.",
+  "ogTitle": "Free hearing test in Delhi with an audiologist",
+  "crumb": "Free hearing test",
+  "facts": [["check", "Free", "Basic hearing test"], ["clock", "20–30 min", "With an audiologist"], ["chat", "Plain language", "Results explained"], ["home", "Home visits", "Free in Delhi NCR"]],
+  "type": "WebPage",
+  "updated": "2026-12-05",
+  "faq": [
+    { "q": "Is the hearing test really free?", "a": "Yes. The basic hearing test at Soundrich Hearing is free, with no obligation to buy anything. Specialised tests such as BERA and ASSR are charged; the team tells you the cost before any such test." },
+    { "q": "How long does the hearing test take?", "a": "About 20 to 30 minutes. The audiologist asks about your hearing, checks your ears, runs the hearing test and then explains your results and options in plain language." },
+    { "q": "Can the test be done at home?", "a": "Yes. Free home visits for hearing tests are available in supported locations across Delhi NCR, which suits senior citizens and anyone who finds travel difficult. Share your address on a call or WhatsApp to check availability." }
+  ]
+}
+-->
+<section class="page-hero" aria-labelledby="hero-h">
+  <div class="container page-hero-split">
+    <div>
+      <p class="eyebrow">Free hearing test in Delhi</p>
+      <h1 id="hero-h">Book a free hearing test with an audiologist</h1>
+      <p class="lead">Missing words, turning up the TV, or asking people to repeat? A 20 to 30 minute test shows what is happening, and our audiologist explains it in plain language. No obligation.</p>
+      <div class="btn-row">
+        <a class="btn btn--gold btn--lg" href="{{tel}}" data-track="call">{{icon phone}} Call {{phone}}</a>
+        <a class="btn btn--wa btn--lg" href="{{wa:Hello Soundrich Hearing, I'd like to book a free hearing test.}}" data-track="whatsapp" target="_blank" rel="noopener">{{icon whatsapp}} WhatsApp us</a>
+      </div>
+      <p class="byline">{{icon clock}} Open {{hours}}</p>
+    </div>
+    <div class="card form-card">
+      <div class="consult-header">
+        <h2 id="form-h" class="consult-title">Choose a time that suits you</h2>
+        <p class="consult-sub">Takes under a minute. Your details open in WhatsApp; press send to confirm.</p>
+      </div>
+      {{> booking-form}}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="steps-h">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">What happens</p>
+      <h2 id="steps-h" class="section-title">Your free hearing test, step by step</h2>
+    </div>
+    <ol class="steps">
+      <li class="step"><h3>Talk</h3><p>Your hearing concerns and daily situations.</p></li>
+      <li class="step"><h3>Ear check</h3><p>A look inside the ear for wax or other issues.</p></li>
+      <li class="step"><h3>Hearing test</h3><p>Tones and speech in a quiet room.</p></li>
+      <li class="step"><h3>Results</h3><p>Explained clearly, with your options.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section--mist" aria-labelledby="where-h">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Where</p>
+      <h2 id="where-h" class="section-title">Visit a centre, or we come to you</h2>
+    </div>
+    <ul class="grid-3">
+      <li class="card"><span class="icon-chip">{{icon pin}}</span><h3>Dwarka</h3><p>Our main centre in Sector 11, Dwarka, New Delhi.</p></li>
+      <li class="card"><span class="icon-chip">{{icon pin}}</span><h3>Uttam Nagar</h3><p>Our second main centre in West Delhi.</p></li>
+      <li class="card"><span class="icon-chip">{{icon home}}</span><h3>Home visit</h3><p>Free in supported locations across Delhi NCR.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="faq-h">
+  <div class="container container--narrow">
+    <div class="section-head">
+      <p class="eyebrow">Questions</p>
+      <h2 id="faq-h" class="section-title">Before you book</h2>
+    </div>
+    {{faq}}
+  </div>
+</section>

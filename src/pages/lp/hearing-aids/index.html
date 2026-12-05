@@ -1,0 +1,83 @@
+<!--meta
+{
+  "title": "Digital Hearing Aids from ₹20,990 | Soundrich Hearing",
+  "description": "Digital hearing aids from ₹20,990 per ear. Free hearing test, free 7-day trial, EMI from 6 to 24 months. Dwarka and Uttam Nagar, Delhi. Call or WhatsApp.",
+  "ogTitle": "Digital hearing aids from ₹20,990, with a free test and trial",
+  "crumb": "Hearing aids offer",
+  "facts": [["wallet", "₹20,990", "From, per ear"], ["check", "Free", "Hearing test"], ["clock", "7 days", "Free trial"], ["calendar", "EMI", "6 to 24 months"]],
+  "type": "WebPage",
+  "updated": "2026-12-05",
+  "faq": [
+    { "q": "What is included in the free trial?", "a": "After a free hearing test, our audiologist recommends a hearing aid for your hearing loss, programs it for you, and you can try it free for 7 days in your everyday life before deciding. There is no obligation to buy." },
+    { "q": "Which brands do you fit?", "a": "Soundrich Hearing fits hearing aids from {{site.brands}}. The audiologist recommends a model to suit your hearing test, lifestyle and budget, from basic digital to premium rechargeable Bluetooth models." },
+    { "q": "Where are your centres?", "a": "Our main centres are in Dwarka (Sector 11) and Uttam Nagar, Delhi, with tie-up centres in Noida, Varanasi, Ahmedabad and Patna. Free home visits are available in supported locations in Delhi NCR. Open {{hours}}." }
+  ]
+}
+-->
+<section class="page-hero" aria-labelledby="hero-h">
+  <div class="container page-hero-split">
+    <div>
+      <p class="eyebrow">Hearing aids in Delhi NCR</p>
+      <h1 id="hero-h">Digital hearing aids from ₹20,990, with a free test and trial</h1>
+      <p class="lead">Start with a free hearing test, try the recommended hearing aid free for 7 days, then decide. Leading brands, EMI from 6 to 24 months, and lifelong after-care.</p>
+      <div class="btn-row">
+        <a class="btn btn--gold btn--lg" href="{{tel}}" data-track="call">{{icon phone}} Call {{phone}}</a>
+        <a class="btn btn--wa btn--lg" href="{{wa:Hello Soundrich Hearing, I'd like the free hearing test and 7-day hearing aid trial.}}" data-track="whatsapp" target="_blank" rel="noopener">{{icon whatsapp}} WhatsApp us</a>
+      </div>
+      <p class="byline">{{icon clock}} Open {{hours}}</p>
+    </div>
+    <div class="card form-card">
+      <div class="consult-header">
+        <h2 id="form-h" class="consult-title">Book your free hearing test</h2>
+        <p class="consult-sub">Takes under a minute. Your details open in WhatsApp; press send to confirm.</p>
+      </div>
+      {{> booking-form}}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="why-h">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Why Soundrich Hearing</p>
+      <h2 id="why-h" class="section-title">Try before you buy, with expert care</h2>
+    </div>
+    <ul class="grid-4">
+      <li class="card"><span class="icon-chip">{{icon check}}</span><h3>Free hearing test</h3><p>20 to 30 minutes, explained in plain language.</p></li>
+      <li class="card"><span class="icon-chip">{{icon clock}}</span><h3>7-day free trial</h3><p>Try the recommended hearing aid in daily life.</p></li>
+      <li class="card"><span class="icon-chip">{{icon wallet}}</span><h3>EMI available</h3><p>Spread the cost over 6 to 24 months.</p></li>
+      <li class="card"><span class="icon-chip">{{icon wrench}}</span><h3>Lifelong support</h3><p>Fine-tuning, cleaning and service.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--mist" aria-labelledby="price-h">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Prices</p>
+      <h2 id="price-h" class="section-title">Hearing aid prices at a glance</h2>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <caption>Indicative 2026 starting prices at Soundrich Hearing</caption>
+        <thead><tr><th scope="col">Brand</th><th scope="col">Starting price</th><th scope="col">EMI from</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Signia</th><td>₹20,990 per ear</td><td>₹1,800 a month</td></tr>
+          <tr><th scope="row">Phonak</th><td>₹29,750 per ear</td><td>₹2,500 a month</td></tr>
+          <tr><th scope="row">Oticon</th><td>₹32,000 a pair</td><td>₹2,000 a month</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Your audiologist confirms the model and exact price after your hearing test.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="faq-h">
+  <div class="container container--narrow">
+    <div class="section-head">
+      <p class="eyebrow">Questions</p>
+      <h2 id="faq-h" class="section-title">Before you book</h2>
+    </div>
+    {{faq}}
+  </div>
+</section>

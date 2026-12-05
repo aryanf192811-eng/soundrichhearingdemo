@@ -18,6 +18,8 @@ const MANIFEST = join(OUT, 'tools/generated-files.json');
 // Top-level names pages may never use (they hold sources, tooling or assets)
 const RESERVED = new Set(['src', 'tools', 'docs', 'research', 'design-system', 'assets', 'node_modules', 'reports', 'lp-src']);
 const site = JSON.parse(readFileSync(join(SRC, 'data/site.json'), 'utf8'));
+// Local testing only: SR_GTM_ID=GTM-TEST npm run build renders the consent banner without editing site.json
+if (process.env.SR_GTM_ID) site.gtmId = process.env.SR_GTM_ID;
 const images = JSON.parse(readFileSync(join(SRC, 'data/images.json'), 'utf8'));
 const PHONE = site.phone.display.replace(/ /g, ' '); // HTML: non-breaking spaces so the number never wraps (llms.txt keeps plain spaces)
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
@@ -178,7 +180,7 @@ function expand(html, page) {
     .replace(/\{\{year\}\}/g, String(new Date().getFullYear()))
     .replace(/\{\{faq\}\}/g, () => { page._faqPlaced = true; return renderFaq(page.faq); })
     .replace(/\{\{updated\}\}/g, () => `<p class="byline">${icon('calendar')} Updated <time datetime="${page.updated}">${fmtDate(page.updated)}</time> · Information from the Soundrich Hearing clinical team</p>`)
-    .replace(/\{\{site\.([\w.]+)\}\}/g, (_, p) => { const v = get(site, p); if (v == null) warnings.push(`${page.path}: unknown {{site.${p}}}`); return esc(v ?? ''); });
+    .replace(/\{\{site\.([\w.]+)\}\}/g, (_, p) => { const v = get(site, p); if (v == null) warnings.push(`${page.path}: unknown {{site.${p}}}`); return esc(Array.isArray(v) ? v.slice(0, -1).join(', ') + ' and ' + v.at(-1) : v ?? ''); });
 }
 // Blog index: one card per page with meta "article": true, newest first (meta "icon", "section", "cardText").
 function blogCards() {
@@ -260,7 +262,29 @@ const SOCIAL = JSON.parse(readFileSync(join(SRC, 'data/social-icons.json'), 'utf
 const svgRaw = (d, cls = '') => `<svg viewBox="0 0 24 24"${cls ? ` class="${cls}"` : ''} aria-hidden="true" focusable="false"><path d="${d}"/></svg>`;
 const waDefault = (page) => waLink(`Hello Soundrich Hearing, I'd like to book a free hearing test. (Page: ${page.title})`);
 
+function lpHeader() {
+  return `<header class="site-header lp-header">
+<nav class="navbar" aria-label="Main">
+<div class="nav-inner">
+<a href="/" class="logo"><img src="/assets/img/logo-200.webp" alt="${site.name} home" class="logo-img" width="200" height="80"></a>
+<a href="tel:${site.phone.e164}" class="nav-btn lp-call" data-track="call">${icon('phone', '')}<span>Call ${PHONE}</span></a>
+</div>
+</nav>
+</header>`;
+}
+
+const cookieLink = () => (site.gtmId ? '<button type="button" class="link-btn" data-consent-open>Cookie settings</button>' : '');
+
+function consentBanner() {
+  if (!site.gtmId) return '';
+  return `<div class="consent" id="consent" role="region" aria-label="Cookie choices" hidden>
+<p>We use cookies to measure calls, WhatsApp chats and bookings from our ads, so we can improve this website. No cookies are set for this unless you agree. <a href="/privacy-policy/#cookies">Privacy policy</a></p>
+<div class="consent-btns"><button type="button" class="btn btn--sm consent-no" data-consent="essential">Only essential</button><button type="button" class="btn btn--sm" data-consent="all">Accept</button></div>
+</div>`;
+}
+
 function header(page) {
+  if (page.layout === 'lp') return lpHeader();
   const cur = (href) => (page.path === href ? ' aria-current="page"' : '');
   const items = NAV.map((n) => n.children
     ? `<li class="has-drop"><a href="${n.href}"${cur(n.href)}>${n.label}</a><div class="dropdown">${n.children.map(([l, h]) => `<a href="${h}"${cur(h)}>${l}</a>`).join('')}</div></li>`
@@ -317,6 +341,12 @@ function breadcrumbs(page) {
 }
 
 function footer(page) {
+  if (page.layout === 'lp') return `<footer class="lp-footer">
+<div class="footer-bottom">
+<p>${site.name} · ${site.mainClinic.street}, ${site.mainClinic.locality}, ${site.mainClinic.city} – ${site.mainClinic.postalCode} · <a href="tel:${site.phone.e164}" data-track="call">${PHONE}</a> · ${site.hours.display}</p>
+<div class="footer-legal"><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms &amp; Conditions</a>${cookieLink()}</div>
+</div>
+</footer>`;
   const soc = [['Facebook', site.sameAs.find((u) => u.includes('facebook')), SOCIAL.facebook], ['Instagram', site.sameAs.find((u) => u.includes('instagram')), SOCIAL.instagram], ['LinkedIn', site.sameAs.find((u) => u.includes('linkedin')), SOCIAL.linkedin], ['Google Maps', site.googleMapsProfile, ICONS.pin.match(/d="([^"]+)"/)[1]]];
   return `<footer>
 <div class="footer-grid">
@@ -338,7 +368,7 @@ ${FOOTER_COLS.map(([h, links]) => `<div class="footer-col"><h2 class="footer-h">
 </div>
 <div class="footer-bottom">
 <p>&copy; ${new Date().getFullYear()} ${site.legalName}. All rights reserved.</p>
-<div class="footer-legal"><a href="/terms/">Terms &amp; Conditions</a><a href="/privacy-policy/">Privacy Policy</a></div>
+<div class="footer-legal"><a href="/terms/">Terms &amp; Conditions</a><a href="/privacy-policy/">Privacy Policy</a>${cookieLink()}</div>
 </div>
 </footer>`;
 }
@@ -400,6 +430,7 @@ ${page.ctaBand === false ? '' : expand('{{> cta-band}}', page)}
 ${footer(page)}
 ${floatAndBar(page)}
 ${expand('{{> booking-dialog}}', page)}
+${consentBanner()}
 </body>
 </html>
 `;
@@ -507,6 +538,8 @@ for (const file of walk(join(SRC, 'pages'))) {
   const rel = relative(join(SRC, 'pages'), file).split(sep).join('/');
   const path = rel === 'index.html' ? '/' : rel.endsWith('/index.html') ? '/' + rel.slice(0, -'index.html'.length) : '/' + rel;
   const page = { updated: BUILD_DATE, ...meta, path, crumb: meta.crumb || meta.title, _src: raw.slice(m[0].length), _file: rel };
+  // campaign landing pages: always noindex, minimal chrome, one goal
+  if (path.startsWith('/lp/')) Object.assign(page, { noindex: true, layout: 'lp', hideCrumbs: true });
   if (page.faq) page.faq = page.faq.map((f) => ({ q: expand(f.q, page), a: expand(f.a, page) }));
   if (page.title.length > 60) warnings.push(`${path}: title ${page.title.length} chars (>60)`);
   if (page.description.length > 160) warnings.push(`${path}: description ${page.description.length} chars (>160)`);
