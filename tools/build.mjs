@@ -272,7 +272,7 @@ const clinicId = (c) => abs(`/clinics/${c.id}/#clinic`);
 const orgNode = () => ({
   '@type': 'MedicalOrganization', '@id': ORG_ID, name: site.name, legalName: site.legalName, url: abs('/'),
   logo: { '@type': 'ImageObject', url: abs('/assets/img/logo-600.png'), width: 600, height: 241 },
-  image: abs('/assets/img/og-default.jpg'), email: site.email, telephone: site.phone.e164, sameAs: site.sameAs,
+  image: abs('/assets/img/og-default.jpg'), email: site.email, telephone: site.phone.e164, sameAs: [...site.sameAs, ...site.contactClinics.map((c) => c.gbpUrl).filter(Boolean)],
   medicalSpecialty: 'Otolaryngologic',
   contactPoint: [{ '@type': 'ContactPoint', telephone: site.phone.e164, contactType: 'customer service', areaServed: 'IN', availableLanguage: ['en', 'hi'] }],
   brand: site.brands.map((b) => ({ '@type': 'Brand', name: b })),
