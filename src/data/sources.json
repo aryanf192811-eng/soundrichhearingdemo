@@ -11,5 +11,8 @@
   "nidcd-age": { "name": "Age-related hearing loss (presbycusis)", "publisher": "NIDCD, US National Institutes of Health", "url": "https://www.nidcd.nih.gov/health/age-related-hearing-loss" },
   "nidcd-aids": { "name": "Hearing aids", "publisher": "NIDCD, US National Institutes of Health", "url": "https://www.nidcd.nih.gov/health/hearing-aids" },
   "nidcd-baby": { "name": "Your baby's hearing screening and next steps", "publisher": "NIDCD, US National Institutes of Health", "url": "https://www.nidcd.nih.gov/health/your-babys-hearing-screening" },
-  "nidcd-ci": { "name": "Cochlear implants", "publisher": "NIDCD, US National Institutes of Health", "url": "https://www.nidcd.nih.gov/health/cochlear-implants" }
+  "nidcd-ci": { "name": "Cochlear implants", "publisher": "NIDCD, US National Institutes of Health", "url": "https://www.nidcd.nih.gov/health/cochlear-implants" },
+  "who-safe-listening": { "name": "Deafness and hearing loss: safe listening (questions and answers)", "publisher": "World Health Organization", "url": "https://www.who.int/news-room/questions-and-answers/item/deafness-and-hearing-loss-safe-listening" },
+  "asha-audiogram": { "name": "Audiogram", "publisher": "American Speech-Language-Hearing Association", "url": "https://www.asha.org/public/hearing/audiogram/" },
+  "asha-degree": { "name": "Degree of hearing loss", "publisher": "American Speech-Language-Hearing Association", "url": "https://www.asha.org/public/hearing/degree-of-hearing-loss/" }
 }

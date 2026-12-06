@@ -485,3 +485,23 @@ a.card:hover::after, a.card:focus-visible::after { transform: scaleX(1); }
 .sources-list { padding-left: 1.2rem; display: grid; gap: 8px; font-size: 0.9rem; }
 .sources-list a { color: var(--teal-text); font-weight: 600; text-underline-offset: 3px; }
 .sources-list span { color: var(--body-ink); }
+
+/* ---------- Blog hub: featured post, topic chips, post meta ---------- */
+.post-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 14px; font-size: .85rem !important; color: var(--slate) !important; }
+.post-meta svg { width: 15px; height: 15px; fill: var(--teal); flex: none; }
+.post-featured { list-style: none; }
+.post-featured .post-card { border-left: 4px solid var(--gold); }
+@media (min-width: 768px) {
+  .post-featured .post-card { display: grid; grid-template-columns: auto 1fr; column-gap: 28px; padding: 36px; }
+  .post-featured .post-card > * { grid-column: 2; }
+  .post-featured .post-card > .icon-chip { grid-column: 1; grid-row: 1 / span 6; width: 72px; height: 72px; border-radius: 18px; }
+  .post-featured .post-card > .icon-chip svg { width: 36px; height: 36px; }
+  .post-featured .post-card h3 { font-size: 1.5rem; }
+  .post-featured .post-card p { font-size: 1rem; max-width: 62ch; }
+}
+.topic-chips ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; list-style: none; margin: 0 0 8px; padding: 0; }
+.topic-chips a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; border-radius: 999px; background: #fff; border: 1px solid var(--teal-mid); color: var(--teal-text); font-weight: 600; font-size: .92rem; text-decoration: none; transition: background .2s, color .2s; }
+.topic-chips a:hover, .topic-chips a:focus-visible { background: var(--teal); color: #fff; }
+.topic-chips a span { display: inline-flex; min-width: 22px; height: 22px; padding: 0 6px; align-items: center; justify-content: center; border-radius: 999px; background: var(--teal-light); color: var(--teal-deeper); font-size: .78rem; }
+.topic-block { margin-top: 40px; scroll-margin-top: 110px; }
+.topic-title { font-size: 1.35rem; color: var(--charcoal); margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid var(--teal-light); }

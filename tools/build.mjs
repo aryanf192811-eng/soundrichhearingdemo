@@ -91,10 +91,10 @@ const NAV = [
     ['Patna', '/clinics/patna/'],
     ['Areas we serve', '/areas/'],
   ] },
+  { label: 'Blog', href: '/blog/' },
   { label: 'About', href: '/about/', children: [
     ['About us', '/about/'],
     ['FAQs', '/faq/'],
-    ['Blog', '/blog/'],
     ['Contact', '/contact/'],
     ['Book appointment', '/book-appointment/'],
   ] },
@@ -201,6 +201,8 @@ function expand(html, page) {
     .replace(/\{\{test-duration\}\}/g, site.testDuration)
     .replace(/\{\{clinic-cards(?:\s+([\w,-]+))?\}\}/g, (_, ids) => clinicCards(ids))
     .replace(/\{\{blog-cards(?:\s+(\d+))?\}\}/g, (_, n) => blogCards(n ? +n : Infinity))
+    .replace(/\{\{blog-featured\}\}/g, () => blogFeatured())
+    .replace(/\{\{blog-topics\}\}/g, () => blogTopics())
     .replace(/\{\{year\}\}/g, String(new Date().getFullYear()))
     // {{faq}} renders every question; {{faq 0-5}} renders a slice, for pages that group questions under several headings
     .replace(/\{\{faq(?:\s+(\d+)-(\d+))?\}\}/g, (_, a, b) => { page._faqPlaced = true; return renderFaq(a ? page.faq.slice(+a, +b) : page.faq); })
@@ -213,10 +215,28 @@ function expand(html, page) {
     })
     .replace(/\{\{site\.([\w.]+)\}\}/g, (_, p) => { const v = get(site, p); if (v == null) warnings.push(`${page.path}: unknown {{site.${p}}}`); return esc(Array.isArray(v) ? v.slice(0, -1).join(', ') + ' and ' + v.at(-1) : v ?? ''); });
 }
-// Blog index: one card per page with meta "article": true, newest first (meta "icon", "section", "cardText").
+// Blog: every page with meta "article": true is a post (meta "icon", "section", "cardText", "published").
+// {{blog-cards N}} = newest N posts; {{blog-featured}} = the post with meta "featured": true (else the newest) as a wide card;
+// {{blog-topics}} = topic chips plus one section of cards per "section", in TOPIC_ORDER.
+const TOPIC_ORDER = ['Hearing aids', 'Buying a hearing aid', 'Living with hearing aids', 'Hearing aid care', 'Hearing loss', 'Hearing tests', 'Family and carers'];
+const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const blogPosts = () => pages.filter((p) => p.article).sort((a, b) => (b.published || b.updated).localeCompare(a.published || a.updated) || a.path.localeCompare(b.path));
+const readMins = (p) => Math.max(2, Math.round(((p._src || '') + ' ' + (p.faq || []).map((f) => f.q + ' ' + f.a).join(' ')).replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>|\{\{[^}]*\}\}/g, ' ').split(/\s+/).filter(Boolean).length / 200));
+const postMeta = (p) => `<p class="post-meta">${icon('calendar', 'i')}<time datetime="${p.published || p.updated}">${fmtDate(p.published || p.updated)}</time> · ${readMins(p)} min read</p>`;
+const postCard = (p, cls = '') => `<li${cls ? ` class="${cls}"` : ''}><a class="card card--hover post-card" href="${p.path}"><span class="icon-chip">${icon(p.icon || 'ear', 'i')}</span><p class="card-tag">${esc(p.section || 'Guide')}</p><h3>${esc(p.crumb)}</h3><p>${esc(p.cardText || p.description)}</p>${postMeta(p)}<span class="link-arrow">Read the guide ${icon('arrow', 'i')}</span></a></li>`;
 function blogCards(limit = Infinity) {
-  const posts = pages.filter((p) => p.article).sort((a, b) => (b.published || b.updated).localeCompare(a.published || a.updated) || a.path.localeCompare(b.path)).slice(0, limit);
-  return `<ul class="grid-3">${posts.map((p) => `<li><a class="card card--hover" href="${p.path}"><span class="icon-chip">${icon(p.icon || 'ear', 'i')}</span><p class="card-tag">${esc(p.section || 'Guide')}</p><h3>${esc(p.crumb)}</h3><p>${esc(p.cardText || p.description)}</p><span class="link-arrow">Read the guide ${icon('arrow', 'i')}</span></a></li>`).join('')}</ul>`;
+  return `<ul class="grid-3">${blogPosts().slice(0, limit).map((p) => postCard(p)).join('')}</ul>`;
+}
+function blogFeatured() {
+  const posts = blogPosts(); const p = posts.find((x) => x.featured) || posts[0];
+  return p ? `<ul class="post-featured">${postCard(p, 'is-featured')}</ul>` : '';
+}
+function blogTopics() {
+  const posts = blogPosts();
+  const topics = [...new Set(posts.map((p) => p.section || 'Guide'))].sort((a, b) => ((TOPIC_ORDER.indexOf(a) + 1) || 99) - ((TOPIC_ORDER.indexOf(b) + 1) || 99));
+  const chips = `<nav class="topic-chips" aria-label="Blog topics"><ul>${topics.map((t) => `<li><a href="#topic-${slug(t)}">${esc(t)} <span>${posts.filter((p) => (p.section || 'Guide') === t).length}</span></a></li>`).join('')}</ul></nav>`;
+  const sections = topics.map((t) => `<div class="topic-block" id="topic-${slug(t)}"><h3 class="topic-title">${esc(t)}</h3><ul class="grid-3">${posts.filter((p) => (p.section || 'Guide') === t).map((p) => postCard(p)).join('')}</ul></div>`).join('');
+  return chips + sections;
 }
 // Key-facts strip: meta "facts": [[icon, value, label], ...] renders as glass tiles at the bottom
 // of the page hero (inside its first </section>), so every page shows them in the same place.
@@ -371,6 +391,7 @@ ${items}
 <a href="/hearing-aid-price/">Hearing Aid Price</a>
 <a href="/services/">Our Services</a>
 <a href="/services/hearing-test/">Hearing Test</a>
+<a href="/blog/">Hearing Care Blog</a>
 <a href="/about/">About Soundrich</a>
 <a href="/contact/">Contact &amp; Clinics</a>
 <a href="/book-appointment/" class="mm-cta" data-book>Book Free Consultation</a>

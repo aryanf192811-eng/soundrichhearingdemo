@@ -424,7 +424,7 @@
     },
     {
       "source": "/best-hearing-aid-styles-for-people-who-wear-glasses/",
-      "destination": "/hearing-aids/",
+      "destination": "/blog/hearing-aids-with-glasses/",
       "statusCode": 301
     },
     {
@@ -494,7 +494,7 @@
     },
     {
       "source": "/choosing-the-best-hearing-aid-for-your-needs/",
-      "destination": "/hearing-aids/",
+      "destination": "/blog/hearing-aid-buying-checklist/",
       "statusCode": 301
     },
     {
@@ -504,7 +504,7 @@
     },
     {
       "source": "/choosing-the-right-hearing-aid-for-you/",
-      "destination": "/hearing-aids/",
+      "destination": "/blog/hearing-aid-buying-checklist/",
       "statusCode": 301
     },
     {
@@ -514,7 +514,7 @@
     },
     {
       "source": "/comprehensive-guide-how-audiologists-conduct-hearing-assessments/",
-      "destination": "/clinics/",
+      "destination": "/blog/how-to-read-an-audiogram/",
       "statusCode": 301
     },
     {
@@ -674,7 +674,7 @@
     },
     {
       "source": "/hearing-aid-buying-guide-avoid-costly-mistakes-choose-the-right-device/",
-      "destination": "/hearing-aid-price/",
+      "destination": "/blog/hearing-aid-buying-checklist/",
       "statusCode": 301
     },
     {
@@ -754,7 +754,7 @@
     },
     {
       "source": "/hearing-aid-machines-features-benefits-buying-guide/",
-      "destination": "/hearing-aids/",
+      "destination": "/blog/hearing-aid-buying-checklist/",
       "statusCode": 301
     },
     {
@@ -784,12 +784,12 @@
     },
     {
       "source": "/hearing-aids-for-old-people-a-friendly-guide-to-better-hearing-in-your-golden-years/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-aids/seniors/",
       "statusCode": 301
     },
     {
       "source": "/hearing-aids-how-to-choose-the-right-one/",
-      "destination": "/hearing-aids/",
+      "destination": "/blog/hearing-aid-buying-checklist/",
       "statusCode": 301
     },
     {
@@ -864,7 +864,7 @@
     },
     {
       "source": "/how-audiologists-help-seniors-stay-socially-connected-a-complete-guide-to-hearing-care-and-healthy-ageing/",
-      "destination": "/clinics/",
+      "destination": "/blog/parent-refuses-hearing-aid/",
       "statusCode": 301
     },
     {
@@ -934,7 +934,7 @@
     },
     {
       "source": "/how-to-choose-the-right-hearing-aid-for-your-lifestyle/",
-      "destination": "/hearing-aids/",
+      "destination": "/blog/hearing-aid-buying-checklist/",
       "statusCode": 301
     },
     {
@@ -954,7 +954,7 @@
     },
     {
       "source": "/how-to-travel-with-hearing-aids-airport-flight-and-holiday-tips/",
-      "destination": "/hearing-aids/",
+      "destination": "/blog/travelling-with-hearing-aids/",
       "statusCode": 301
     },
     {
@@ -1064,7 +1064,7 @@
     },
     {
       "source": "/protect-your-ears-know-about-the-dangers-of-overusing-earphones-and-how-to-avoid-them-2/",
-      "destination": "/hearing-loss/noise-induced/",
+      "destination": "/blog/earphones-hearing-loss/",
       "statusCode": 301
     },
     {
@@ -1114,7 +1114,7 @@
     },
     {
       "source": "/setting-the-record-straight-on-hearing-aid-misconceptions-and-myths/",
-      "destination": "/hearing-aids/",
+      "destination": "/blog/hearing-aid-myths/",
       "statusCode": 301
     },
     {
@@ -2129,7 +2129,7 @@
     },
     {
       "source": "/tag/hearing-aids-for-old-people/",
-      "destination": "/hearing-aids/",
+      "destination": "/hearing-aids/seniors/",
       "statusCode": 301
     },
     {

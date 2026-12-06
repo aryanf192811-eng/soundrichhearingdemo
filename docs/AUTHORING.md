@@ -30,6 +30,17 @@ Pages are **content fragments** in `src/pages/`; `node tools/build.mjs` wraps th
 - `schema` holds extra JSON-LD nodes (e.g. `Service`, `ItemList`, `Product`/`Offer`, `Brand`). Organization, WebSite, WebPage and BreadcrumbList are added automatically.
 - Set `"clinic": true` only on pages about the clinic or its contact details (adds the MedicalClinic node).
 
+## Blog posts (`src/pages/blog/<slug>/index.html`)
+A page is a blog post when its meta has `"article": true`. Extra meta for posts:
+- `"breadcrumb": [["Blog", "/blog/"]]`, `"published": "YYYY-MM-DD"` (and `"updated"`).
+- `"section"`: the topic. Use one of `TOPIC_ORDER` in `tools/build.mjs`: Hearing aids, Buying a hearing aid, Living with hearing aids, Hearing aid care, Hearing loss, Hearing tests, Family and carers. A new topic name creates a new topic block on the hub automatically.
+- `"icon"`, `"cardText"` (one sentence for the card), optional `"sources"` (keys from `src/data/sources.json`, only sources the page agrees with).
+- `"featured": true` on **one** post puts it in the hub's "Just published" slot (otherwise the newest post).
+- Posts get BlogPosting schema, the reviewer byline (`{{updated}}`) and a reading time automatically.
+- Shape: hero with Call + WhatsApp, then question-style H2s each followed by a 40–60 word `.answer`, then detail (tables as real `<table>`), then `{{faq}}` (include one Hinglish question). Link to the matching hub/service pages.
+- Tokens on the hub: `{{blog-featured}}`, `{{blog-topics}}` (chips + topic sections), `{{blog-cards N}}` (newest N, used on the home page).
+- If the old WordPress site had posts on the same topic, add a rule in `tools/redirects.mjs` (blog block) so they 301 to the new post.
+
 ## Tokens
 | Token | Output |
 |---|---|
@@ -37,7 +48,7 @@ Pages are **content fragments** in `src/pages/`; `node tools/build.mjs` wraps th
 | `{{site.priceFrom}}`, `{{site.stats.clients}}`, `{{site.mainClinic.street}}` … | any value from site.json |
 | `{{wa}}` / `{{wa:Custom prefill text}}` | a WhatsApp link with a prefilled message (default mentions the page) |
 | `{{img key\|Alt text\|sizes=(min-width: 992px) 560px, 100vw}}` | a responsive AVIF/WebP `<picture>` with width/height. Add `eager` only for an above-the-fold LCP image. Keys are in `src/data/images.json` |
-| `{{icon name}}` | inline SVG: phone whatsapp mail clock pin check arrow star menu close calendar shield home ear chevron wallet user |
+| `{{icon name}}` | inline SVG: alert battery bluetooth child medical tv chat noise wrench globe phone whatsapp mail clock pin check arrow star menu close calendar shield home ear chevron wallet user |
 | `{{faq}}` `{{updated}}` | FAQ accordion; "Updated <date>" byline |
 | `{{> booking-form}}` | the booking form (WhatsApp hand-off) |
 

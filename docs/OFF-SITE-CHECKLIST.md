@@ -69,7 +69,10 @@ Update each listing to the exact details in section 0, then send the listing lin
 
 Reviews are the strongest local ranking signal after distance, and they persuade new patients.
 
-- [ ] In each Google Business Profile, open **Ask for reviews** and copy the short review link.
+- [x] Review links (copied 2026-12-07):
+  - Dwarka: https://g.page/r/CWLm5NSuL1H4EBM/review
+  - Uttam Nagar: https://g.page/r/CRa5iM_63-eUEBM/review
+- [ ] For the printable QR code, use **Get QR code** on each Business Profile (Google's own code, free), or any QR maker with the link above.
 - [ ] Print a small card or standee with a QR code for that link, for each reception desk.
 - [ ] Send this WhatsApp message one or two days after a fitting or test (replace the link):
 

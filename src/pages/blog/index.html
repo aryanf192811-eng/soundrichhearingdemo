@@ -4,9 +4,9 @@
   "description": "Plain-language guides on hearing aids, hearing loss and hearing aid care from the Soundrich Hearing team: cleaning, adjusting, implants and more.",
   "ogTitle": "Hearing care guides from the Soundrich Hearing team",
   "crumb": "Blog",
-  "facts": [["ear", "8 guides", "Hearing aids and hearing loss"], ["check", "Plain language", "Short answers first"], ["calendar", "Updated", "Reviewed for 2026"], ["chat", "Questions?", "Ask us on WhatsApp"]],
+  "facts": [["ear", "15 guides", "Hearing aids and hearing loss"], ["check", "Plain language", "Short answers first"], ["calendar", "Updated", "Reviewed for 2026"], ["chat", "Questions?", "Ask us on WhatsApp"]],
   "type": "CollectionPage",
-  "updated": "2026-12-05"
+  "updated": "2026-12-07"
 }
 -->
 <section class="page-hero" aria-labelledby="hero-h">
@@ -22,17 +22,28 @@
   </div>
 </section>
 
-<section class="section" aria-labelledby="posts-h">
+<section class="section" aria-labelledby="new-h">
   <div class="container">
     <div class="section-head">
-      <p class="eyebrow">Latest guides</p>
-      <h2 id="posts-h" class="section-title">Guides to hearing aids and hearing loss</h2>
+      <p class="eyebrow">Newest guide</p>
+      <h2 id="new-h" class="section-title">Just published</h2>
     </div>
-    {{blog-cards}}
+    {{blog-featured}}
   </div>
 </section>
 
-<section class="section section--mist" aria-labelledby="hubs-h">
+<section class="section section--mist" aria-labelledby="posts-h">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Browse by topic</p>
+      <h2 id="posts-h" class="section-title">Guides to hearing aids and hearing loss</h2>
+      <div class="answer"><p>Every guide is written in plain language, starts with a short answer and is reviewed by our RCI-registered audiologist. Pick a topic below, or ask us your question on WhatsApp and we will reply during clinic hours.</p></div>
+    </div>
+    {{blog-topics}}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="hubs-h">
   <div class="container">
     <div class="section-head">
       <p class="eyebrow">Main topics</p>

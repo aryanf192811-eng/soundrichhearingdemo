@@ -1,14 +1,12 @@
-# Handoff (updated 2026-12-06)
+# Handoff (updated 2026-12-07)
 
-## Start here next session (2026-12-07)
-Current focus: **optimising the Dwarka and Uttam Nagar Google Business Profiles** (main account). Google Ads is **on hold** until the owner gives domain access.
-1. **Browser:** the Playwright MCP browser is isolated, so the user signs in again to the main account (soundrichhearing@… — see memory, never the employee account).
-2. **Dwarka description (not saved yet):** open `https://business.google.com/n/12559500738873576741/profile?fid=17893135222462277218&authuser=0` → Edit profile. The edit panel is an iframe whose URL contains `local/business/12559500738873576741/e`. Click "Edit Description", click the textbox, Ctrl+A, Delete, type the text with `keyboard.insertText` (`fill()` doesn't register), Save. If an earlier edit is still "pending", Google keeps the old text; wait and retry. Text to use (585 chars):
-   > Soundrich Hearing, Dwarka (Sunview Apartment, Pocket-4, Sector-11) is our main hearing aid centre in South West Delhi. We offer free basic hearing tests (20–30 minutes), hearing aid trials, fitting, programming and servicing, including hearing aids bought elsewhere. Our audiologist, Mr. Mritunjay Kumar (BASLP, RCI CRR No. A14052), helps you choose the right device from Signia, Phonak, Oticon, ReSound, Widex and Starkey, with EMI options. BERA and ASSR tests are also available. For elderly parents we offer free home visits across Delhi NCR. Open Monday to Saturday, 10 AM to 6 PM.
-3. **Check Dwarka website link went live:** `https://soundrichhearing.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp_dwarka`.
-4. **Review links:** in each profile click "Ask for reviews" and copy the `https://g.page/r/…/review` link (the automated scrape didn't capture it). Then make a printable QR card for each counter and add the links to `docs/OFF-SITE-CHECKLIST.md`.
-5. **Ask the owner** the GBP questions under "Still open" below, then apply the answers.
-6. Update this file and commit + push (no Co-Authored-By trailer).
+## Start here next session
+Business Profiles are optimised (see "Google Business Profiles" below); the blog is now a top-level section with 15 guides. Google Ads stays **on hold** until the owner gives domain access.
+1. **Browser:** the Playwright MCP browser is isolated, so the user signs in again to the main account (see memory; never the employee account).
+2. **Verify the categories went live** on both profiles (Edit profile → Business category should list Audiologist, Hearing aid repair service, Speech & Hearing Specialist without "pending").
+3. **Blog:** keep publishing. Good next topics with search demand and no page yet: rechargeable vs battery hearing aids, hearing aid for children (school tips), ear wax and hearing, PTA test explained, hearing aid batteries (sizes), tinnitus relief tips, hearing aid accessories (TV streamers). Rules: `docs/AUTHORING.md` "Blog posts".
+4. **Owner items:** new photos for both profiles, a weekly Business Profile post, Uttam Nagar's opening date (unknown; left blank), printing the review QR cards (`docs/OFF-SITE-CHECKLIST.md` §5).
+5. Update this file and commit + push (no Co-Authored-By trailer).
 
 ## Where things are
 - **GitHub:** https://github.com/aryanf192811-eng/soundrichhearingdemo, branch `main`. The approved demo is tagged `demo-approved` (commit 17ba79d).
@@ -17,7 +15,7 @@ Current focus: **optimising the Dwarka and Uttam Nagar Google Business Profiles*
 - **Local:** `npm run build`, then `npm run serve`, then http://localhost:8080.
 - **The repo root is the website.** Generated pages sit at the root; sources are in `src/`. The layout is in `CLAUDE.md` and the page-writing rules are in `docs/AUTHORING.md`.
 
-## Built: 70 pages (incl. 6 area pages + hub, second opinion, 4 Hindi pages)
+## Built: 77 pages (incl. 6 area pages + hub, second opinion, 4 Hindi pages, 15 blog guides)
 - **Home**, about, contact, book appointment, privacy, terms, 404.
 - **Hearing aids:**
   - types hub
@@ -43,6 +41,7 @@ Current focus: **optimising the Dwarka and Uttam Nagar Google Business Profiles*
   - tinnitus
 - **Clinics:** hub, Dwarka, Uttam Nagar, and the tie-up centres.
 - **Blog:** the hub (cards generated from pages with `"article": true`, plus BlogPosting schema) and eight guides that consolidate the old WordPress posts: care and cleaning, hearing aids vs cochlear implants, untreated hearing loss, getting used to hearing aids, hearing loss in one ear, how hearing aids work, online vs clinic, and mild hearing loss. Old posts 301 to the matching guide, or else to `/blog/`.
+- **Blog section (2026-12-07, client asked for a dedicated blog):** "Blog" is now a top-level menu item (desktop and mobile). The hub shows a featured post (`"featured": true`), topic chips with counts and one block of cards per topic, and each card shows date and reading time. Seven new guides: how to read an audiogram, when a parent refuses a hearing aid (featured), hearing aid myths, hearing aids with glasses, travelling with hearing aids, earphones and hearing loss (WHO safe listening limits), and a 10-question buying checklist. Old WordPress posts on these topics now 301 to them. New sources: WHO safe listening, ASHA audiogram and degree of hearing loss.
 - **Added Dec 2026 (round 2):**
   - BERA test, OAE newborn screening, a FAQ hub (questions grouped with `{{faq 0-3}}` slices) and Signia vs Oticon.
   - The first Hindi page, `/hi/hearing-aid-price/`. Pages take `"lang": "hi-IN"` and `"alternates": {"en-IN": "/path/"}`; the build adds the reverse hreflang to the English page plus x-default.
@@ -125,8 +124,8 @@ Current focus: **optimising the Dwarka and Uttam Nagar Google Business Profiles*
 - **Tags load on first interaction only** (no idle fallback), so Lighthouse stays 100.
 - **Google Ads:** the main account has an old **cancelled** account 491-554-4470 (2024 campaigns, about ₹32k spent, shows outstanding payments). The employee account has 577-371-6621, stuck in the signup wizard (no billing), which can't be transferred until setup finishes, so don't use it. Owner to decide: reactivate 491-554-4470 (keeps account history, but settle the dues first) or create a new account under the main mail. Then add Ads conversion tags (AW- ID + labels) to `tools/gtm-container.mjs` and link GA4 ↔ Ads.
 - **Google Business Profiles (main account has access, 2026-12-06):** Dwarka (business ID 12559500738873576741, fid 17893135222462277218; 4.9★, 184 reviews, ~3,718 interactions) and Uttam Nagar (business ID 11724938020830317014, fid 10729790905550158102; 4.9★, 45 reviews, ~733 interactions). Both verified; name, address and phone match `site.json`; both have the WhatsApp chat link `wa.me/919811224051`. Site links them via `gbpUrl` (maps cid). Edits go "pending" for ~10 min and a new edit can't replace a pending one.
-  - **Done 2026-12-06:** Uttam Nagar Sunday → Closed (live); Uttam Nagar website → `…/?utm_source=google&utm_medium=organic&utm_campaign=gbp_uttam_nagar` (live); Uttam Nagar description rewritten (live); Dwarka website → `…&utm_campaign=gbp_dwarka` (pending review).
-  - **Not done:** Dwarka description (see "Start here"). Draft texts are also in `reports/gbp-desc.json` (gitignored).
+  - **Done 2026-12-06/07 (both profiles unless noted):** descriptions rewritten (live); website links with UTM tags `utm_campaign=gbp_dwarka` / `gbp_uttam_nagar` (live); Uttam Nagar Sunday → Closed (live); secondary categories **Audiologist, Hearing aid repair service, Speech & Hearing Specialist** added 2026-12-07 (pending Google review; primary stays Hearing Aid Shop). Review links are in `docs/OFF-SITE-CHECKLIST.md` §5.
+  - **Owner confirmed 2026-12-07:** delivery and in-store pick-up are true (keep); 098112 24059 is the backup number for when the main line doesn't work (keep as secondary).
   - **Later, once the domain points to Vercel:** switch each profile's website to its clinic page (`/clinics/dwarka/`, `/clinics/uttam-nagar/`, keep the UTM tags) and add a booking link.
   - Tie-up centres (Noida, Varanasi, Ahmedabad, Patna) get **no** profiles: the owner passes those leads on personally.
 
@@ -138,11 +137,8 @@ Current focus: **optimising the Dwarka and Uttam Nagar Google Business Profiles*
 
 ## Still open (ask the owner)
 - Google Ads budget and billing; optionally the Meta Pixel ID.
-- **Google Business Profiles** (access granted; questions from the 2026-12-06 audit):
-  - Dwarka lists "Offers delivery" and "In-store pick-up", Uttam Nagar "Offers delivery". True? If not, remove them.
-  - Secondary phone 098112 24059 is on a profile: whose is it, keep or remove? (Left untouched.)
-  - Add secondary categories ("Audiologist", "Hearing aid repair service")? Only "Hearing Aid Shop" is set; category changes can trigger re-verification.
-  - New photos (Dwarka's last upload was ~187 days ago); a weekly post routine; Uttam Nagar has no opening date.
+- **Google Business Profiles:**
+  - New photos (Dwarka's last upload was ~187 days ago); a weekly post routine; Uttam Nagar's opening date (Dwarka: 4 April 2021).
 - Domain access: DNS for Vercel and Search Console verification.
 - BERA and ASSR fees: publish them or not.
 - Fee for servicing hearing aids bought elsewhere (publish or not).
