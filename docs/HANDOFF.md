@@ -1,7 +1,7 @@
 # Handoff (updated 2026-12-07)
 
 ## Start here next session
-Business Profiles are optimised (see "Google Business Profiles" below); the blog is now a top-level section with 15 guides. Google Ads stays **on hold** until the owner gives domain access.
+**Next session starts when the owner gives domain access.** Then: connect the domain in Vercel, verify Search Console + Bing (fill `site.verification`), submit the sitemap, run IndexNow, switch both Business Profile websites to `/clinics/dwarka/` and `/clinics/uttam-nagar/` (keep UTM tags), test a live lead, then Google Ads. Before launch, Mr. Mritunjay Kumar should read the health pages and blog guides he is named on. Business Profiles are optimised and the blog has 15 guides.
 1. **Browser:** the Playwright MCP browser is isolated, so the user signs in again to the main account (see memory; never the employee account).
 2. **Verify the categories went live** on both profiles (Edit profile → Business category should list Audiologist, Hearing aid repair service, Speech & Hearing Specialist without "pending").
 3. **Blog:** keep publishing. Good next topics with search demand and no page yet: rechargeable vs battery hearing aids, hearing aid for children (school tips), ear wax and hearing, PTA test explained, hearing aid batteries (sizes), tinnitus relief tips, hearing aid accessories (TV streamers). Rules: `docs/AUTHORING.md` "Blog posts".
@@ -144,7 +144,7 @@ Business Profiles are optimised (see "Google Business Profiles" below); the blog
 - Fee for servicing hearing aids bought elsewhere (publish or not).
 - Other audiologists at each centre (optional, for the About team section).
 - Tie-up centres: their own phone numbers, or the main number?
-- Google Business Profile, Justdial and Practo links, to add to `sameAs` once verified.
+- Justdial and Practo links, to add to `sameAs` (both Business Profiles are already in the organisation `sameAs`, 2026-12-07).
 
 ## Strategy
 `docs/GROWTH-PLAN.md` holds the prioritised growth plan (P0–P2), the reasoning behind the home page structure and the monthly KPIs.
