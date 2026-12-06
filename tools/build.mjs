@@ -722,8 +722,8 @@ emit('vercel.json', JSON.stringify({
   trailingSlash: true,
   headers: [
     { source: '/(.*)', headers: sec },
-    // the vercel.app preview/demo hosts must never compete with the real domain in search
-    { source: '/(.*)', has: [{ type: 'host', value: '.*\\.vercel\\.app' }], headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] },
+    // No noindex on the vercel.app host (owner, 2026-12-07): clients audit the preview, so it must score SEO 100.
+    // Every page's canonical points at the real domain, so search engines consolidate there.
     // asset URLs carry ?v=<content hash> (see versionAssets), so they can be cached for a year
     { source: '/assets/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
     { source: '/(robots.txt|sitemap.xml|llms.txt|site.webmanifest)', headers: [{ key: 'Cache-Control', value: 'public, max-age=3600' }] },
