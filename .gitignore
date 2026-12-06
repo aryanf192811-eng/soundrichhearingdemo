@@ -9,7 +9,7 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# Raw scrape (94 MB) and the local demo archive: the pipeline's sources are in src/images-source,
+# Old-site blog images (86 MB, mostly stock) and the local demo archive stay out of git; old-site brand and page photos are kept in research/assets/.
 # and the demo's full history lives in git (commit 17ba79d) and at soundrichhearingdemo.vercel.app
-research/assets/
+research/assets/blog/
 research/design-reference/
