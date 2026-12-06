@@ -65,7 +65,7 @@ Current status and next steps: **read `docs/HANDOFF.md` first.**
   - `images.mjs`: the image pipeline, writing to `assets/img`.
   - `serve.mjs`: local server with compression.
   - `validate-html.mjs`: runs html-validate on the generated pages.
-- `research/design-reference/soundrichhearingdemo-ORIGINAL-DEMO/`: the original single-page demo, approved by the client. **Reference only; do not edit.** Its look is the visual source of truth, and only `tools/images.mjs` reads its photos.
+- `research/design-reference/soundrichhearingdemo-ORIGINAL-DEMO/`: the original single-page demo, approved by the client. **Reference only; do not edit.** Its look is the visual source of truth. This folder is local only (gitignored); the demo is in git history (commit 17ba79d) and live at soundrichhearingdemo.vercel.app, and the photos the image pipeline needs are tracked in `src/images-source/`.
 - `research/`: demo audit, competitor SEO analysis, scraped content and assets.
 - `design-system/soundrich-hearing/`: MASTER.md, plus `pages/*.md` overrides.
 - `docs/`: HANDOFF.md (status) and AUTHORING.md (how to write pages).
