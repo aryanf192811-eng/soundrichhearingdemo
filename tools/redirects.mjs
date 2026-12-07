@@ -21,6 +21,12 @@ const RULES = [
   [/signia.*-vs-.*phonak|phonak.*-vs-.*signia/, ['/hearing-aids/brands/phonak-vs-signia/']],
   [/oticon.*-vs-.*phonak|phonak.*-vs-.*oticon/, ['/hearing-aids/brands/oticon-vs-phonak/']],
   // blog articles (before brands and conditions, so a topic post lands on its matching guide)
+  [/pta-test|pure-tone/, ['/services/pta-test/', '/services/hearing-test/']],
+  [/tympanomet|impedance/, ['/services/tympanometry/', '/services/hearing-test/']],
+  [/ear-?wax|cerumen/, ['/blog/ear-wax-and-hearing-loss/', '/hearing-loss/']],
+  [/battery|batteries/, ['/blog/hearing-aid-batteries-sizes-guide/', '/blog/hearing-aid-care-cleaning/']],
+  [/hearing-aids-for-kids|childrens-hearing-aid|hearing-aids-for-children/, ['/blog/hearing-aids-for-children-school/', '/hearing-loss/children/']],
+  [/entry-level-vs-premium-rechargeable|rechargeable-hearing-aids-a-truly/, ['/blog/rechargeable-vs-battery-hearing-aids/', '/hearing-aids/rechargeable-bluetooth/']],
   [/myth|misconception/, ['/blog/hearing-aid-myths/', '/hearing-aids/']],
   [/glasses|spectacle/, ['/blog/hearing-aids-with-glasses/', '/hearing-aids/']],
   [/travel|airport|flight|holiday/, ['/blog/travelling-with-hearing-aids/', '/hearing-aids/']],

@@ -28,12 +28,12 @@
       <p class="hero-sub">Trusted Hearing Aid Experts &amp; Free Hearing Tests</p>
       <p class="hero-para">Advanced hearing tests, world-class brands and personalised fitting by our audiologists, with home visits and lifelong after-sales support.</p>
       <ul class="hero-trust-row home-trust-row">
+        <li class="hero-badge-pill">{{icon star}} {{site.googleRating.value}} on Google · {{site.googleRating.count}} reviews</li>
         <li class="hero-badge-pill">{{icon check}} {{site.stats.clients}} happy clients</li>
-        <li class="hero-badge-pill">{{icon check}} {{site.stats.satisfaction}} satisfaction</li>
-        <li class="hero-badge-pill">{{icon check}} {{site.stats.centres}} locations</li>
+        <li class="hero-badge-pill">{{icon check}} Free hearing test</li>
       </ul>
       <div class="hero-actions home-hero-actions">
-        <a href="{{tel}}" class="btn-gold" data-track="call">{{icon phone}} Call Now for Best Price</a>
+        <a href="{{tel}}" class="btn-gold" data-track="call">{{icon phone}} Call to Book Free Test</a>
         <a href="{{wa:Hello Soundrich Hearing, I'm interested in a free hearing test and a hearing aid demo.}}" class="btn-ghost-white" target="_blank" rel="noopener">{{icon whatsapp}} WhatsApp for Instant Demo</a>
       </div>
       <ul class="hero-quick-info">
@@ -63,6 +63,24 @@
     {{> brand-ticker-set}}{{> brand-ticker-set}}{{> brand-ticker-set}}
   </div>
 </div>
+
+<!-- Proof: real Google rating straight after the brand strip (figures live in site.json, updated monthly) -->
+<section class="proof-band" aria-labelledby="proof-h">
+  <div class="section-inner proof-inner">
+    <div class="proof-score">
+      <span class="proof-num">{{site.googleRating.value}}</span>
+      <div><div class="test-stars" role="img" aria-label="Rated {{site.googleRating.value}} out of 5">{{icon star}}{{icon star}}{{icon star}}{{icon star}}{{icon star}}</div>
+      <h2 id="proof-h" class="proof-title">Rated {{site.googleRating.value}} out of 5 on Google</h2></div>
+    </div>
+    <ul class="proof-list">
+      <li><a href="{{site.contactClinics.0.gbpUrl}}" target="_blank" rel="noopener"><strong>Dwarka</strong> {{site.googleRating.value}}★ · {{site.googleRating.dwarka.count}} reviews<span class="sr-only"> (opens Google Maps)</span></a></li>
+      <li><a href="{{site.contactClinics.1.gbpUrl}}" target="_blank" rel="noopener"><strong>Uttam Nagar</strong> {{site.googleRating.value}}★ · {{site.googleRating.uttamNagar.count}} reviews<span class="sr-only"> (opens Google Maps)</span></a></li>
+      <li><span>{{icon check}} Free hearing test, no obligation</span></li>
+      <li><span>{{icon check}} Free home visits in Delhi NCR</span></li>
+    </ul>
+    <p class="proof-note">Ratings from our two Google Business Profiles, {{site.googleRating.asOf}}.</p>
+  </div>
+</section>
 
 <!-- Pathways: route each visitor to the right page in one tap -->
 <section class="home-paths" aria-labelledby="paths-h">

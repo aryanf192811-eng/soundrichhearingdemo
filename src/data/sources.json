@@ -14,5 +14,6 @@
   "nidcd-ci": { "name": "Cochlear implants", "publisher": "NIDCD, US National Institutes of Health", "url": "https://www.nidcd.nih.gov/health/cochlear-implants" },
   "who-safe-listening": { "name": "Deafness and hearing loss: safe listening (questions and answers)", "publisher": "World Health Organization", "url": "https://www.who.int/news-room/questions-and-answers/item/deafness-and-hearing-loss-safe-listening" },
   "asha-audiogram": { "name": "Audiogram", "publisher": "American Speech-Language-Hearing Association", "url": "https://www.asha.org/public/hearing/audiogram/" },
+  "aao-earwax": { "name": "Clinical Practice Guideline (Update): Earwax (Cerumen Impaction)", "publisher": "American Academy of Otolaryngology–Head and Neck Surgery Foundation", "year": "2017", "url": "https://doi.org/10.1177/0194599817751139" },
   "asha-degree": { "name": "Degree of hearing loss", "publisher": "American Speech-Language-Hearing Association", "url": "https://www.asha.org/public/hearing/degree-of-hearing-loss/" }
 }

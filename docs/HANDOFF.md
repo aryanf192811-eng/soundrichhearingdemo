@@ -1,4 +1,4 @@
-# Handoff (updated 2026-12-07)
+# Handoff (updated 2026-12-07, session 2)
 
 ## Start here next session
 **Next session starts when the owner gives domain access.** Then: connect the domain in Vercel, verify Search Console + Bing (fill `site.verification`), submit the sitemap, run IndexNow, switch both Business Profile websites to `/clinics/dwarka/` and `/clinics/uttam-nagar/` (keep UTM tags), test a live lead, then Google Ads. Before launch, Mr. Mritunjay Kumar should read the health pages and blog guides he is named on. Business Profiles are optimised and the blog has 15 guides.
@@ -7,6 +7,13 @@
 3. **Blog:** keep publishing. Good next topics with search demand and no page yet: rechargeable vs battery hearing aids, hearing aid for children (school tips), ear wax and hearing, PTA test explained, hearing aid batteries (sizes), tinnitus relief tips, hearing aid accessories (TV streamers). Rules: `docs/AUTHORING.md` "Blog posts".
 4. **Owner items:** new photos for both profiles, a weekly Business Profile post, Uttam Nagar's opening date (unknown; left blank), printing the review QR cards (`docs/OFF-SITE-CHECKLIST.md` §5).
 5. Update this file and commit + push (no Co-Authored-By trailer).
+
+## Session 2 (2026-12-07): trust + more content (committed locally, not yet pushed)
+- **Home trust:** a Google proof band after the brand ticker (`.proof-band`, `src/styles/03-pages.css`) and a "4.9 on Google · 229 reviews" hero pill. Figures live in `site.googleRating` (read from both Business Profiles on 2026-12-06: Dwarka 4.9 / 184, Uttam Nagar 4.9 / 45). **Update monthly.** Visible text only, no AggregateRating schema (Google ignores self-served review markup). Hero call button now reads "Call to Book Free Test".
+- **New pages (83 total):** `/services/pta-test/`, `/services/tympanometry/` (in the Services menu and hub) and four blog guides: rechargeable vs battery, battery sizes, ear wax and hearing loss, hearing aids for children at school. Old WordPress posts on these topics 301 to them (`tools/redirects.mjs`). New source key `aao-earwax`.
+- **Free tests wording:** the owner said "whatever tests are free", but 2026-12-05 confirmed BERA and ASSR are charged. Pages still say "basic hearing test free". Owner to confirm before we change it.
+- **Tests:** `npx playwright install chromium` was needed on this laptop; 143 pass, 4 consent cases skipped (need a GTM build). Run tests from a shell whose cwd uses an upper-case `C:` or `seo.spec` fails on its path.
+- Plan for the next content batches: `docs/GROWTH-PLAN.md` §6.
 
 ## Where things are
 - **GitHub:** https://github.com/aryanf192811-eng/soundrichhearingdemo, branch `main`. The approved demo is tagged `demo-approved` (commit 17ba79d).

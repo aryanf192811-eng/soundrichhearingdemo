@@ -197,6 +197,18 @@ The order follows how a worried family decides:
 
 ---
 
+## 6. Home page credibility and content plan (session 2, Dec 2026)
+**Principle:** every visitor type (self, parent, child, existing wearer) sees proof, a free first step and a next click within one screen. Keep the current design and components; add nothing new unless a page needs it.
+
+| Done | Next |
+|---|---|
+| Google 4.9 / 229 reviews proof band and hero pill | Refresh the rating monthly; once reviews pass 250 update `site.googleRating` |
+| PTA and tympanometry pages | Tinnitus relief tips, ear wax follow-up, hearing aid accessories (TV streamers), PTA price in India (needs owner fee decision) |
+| Blog: rechargeable vs battery, battery sizes, ear wax, children at school | Hearing aids for seniors in Hindi, Varanasi and Patna centre pages in Hindi, model-series pages (Phonak Infinio, Signia Styletto) once prices are confirmed |
+| | Owner: real clinic and team photos, audiologist video (30-60 s), more Google reviews with the QR card, confirm which tests are free |
+
+**Rules:** only confirmed claims; the rating shown must match the Business Profiles; every new page links to `/hearing-aid-price/` and `/book-appointment/`, has a Hinglish FAQ and passes `npm test`.
+
 ## Sources (research, Dec 2026)
 - BrightEdge, healthcare AI Overviews over three years: https://www.brightedge.com/resources/weekly-ai-search-insights/healthcare-ai-evolution-google-2023-2025
 - Search Engine Journal, AI Overviews and local search: https://www.searchenginejournal.com/ai-overviews-now-answer-most-local-searches-how-to-get-your-business-cited/

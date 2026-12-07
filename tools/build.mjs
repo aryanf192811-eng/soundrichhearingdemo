@@ -73,6 +73,8 @@ const NAV = [
     ['Home visit', '/services/home-visit/'],
     ['Hearing aid repair', '/services/hearing-aid-repair/'],
     ['Second opinion', '/services/hearing-aid-second-opinion/'],
+    ['PTA test', '/services/pta-test/'],
+    ['Tympanometry', '/services/tympanometry/'],
     ['BERA test', '/services/bera-test/'],
     ['OAE newborn screening', '/services/oae-test/'],
   ] },

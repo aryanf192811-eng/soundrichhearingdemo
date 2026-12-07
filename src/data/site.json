@@ -99,6 +99,14 @@
     "satisfaction": "99.9%",
     "centres": "10+"
   },
+  "googleRating": {
+    "_note": "Read from the two Google Business Profiles on 2026-12-06. Update monthly (docs/HANDOFF.md). Shown as visible text only: no AggregateRating schema, because Google ignores self-served review markup for a business's own site.",
+    "value": "4.9",
+    "count": "229",
+    "asOf": "December 2026",
+    "dwarka": { "count": "184" },
+    "uttamNagar": { "count": "45" }
+  },
   "priceFrom": "₹20,990",
   "gtmId": "GTM-TR8BGJ85",
   "leadWebhook": "https://script.google.com/macros/s/AKfycbwEs2k0yIkIRQvgKxmXZggylorW74u-P5pfPurm9oFdA45W9LjzTLR0JcdwIFsmgjzu/exec",
