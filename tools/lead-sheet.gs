@@ -17,7 +17,10 @@ const NOTIFY = ''; // email for lead alerts. Empty = the sheet owner's Google ac
 function to_() { return NOTIFY === 'off' ? '' : NOTIFY || Session.getEffectiveUser().getEmail(); }
 const REMIND_AFTER_MIN = 10; // remind if a form lead is still "New" after this many minutes (opening hours only)
 const TZ = 'Asia/Calcutta';
-const LEADS = 'Leads', UPLOAD = 'Ads upload';
+const LEADS = 'Leads', UPLOAD = 'Ads upload', QUAR = 'Quarantine';
+const BURST_LIMIT = 120;   // leads per 10 minutes before everything new is parked in Quarantine
+const QUAR_MAX_ROWS = 300; // Quarantine keeps the first 300 rows of an attack, then only counts
+const MAIL_DAILY_CAP = 40; // alert emails per day; a free Google account may only send 100, keep headroom for real alerts
 const HEAD = ['Lead ID', 'Received', 'Priority', 'Score', 'Type', 'Region (suggested)', 'Name', 'Mobile', 'Area / pincode', 'Visit',
   'Best time', 'Need', 'Budget', 'Note', 'Page', 'From', 'Status', 'Centre assigned', 'First contact', 'Minutes to contact',
   'Booked at', 'Sale value (INR)', 'Sale date', 'Staff notes',
@@ -33,11 +36,16 @@ function doPost(e) {
   if (!/^SR-[A-Z0-9]{7}$/.test(String(d.id)) || ['form', 'whatsapp', 'call'].indexOf(d.type) < 0) return out_('bad');
   if (d.type === 'form' && !/^[6-9]\d{9}$/.test(String(d.phone))) return out_('bad');
   const cache = CacheService.getScriptCache();
-  const n = Number(cache.get('rate') || 0);
-  if (n > 120) return out_('busy'); // more than 120 leads in 10 minutes is an attack, not demand
-  cache.put('rate', String(n + 1), 600);
   if (cache.get(d.id)) return out_('ok'); // the same lead sent twice
   cache.put(d.id, '1', 3600);
+  // Suspicious or flooding traffic is never refused (that would let an attacker switch the log off for real patients).
+  // It is parked in the "Quarantine" tab instead, with no alert emails, and the Leads tab stays clean.
+  const n = Number(cache.get('rate') || 0);
+  cache.put('rate', String(n + 1), 600);
+  let why = suspect_(d);
+  if (!why && d.phone) { const k = 'ph' + d.phone, c = Number(cache.get(k) || 0); cache.put(k, String(c + 1), 3600); if (c >= 3) why = 'same mobile 4+ times in an hour'; }
+  if (!why && n >= BURST_LIMIT) why = 'burst: over ' + BURST_LIMIT + ' leads in 10 minutes';
+  if (why) return quarantine_(d, why, cache);
 
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
@@ -59,13 +67,49 @@ function doPost(e) {
     sh.getRange(2, 1, 1, HEAD.length).setValues([row]);
     styleRows_(sh, 2, 1); // a row inserted under the header copies the header's style, so give it the body style
     if (to_() && d.type === 'form' && !dup) {
-      MailApp.sendEmail(to_(), (s.label === 'HOT' ? 'HOT lead ' : 'New lead ') + d.id + ': call within 5 minutes',
+      mail_((s.label === 'HOT' ? 'HOT lead ' : 'New lead ') + d.id + ': call within 5 minutes',
         ['Priority: ' + s.label + ' (' + s.score + ')', 'Name: ' + d.name, 'Mobile: ' + d.phone, 'Area: ' + (d.area || '-') + (region ? ' (' + region + ')' : ''),
           'Visit: ' + d.visit, 'Need: ' + d.need, 'Budget: ' + (d.budget || '-'), 'Best time: ' + (d.when || '-'), 'Note: ' + (d.note || '-'), 'From: ' + from,
           '', SpreadsheetApp.getActive().getUrl()].join('\n'));
     }
   } finally { lock.releaseLock(); }
   return out_('ok');
+}
+
+/* Why a lead looks fake (empty = looks real). Cheap checks only: no spreadsheet access. */
+function suspect_(d) {
+  const phone = String(d.phone || '');
+  if (String(d.hp || '').trim()) return 'hidden field filled (bot)';
+  if (d.type !== 'form') return '';
+  if (/^(\d)\1{9}$/.test(phone) || ['9876543210', '9123456789', '9012345678', '8123456789', '7123456789', '6123456789'].indexOf(phone) >= 0) return 'made-up mobile number';
+  const name = String(d.name || '');
+  if (!/\p{L}{2}/u.test(name)) return 'name has no letters';
+  if (/https?:|www\.|@|\.(com|in|ru|xyz|top)\b/i.test(name + ' ' + String(d.area || '') + ' ' + String(d.note || ''))) return 'link or email in the text';
+  return '';
+}
+
+/* Park a suspect lead in the Quarantine tab (capped), warn the owner at most once an hour, tell the sender nothing. */
+function quarantine_(d, why, cache) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const ss = SpreadsheetApp.getActive();
+    const q = ss.getSheetByName(QUAR) || ss.insertSheet(QUAR);
+    if (q.getLastRow() === 0) { q.getRange(1, 1, 1, 8).setValues([['Received', 'Why parked', 'Lead ID', 'Type', 'Name', 'Mobile', 'Need', 'Page']]).setFontWeight('bold'); q.setFrozenRows(1); }
+    if (q.getLastRow() < QUAR_MAX_ROWS) q.appendRow([new Date(), why, cl_(d.id, 12), cl_(d.type, 12), cl_(d.name, 60), "'" + cl_(d.phone, 10), cl_(d.need, 60), cl_(d.page, 80)]);
+    if (!cache.get('qalert')) { cache.put('qalert', '1', 3600); mail_('Suspicious leads parked in Quarantine', 'Reason: ' + why + '\nReal leads stay in the Leads tab. A real person parked by mistake still reaches you on WhatsApp.\n' + ss.getUrl(), true); }
+  } finally { lock.releaseLock(); }
+  return out_('ok');
+}
+
+/* Alert emails with a daily cap, so a flood can never use up the quota the real "call this lead" alerts need. */
+function mail_(subject, body, warning) {
+  const to = to_(); if (!to) return;
+  const props = PropertiesService.getScriptProperties(), key = 'mail' + Utilities.formatDate(new Date(), TZ, 'yyyyMMdd');
+  const used = Number(props.getProperty(key) || 0);
+  if (used >= MAIL_DAILY_CAP + (warning ? 5 : 0) || MailApp.getRemainingDailyQuota() < (warning ? 1 : 5)) return; // 5 extra emails are kept for attack warnings
+  props.setProperty(key, String(used + 1));
+  MailApp.sendEmail(to, subject, body);
 }
 
 function out_(t) { return ContentService.createTextOutput(t); }
@@ -150,7 +194,7 @@ function remindUncalled() {
       sh.getRange(i + 2, C['Reminded']).setValue(now);
     }
   });
-  if (late.length) MailApp.sendEmail(to_(), late.length + ' lead(s) not called yet', late.join('\n') + '\n\nSet Status after calling.\n' + SpreadsheetApp.getActive().getUrl());
+  if (late.length) mail_(late.length + ' lead(s) not called yet', late.slice(0, 25).join('\n') + (late.length > 25 ? '\n...and ' + (late.length - 25) + ' more' : '') + '\n\nSet Status after calling.\n' + SpreadsheetApp.getActive().getUrl());
 }
 
 /* ---------------- Weekly: Google Ads offline conversions ---------------- */

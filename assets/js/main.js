@@ -191,7 +191,7 @@
       // The lead is saved to the clinic's own sheet first, so it is never lost if WhatsApp is not sent.
       // This goes only to the clinic's endpoint (never to analytics); click IDs let a sale be credited to the ad.
       if (LEAD_HOOK) sendLead({ id: leadId, type: 'form', name: tidy(f.name.value, 60), phone: mobile(f.phone.value), area: area,
-        visit: f.where.value, when: f.when ? f.when.value : '', need: f.need.value, budget: tier, note: note });
+        visit: f.where.value, when: f.when ? f.when.value : '', need: f.need.value, budget: tier, note: note, hp: f.website ? f.website.value : '' });
       // privacy: never send the name, number, area or the stated health need to analytics.
       // The chosen centre and the budget band are not health data: they show where demand is and which leads are premium.
       // value: a starting bid weight per budget band (INR) so Google Ads favours premium leads before real sale values are
