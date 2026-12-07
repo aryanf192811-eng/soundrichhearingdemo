@@ -1,9 +1,7 @@
-// Refreshes the Google rating shown on the home page (site.json -> googleRating) from the two Business Profiles.
-//   GOOGLE_PLACES_API_KEY=... node tools/update-ratings.mjs          read both profiles from the Places API
-//   node tools/update-ratings.mjs --dwarka 4.9,190 --uttam 4.9,48    type the numbers from Business Profile (no key needed)
-//   add --dry-run to preview. Then: npm run build, commit, push (the GitHub Action in tools/ratings-workflow.yml does all of this monthly).
-// The site stays static: numbers are written into site.json at build time, so there is no tracker, no API key in the
-// browser and no effect on Lighthouse. The rating is shown as text only (no AggregateRating schema).
+// Monthly: copy each Business Profile's rating and review count into site.json (shown on the home page).
+//   npm run ratings -- --dwarka 4.9,190 --uttam 4.9,48      (add --dry-run to preview, --force to accept a big drop)
+// Then: npm run build, commit, push. Deliberately manual: no Google API key or script ever touches the live site.
+// The rating is shown as text only (no AggregateRating schema).
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -14,30 +12,12 @@ const g = site.googleRating;
 const args = process.argv.slice(2);
 const flag = (n) => { const i = args.indexOf('--' + n); return i < 0 ? null : args[i + 1]; };
 const dry = args.includes('--dry-run'), force = args.includes('--force');
-const clinics = { dwarka: site.contactClinics.find((c) => c.id === 'dwarka'), uttamNagar: site.contactClinics.find((c) => c.id === 'uttam-nagar') };
-const cidOf = (c) => /cid=(\d+)/.exec(c.gbpUrl)?.[1];
-
-async function fromApi(key, name) {
-  const key2 = process.env.GOOGLE_PLACES_API_KEY;
-  const api = (path, opt, mask) => fetch('https://places.googleapis.com/v1/' + path, { ...opt, headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': key2, 'X-Goog-FieldMask': mask } }).then(async (r) => { if (!r.ok) throw new Error(`${path}: HTTP ${r.status} ${await r.text()}`); return r.json(); });
-  let id = g[name].placeId;
-  if (!id) { // find the profile once, matching the Maps cid we already keep in site.json
-    const q = `${site.name} ${clinics[name].locality} ${clinics[name].city}`;
-    const r = await api('places:searchText', { method: 'POST', body: JSON.stringify({ textQuery: q, regionCode: 'IN' }) }, 'places.id,places.googleMapsUri,places.displayName');
-    const hit = (r.places || []).find((p) => p.googleMapsUri?.includes('cid=' + cidOf(clinics[name])));
-    if (!hit) throw new Error(`no Places result matches the ${name} profile (cid ${cidOf(clinics[name])})`);
-    id = hit.id;
-  }
-  const p = await api('places/' + id, { method: 'GET' }, 'rating,userRatingCount');
-  return { id, rating: p.rating, count: p.userRatingCount };
-}
 
 const found = {};
 for (const name of ['dwarka', 'uttamNagar']) {
   const manual = flag(name === 'dwarka' ? 'dwarka' : 'uttam');
-  if (manual) { const [r, c] = manual.split(',').map(Number); found[name] = { rating: r, count: c }; }
-  else if (process.env.GOOGLE_PLACES_API_KEY) found[name] = await fromApi(null, name);
-  else { console.error('Set GOOGLE_PLACES_API_KEY, or pass --dwarka 4.9,184 --uttam 4.9,45'); process.exit(1); }
+  if (!manual) { console.error('Usage: npm run ratings -- --dwarka 4.9,184 --uttam 4.9,45   (rating,count from each Business Profile)'); process.exit(1); }
+  const [r, c] = manual.split(',').map(Number); found[name] = { rating: r, count: c };
 }
 
 const total = found.dwarka.count + found.uttamNagar.count;
