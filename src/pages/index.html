@@ -24,13 +24,13 @@
   <div class="hero-inner">
     <div class="hero-content">
       <div class="hero-offer-pill"><span class="offer-text">Free Hearing Test · Free 7-Day Home Trial · EMI Available</span></div>
-      <h1 id="hero-h">Hearing Aids in Delhi NCR. <em>Hear Better. Live Better.</em></h1>
-      <p class="hero-sub">Trusted Hearing Aid Experts &amp; Free Hearing Tests</p>
+      <h1 id="hero-h">Hearing Aids in Delhi NCR. <em>Hear the Difference Before You Pay.</em></h1>
+      <p class="hero-sub">Certified audiologists · Dwarka &amp; Uttam Nagar · Home visits across Delhi NCR</p>
       <p class="hero-para">Advanced hearing tests, world-class brands and personalised fitting by our audiologists, with home visits and lifelong after-sales support.</p>
       <ul class="hero-trust-row home-trust-row">
         <li class="hero-badge-pill">{{icon star}} {{site.googleRating.value}} on Google · {{site.googleRating.count}} reviews</li>
         <li class="hero-badge-pill">{{icon check}} {{site.stats.clients}} happy clients</li>
-        <li class="hero-badge-pill">{{icon check}} Free hearing test</li>
+        <li class="hero-badge-pill">{{icon check}} {{site.stats.satisfaction}} satisfaction</li>
       </ul>
       <div class="hero-actions home-hero-actions">
         <a href="{{tel}}" class="btn-gold" data-track="call">{{icon phone}} Call to Book Free Test</a>
@@ -47,6 +47,7 @@
     <div class="hero-visual">
       <div class="hero-img-wrap">
         {{img clinic-reception|Reception desk at a Soundrich Hearing clinic|eager,sizes=(min-width: 992px) 600px, 75vw}}
+        <p class="hero-cert-badge">{{icon shield}} Certified Audiologists</p>
         <ul class="hero-mini-cards">
           <li class="mini-card">{{icon clock}} Free 7-Day Home Trial</li>
           <li class="mini-card">{{icon home}} Home Visit Available</li>
@@ -73,8 +74,8 @@
       <h2 id="proof-h" class="proof-title">Rated {{site.googleRating.value}} out of 5 on Google</h2></div>
     </div>
     <ul class="proof-list">
-      <li><a href="{{site.contactClinics.0.gbpUrl}}" target="_blank" rel="noopener"><strong>Dwarka</strong> {{site.googleRating.value}}★ · {{site.googleRating.dwarka.count}} reviews<span class="sr-only"> (opens Google Maps)</span></a></li>
-      <li><a href="{{site.contactClinics.1.gbpUrl}}" target="_blank" rel="noopener"><strong>Uttam Nagar</strong> {{site.googleRating.value}}★ · {{site.googleRating.uttamNagar.count}} reviews<span class="sr-only"> (opens Google Maps)</span></a></li>
+      <li><a class="proof-pill" href="{{site.contactClinics.0.gbpUrl}}" target="_blank" rel="noopener"><strong>Dwarka</strong> {{site.googleRating.value}}★ · {{site.googleRating.dwarka.count}} reviews<span class="sr-only"> (opens Google Maps)</span></a></li>
+      <li><a class="proof-pill" href="{{site.contactClinics.1.gbpUrl}}" target="_blank" rel="noopener"><strong>Uttam Nagar</strong> {{site.googleRating.value}}★ · {{site.googleRating.uttamNagar.count}} reviews<span class="sr-only"> (opens Google Maps)</span></a></li>
       <li><span>{{icon check}} Free hearing test, no obligation</span></li>
       <li><span>{{icon check}} Free home visits in Delhi NCR</span></li>
     </ul>

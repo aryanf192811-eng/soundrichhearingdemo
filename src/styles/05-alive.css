@@ -213,7 +213,7 @@ a, button, summary { -webkit-tap-highlight-color: rgba(14, 140, 153, 0.12); }
   /* 44px tap targets for standalone links */
   .cc-cta, .link-arrow, a.link-arrow, .section-cta a, .see-all, .crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
   .crumbs ol { row-gap: 0; }
-  .sources-list a, .step h3 a, main li > a:only-child:not(.card):not([class*="btn"]):not(.cc-cta) { display: inline-block; padding: 10px 0; }
+  .sources-list a, .step h3 a, main li > a:only-child:not(.card):not([class*="btn"]):not(.cc-cta):not(.proof-pill) { display: inline-block; padding: 10px 0; }
   .table th a, .table td a { display: inline-block; padding: 8px 0; }
   .legal a[href^="tel:"], .legal a[href^="mailto:"], .prose a[href^="tel:"], .prose a[href^="mailto:"] { display: inline-block; padding: 8px 0; }
 }
