@@ -10,7 +10,8 @@
     "lighthouse:mobile": "lighthouse http://localhost:8080/ --output=html --output-path=./reports/lighthouse-mobile.html --chrome-flags=\"--headless\"",
     "validate:html": "node tools/validate-html.mjs",
     "check:links": "linkinator http://localhost:8080 --recurse --skip \"^(?!http://localhost)\"",
-    "indexnow": "node tools/indexnow.mjs"
+    "indexnow": "node tools/indexnow.mjs",
+    "ratings": "node tools/update-ratings.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.0",

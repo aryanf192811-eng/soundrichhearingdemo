@@ -1,0 +1,27 @@
+# Monthly Google rating refresh. To switch it on (owner/dev, one time):
+#   1. Google Cloud (main clinic account): new project -> enable "Places API (New)" -> create an API key,
+#      restrict it to Places API (New) only, and set a small budget alert.
+#   2. GitHub repo -> Settings -> Secrets and variables -> Actions -> New secret: GOOGLE_PLACES_API_KEY.
+#   3. Copy this file to .github/workflows/ratings.yml (the GitHub token used here needs the "workflow" scope:
+#      gh auth refresh -s workflow) and push. Run it once by hand from the Actions tab to test.
+# It updates src/data/site.json, rebuilds the pages, commits and pushes; Vercel then redeploys by itself.
+name: Refresh Google ratings
+on:
+  schedule: [{ cron: '30 3 1 * *' }]   # 1st of every month, 09:00 IST
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  ratings:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: node tools/update-ratings.mjs
+        env: { GOOGLE_PLACES_API_KEY: '${{ secrets.GOOGLE_PLACES_API_KEY }}' }
+      - run: npm run build
+      - run: |
+          git config user.name "ratings-bot"; git config user.email "ratings-bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || { git commit -m "Monthly Google rating refresh"; git push; }
