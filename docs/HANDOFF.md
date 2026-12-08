@@ -30,6 +30,20 @@ Connect the domain in Vercel, verify Search Console + Bing (fill `site.verificat
 4. **Monthly:** `npm run ratings -- --dwarka R,N --uttam R,N`, build, commit, push. Check the lead sheet's Quarantine tab.
 5. Update this file and commit + push (no Co-Authored-By trailer).
 
+## Logo ® mark and tablet footer (2026-12-08)
+- The ® is baked into the logo: `node tools/add-registered-mark.mjs` composites it onto `src/images-source/logo-original-no-mark.png` (untouched original) and writes `src/images-source/logo.png`; then `node tools/images.mjs` regenerates `assets/img/logo-*` (revert `assets/icons` afterwards, they only re-encode). To undo: copy the original back over `logo.png` and rerun images.
+- Tablet footer (768–1100px): left-aligned brand row, then link groups in 3 columns (end of `05-alive.css`). Phone accordion and desktop grid are unchanged.
+
+## Government scheme pages (2026-12-08, from the client's Word doc; not yet pushed)
+- Pages: `/government-schemes/` (hub), `/cghs-hearing-aid/`, `/dgehs-hearing-aid/`, `/ndmc-hearing-aid/` (sources in `src/pages/`). Client wording kept; each page has its own FAQ (6 Q, one Hinglish) to avoid duplicate content.
+- Wired in: nav item "Govt. Schemes" (shortened from the full name so the header fits; 992–1199px tightening rule in `02-fixes.css`), footer Services column, home `.home-schemes` section, a card on `/services/`.
+- Design: boxed `.glance` card, `.scheme-disclaimer` card and sibling-guide cards (end of `03-pages.css`).
+- Rules: guidance and hearing care only. No approval or reimbursement promises, no empanelment claims, no reviewer byline. The doc's developer-only last sentence was dropped.
+- Checks: 147 tests pass, HTML valid, Lighthouse 100×4 (mobile) on all four pages and the home page. A full run showed 82 of 83 at 100; the Varanasi dip (87) was a noisy run, and a re-run gave 100.
+- **Client must confirm before go-live:** scheme names and expansions, services offered, audiologist credentials, and that content matches the latest official CGHS/DGEHS/NDMC rules. Ask whether Soundrich is empanelled (we would add it only if so).
+- Header label stays "Govt. Schemes" (owner decision 2026-12-08); also added to the mobile menu. Client's docx is kept in `research/client-docs/`.
+- Client report with screenshots: `docs/Soundrich-Government-Schemes-Completion-Report.pdf`.
+
 ## Session 2 (2026-12-07): trust + more content (pushed to main, live on the preview)
 - **Home trust:** a Google proof band after the brand ticker (`.proof-band`, `src/styles/03-pages.css`) and a "4.9 on Google · 229 reviews" hero pill. Figures live in `site.googleRating` (read from both Business Profiles on 2026-12-06: Dwarka 4.9 / 184, Uttam Nagar 4.9 / 45). **Update monthly.** Visible text only, no AggregateRating schema (Google ignores self-served review markup). Hero call button now reads "Call to Book Free Test".
 - **New pages (83 total):** `/services/pta-test/`, `/services/tympanometry/` (in the Services menu and hub) and four blog guides: rechargeable vs battery, battery sizes, ear wax and hearing loss, hearing aids for children at school. Old WordPress posts on these topics 301 to them (`tools/redirects.mjs`). New source key `aao-earwax`.

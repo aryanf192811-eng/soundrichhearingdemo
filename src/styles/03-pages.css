@@ -431,18 +431,18 @@ a.card:hover::after, a.card:focus-visible::after { transform: scaleX(1); }
 .step::after { content: ''; position: absolute; left: 24px; right: 24px; top: 0; height: 3px; border-radius: 0 0 3px 3px; background: var(--accent-line); opacity: .85; }
 
 /* ---------- Home: pathways, how it works, guides ---------- */
-.home-paths, .home-steps, .home-guides { padding: 88px 5%; }
+.home-paths, .home-steps, .home-guides, .home-schemes { padding: 88px 5%; }
 .home-paths { background: #fff; }
 .home-steps { background: linear-gradient(180deg, var(--mist-2, #eef7f9) 0%, #fff 100%); }
 .home-guides { background: #fff; }
-:is(.home-paths, .home-steps, .home-guides) .section-inner { max-width: 1200px; margin: 0 auto; }
-:is(.home-paths, .home-steps, .home-guides) .section-header { margin-bottom: 40px; }
+:is(.home-paths, .home-steps, .home-guides, .home-schemes) .section-inner { max-width: 1200px; margin: 0 auto; }
+:is(.home-paths, .home-steps, .home-guides, .home-schemes) .section-header { margin-bottom: 40px; }
 .path-card h3 { font-family: var(--f-head); font-size: 1.35rem; font-weight: 400; }
 .home-steps .answer { max-width: 760px; margin: 0 auto 40px; }
 .home-steps .step h3 { font-size: 1.1rem; }
 .pain-points .section-title { margin-bottom: 48px; }
 .pain-selfcheck { margin-top: 20px; }
-@media (max-width: 767px) { .home-paths, .home-steps, .home-guides { padding: 56px 20px; } }
+@media (max-width: 767px) { .home-paths, .home-steps, .home-guides, .home-schemes { padding: 56px 20px; } }
 @media (max-width: 639px) {
   /* phones: two compact columns instead of one tall stack */
   .path-grid, .home-steps-list { grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -520,3 +520,28 @@ a.card:hover::after, a.card:focus-visible::after { transform: scaleX(1); }
 .proof-list .i { width: 16px; height: 16px; fill: var(--teal-dark); }
 .proof-note { flex-basis: 100%; margin: 0; text-align: center; font-size: .8rem; color: var(--slate); }
 @media (max-width: 639px) { .proof-band { padding: 24px 20px; } .proof-list { flex-direction: column; align-items: stretch; width: 100%; } .proof-list a, .proof-list span { justify-content: center; flex: 1; } }
+
+/* ---------- Home: government scheme assistance ---------- */
+.home-schemes { background: var(--mist); }
+.home-schemes .answer { max-width: 760px; margin: 0 auto 36px; }
+.scheme-grid h3 { font-family: var(--f-head); font-size: 1.3rem; font-weight: 400; }
+.scheme-close { margin: 36px 0 18px; text-align: center; font-family: var(--f-head); font-size: 1.5rem; color: var(--teal-deeper); }
+.scheme-actions { justify-content: center; }
+.scheme-note { max-width: 760px; margin: 22px auto 0; text-align: center; }
+
+/* Government scheme pages: boxed at-a-glance card, disclaimer card and sibling-guide cards */
+.scheme-split { align-items: start; }
+.scheme-split .section-head { margin-bottom: 0; }
+.glance { padding: 26px 24px; display: flex; flex-direction: column; gap: 16px; border-top: 4px solid var(--teal); }
+.glance-list { list-style: none; display: grid; gap: 14px; }
+.glance-list li { display: flex; gap: 12px; align-items: flex-start; color: var(--slate); line-height: 1.5; }
+.glance-list li > svg { flex: 0 0 auto; width: 20px; height: 20px; margin-top: 2px; fill: var(--teal-dark); }
+.glance-list strong { color: var(--charcoal); }
+.glance .btn { align-self: flex-start; }
+.scheme-disclaimer { display: flex; gap: 16px; align-items: flex-start; max-width: var(--measure); margin: 0 auto 36px; padding: 20px 22px; background: var(--mist, #f1fafb); font-size: .9rem; color: var(--slate); line-height: 1.6; }
+.scheme-disclaimer .icon-chip { flex: 0 0 auto; margin: 0; }
+.scheme-disclaimer strong { color: var(--charcoal); }
+.also-h { text-align: center; margin: 0 0 20px; font-size: 1.2rem; }
+.glance .card-tag { order: 0; margin: 0; }
+.scheme-cta strong { display: block; font-family: var(--f-head); font-size: 1.5rem; color: #0d2b38; font-weight: 400; margin-bottom: 4px; }
+@media (max-width: 575px) { .scheme-actions { flex-direction: column; align-items: stretch; } .scheme-actions .btn { width: 100%; justify-content: center; text-align: center; } }

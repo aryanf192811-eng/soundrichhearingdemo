@@ -232,3 +232,19 @@ a, button, summary { -webkit-tap-highlight-color: rgba(14, 140, 153, 0.12); }
   body { padding-bottom: 0 !important; }
   body > footer, .lp-footer { padding-bottom: calc(var(--bar-h) + 24px + env(safe-area-inset-bottom)) !important; }
 }
+
+/* ---------- Footer, tablet (768-1100px): left-aligned brand row, then link groups in three tidy columns ---------- */
+@media (min-width: 768px) and (max-width: 1100px) {
+  footer .footer-grid { grid-template-columns: repeat(3, 1fr); gap: 32px 28px; text-align: left; }
+  footer .footer-brand { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto; gap: 8px 32px; align-items: center; align-content: start; padding-bottom: 28px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+  footer .footer-brand > :first-child { grid-column: 1 / -1; }
+  footer .footer-brand p { margin: 0; max-width: 56ch; text-align: left; font-size: 0.9rem; }
+  footer .footer-social { justify-content: flex-end; }
+  footer .footer-col { align-items: flex-start; text-align: left; }
+  footer .footer-col .footer-h { margin-bottom: 14px; }
+  footer .footer-col ul { align-items: flex-start; gap: 4px; }
+  footer .footer-col ul a { padding: 6px 0; font-size: 0.9rem; }
+  footer .fci { justify-content: flex-start; text-align: left; }
+  footer .footer-clinics-btn { align-self: flex-start; }
+  .footer-bottom { flex-direction: row; justify-content: space-between; align-items: center; text-align: left; }
+}

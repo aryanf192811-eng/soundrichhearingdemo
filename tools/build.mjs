@@ -83,6 +83,12 @@ const NAV = [
     ['Hearing aids on EMI', '/hearing-aid-price/emi/'],
     ['कीमत हिंदी में', '/hi/hearing-aid-price/'],
   ] },
+  { label: 'Govt. Schemes', href: '/government-schemes/', children: [
+    ['Government Scheme Assistance', '/government-schemes/'],
+    ['CGHS Hearing Aid Assistance', '/cghs-hearing-aid/'],
+    ['DGEHS Hearing Aid Assistance', '/dgehs-hearing-aid/'],
+    ['NDMC Hearing Aid Assistance', '/ndmc-hearing-aid/'],
+  ] },
   { label: 'Centres', href: '/clinics/', children: [
     ['All centres', '/clinics/'],
     ['Dwarka', '/clinics/dwarka/'],
@@ -103,7 +109,7 @@ const NAV = [
 ];
 const FOOTER_COLS = [
   ['Hearing Aids', [['Types of hearing aids', '/hearing-aids/'], ['Hearing aid price', '/hearing-aid-price/'], ['Hearing aid brands', '/hearing-aids/brands/'], ['Signia', '/hearing-aids/brands/signia/'], ['Phonak', '/hearing-aids/brands/phonak/'], ['Oticon', '/hearing-aids/brands/oticon/']]],
-  ['Services', [['Hearing test', '/services/hearing-test/'], ['Hearing aid trial', '/services/hearing-aid-trial/'], ['Hearing aid fitting', '/services/hearing-aid-fitting/'], ['Home visit', '/services/home-visit/'], ['Hearing aid repair', '/services/hearing-aid-repair/'], ['Second opinion', '/services/hearing-aid-second-opinion/'], ['BERA test', '/services/bera-test/'], ['OAE newborn screening', '/services/oae-test/'], ['All services', '/services/']]],
+  ['Services', [['Hearing test', '/services/hearing-test/'], ['Hearing aid trial', '/services/hearing-aid-trial/'], ['Hearing aid fitting', '/services/hearing-aid-fitting/'], ['Home visit', '/services/home-visit/'], ['Hearing aid repair', '/services/hearing-aid-repair/'], ['Second opinion', '/services/hearing-aid-second-opinion/'], ['BERA test', '/services/bera-test/'], ['OAE newborn screening', '/services/oae-test/'], ['All services', '/services/', ['Government schemes', '/government-schemes/'], ['CGHS', '/cghs-hearing-aid/'], ['DGEHS', '/dgehs-hearing-aid/'], ['NDMC', '/ndmc-hearing-aid/']]]],
   ['Hearing Loss', [['Hearing loss guide', '/hearing-loss/'], ['Symptoms', '/hearing-loss/symptoms/'], ['Sudden hearing loss', '/hearing-loss/sudden-hearing-loss/'], ['Children', '/hearing-loss/children/'], ['Tinnitus', '/tinnitus/'], ['Online self-check', '/hearing-test-online/']]],
   ['Centres', [['All centres', '/clinics/'], ['Dwarka', '/clinics/dwarka/'], ['Uttam Nagar', '/clinics/uttam-nagar/'], ['Noida', '/clinics/noida/'], ['Varanasi', '/clinics/varanasi/'], ['Patna', '/clinics/patna/'], ['Ahmedabad', '/clinics/ahmedabad/'], ['Areas we serve', '/areas/']]],
   ['Company', [['About us', '/about/'], ['FAQs', '/faq/'], ['Blog', '/blog/'], ['Contact', '/contact/'], ['Book appointment', '/book-appointment/'], ['Privacy policy', '/privacy-policy/'], ['Terms of use', '/terms/']]],
@@ -392,6 +398,7 @@ ${items}
 <a href="/hearing-aids/brands/">Hearing Aid Brands</a>
 <a href="/hearing-aid-price/">Hearing Aid Price</a>
 <a href="/services/">Our Services</a>
+<a href="/government-schemes/">Govt. Schemes</a>
 <a href="/services/hearing-test/">Hearing Test</a>
 <a href="/blog/">Hearing Care Blog</a>
 <a href="/about/">About Soundrich</a>

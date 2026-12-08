@@ -78,3 +78,10 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
 /* Looping decorations wait for html.anim (set by main.js on the first interaction),
    so the first screen is visually complete straight away (better Speed Index). */
 html:not(.anim) :is(.hero-rings, .hero-rings *, .hero-float-card, .brand-ticker-inner, .wa-float) { animation-play-state: paused; }
+
+/* Nine menu items: keep the desktop menu on one line down to 992px (the tablet menu starts at 991px) */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .nav-links { gap: 0; }
+  .nav-links > li > a { padding: 7px 7px; font-size: 0.8rem; }
+  .nav-btn { padding-inline: 14px; font-size: 0.8rem; }
+}
